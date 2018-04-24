@@ -29,36 +29,36 @@ The following software needs to be installed on any dev machine:
 # Dev Workflow
 1. Clone the project(Non Database setup).
 	- Open Git Bash/Terminal
-    - Change Directory to xampp/htdocs: "cd xampp/htdocs"
-	- Execute the following command: git@gitlab.com:anjosantos92/gem.git
-    - Change Directory to Root Project Folder "cd xampp/htdocs/gem"
-    - Execute to install Node.js modules: "npm install"
+    - Change Directory to xampp/htdocs: `cd xampp/htdocs`
+	- Execute the following command: `git clone git@gitlab.com:anjosantos92/gem.git`
+    - Change Directory to Root Project Folder `cd xampp/htdocs/gem`
+    - Execute to install Node.js modules: `npm install`
     - Update hosts and httpd-vhosts.conf (Check under additional notes for instructions)
 	- Run Xammp: Apache, MySQL(Optional)
     - Check in browser if Application is working (gem.test)
 
 2. Creating your own Git branch management
-    - Execute to create and switch to new working branch: "git checkout -b [name_of_your_new_branch]"
-    - Execute to switch working branch: "git checkout [name_of_your_new_branch]"
-    - Execute to view all local branches: "git branch"
-    - Execute to fetch changes from remote branch: "git fetch [name_of_your_remote]"
+    - Execute to create and switch to new working branch: `git checkout -b [name_of_your_new_branch]`
+    - Execute to switch working branch: `git checkout [name_of_your_new_branch]`
+    - Execute to view all local branches: `git branch`
+    - Execute to fetch changes from remote branch: `git fetch [name_of_your_remote]`
 
 3. Pushing to Remote
-	- Go to Project Directory "cd xampp/htdocs/gem"
-	- Git add . (Add all changes made)
-	- Git commit -m "Comment Here" (Commit All Chages to local Branch)
-	- To push to remote from current branch, execute this line: "git push origin [name_of_your_new_branch]"
+	- Go to Project Directory `cd xampp/htdocs/gem`
+	- `git add . ` (Add all changes made)
+	- Commit: `git ccommit -m "Comment Here"` (Commit All Chages to local Branch)
+	- To push to remote from current branch, execute this line: `git push origin [name_of_your_new_branch]`
 
 ### Additional Notes:
 
 1. Configure hosts and httpd-vhosts.conf
     - remember to edit by using Administrator mode with notepad/text editor
-    - change C:\Windows\System32\drivers\etc\hosts (MAC: sudo nano /etc/hosts)
+    - change `C:\Windows\System32\drivers\etc\hosts` (MAC: `sudo nano /etc/hosts`)
     - add line 
         127.0.0.1       gem.test
 
-    - Additional step for MAC: Check if "Include etc/extra/httpd-vhosts.conf" is uncommented in file (sudo nano /Applications/XAMPP/xamppfiles/etc/httpd.conf)
-    - change C:\xampp\apache\conf\extra\httpd-vhosts.conf (MAC: sudo nano /Applications/XAMPP/etc/extra/httpd-vhosts.conf)
+    - Additional step for MAC: Check if `Include etc/extra/httpd-vhosts.conf` is uncommented in file (`sudo nano /Applications/XAMPP/xamppfiles/etc/httpd.conf`)
+    - change `C:\xampp\apache\conf\extra\httpd-vhosts.conf` (MAC: `sudo nano /Applications/XAMPP/etc/extra/httpd-vhosts.conf`)
     - add the ff lines:
         <VirtualHost *:80>
             DocumentRoot "C:/xampp/htdocs/gem/public"     (MAC: DocumentRoot "/Applications/XAMPP/xamppfiles/htdocs/gem/public")
@@ -66,19 +66,19 @@ The following software needs to be installed on any dev machine:
         </VirtualHost>
 
 2. Creation of Laravel Controller/Models
-    - execute "php artisan make:controller <Name>sController"
-    - execute "php artisan make:model <Name> -m"
+    - execute `php artisan make:controller <Name>sController`
+    - execute `php artisan make:model <Name> -m`
 
 3. Building of SASS(CSS) and VUE(JS) files for Laravel Project 
-    - OPTION 1: After changing any files in /resources/assets/js or /resources/assets/css, you should build that in order to reflect the changes. To build execute: "npm run dev" in the root project folder(/xampp/htdocs/gem)
-    - OPTION 2: If you wish automatic building when changing any SASS and VUE files, you should execute "npm run watch" instead in the rood project folder(/xampp/htdocs/gem)
+    - OPTION 1: After changing any files in `/resources/assets/js` or `/resources/assets/css`, you should build that in order to reflect the changes. To build execute: `npm run dev` in the root project folder(/xampp/htdocs/gem)
+    - OPTION 2: If you wish automatic building when changing any SASS and VUE files, you should execute `npm run watch` instead in the rood project folder(/xampp/htdocs/gem)
 
 ---
 # Environments
 For the backend APIs, there will be 3 environments: DEV, UAT and PROD
 - `DEV`: for local testing
 - `UAT`: for client testing
-- `PROD`: for users 
+- `PROD`: for users
 
 
 ### Switching Environments
