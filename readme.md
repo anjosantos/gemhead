@@ -56,7 +56,6 @@ The following software needs to be installed on any dev machine:
     - change `C:\Windows\System32\drivers\etc\hosts` (MAC: `sudo nano /etc/hosts`)
     - add line 
         127.0.0.1       gem.test
-
     - Additional step for MAC: Check if `Include etc/extra/httpd-vhosts.conf` is uncommented in file (`sudo nano /Applications/XAMPP/xamppfiles/etc/httpd.conf`)
     - change `C:\xampp\apache\conf\extra\httpd-vhosts.conf` (MAC: `sudo nano /Applications/XAMPP/etc/extra/httpd-vhosts.conf`)
     - add the ff lines:
