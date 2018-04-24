@@ -1,11 +1,108 @@
-<p align="center"><img src="https://laravel.com/assets/img/components/logo-laravel.svg"></p>
+# gem[Working Title]: Web Application Platform for Buyers/Finders
+This project is using Laravel web application framework for Tekton Tech Group.
+All project details to follow.
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
-</p>
+- application is built using Laravel(PHP, Node.js, Composer)
+
+
+---
+# Software Prerequisites
+The following software needs to be installed on any dev machine:
+    
+    
+### Windows
+1. Install [Composer](https://getcomposer.org/)
+2. Install any text editor of your preference (Visual Studio Code)
+3. Install [Node.js](https://nodejs.org/en/)
+4. Install [Xampp](https://www.apachefriends.org/index.html) - for local setup
+5. Install [Git](https://git-scm.com/downloads)
+6. Install Git Bash (A unix bash compiled for Windows)
+
+### Mac
+1. Install [Composer](https://getcomposer.org/)
+2. Install any text editor of your preference (Sublime)
+3. Install [Node.js](https://nodejs.org/en/)
+4. Install [Xampp](https://www.apachefriends.org/index.html) - for local setup (Can be MAMP, WAMP)
+5. Install [Git](https://git-scm.com/downloads)
+
+---
+# Dev Workflow
+1. Clone the project(Non Database setup).
+	- Open Git Bash/Terminal
+    - Change Directory to xampp/htdocs: "cd xampp/htdocs"
+	- Execute the following command: git@gitlab.com:anjosantos92/gem.git
+    - Change Directory to Root Project Folder "cd xampp/htdocs/gem"
+    - Execute to install Node.js modules: "npm install"
+    - Update hosts and httpd-vhosts.conf (Check under additional notes for instructions)
+	- Run Xammp: Apache, MySQL(Optional)
+    - Check in browser if Application is working (gem.test)
+
+2. Creating your own Git branch management
+    - Execute to create and switch to new working branch: "git checkout -b [name_of_your_new_branch]"
+    - Execute to switch working branch: "git checkout [name_of_your_new_branch]"
+    - Execute to view all local branches: "git branch"
+    - Execute to fetch changes from remote branch: "git fetch [name_of_your_remote]"
+
+3. Pushing to Remote
+	- Go to Project Directory "cd xampp/htdocs/gem"
+	- Git add . (Add all changes made)
+	- Git commit -m "Comment Here" (Commit All Chages to local Branch)
+	- To push to remote from current branch, execute this line: "git push origin [name_of_your_new_branch]"
+
+### Additional Notes:
+
+1. Configure hosts and httpd-vhosts.conf
+    - remember to edit by using Administrator mode with notepad/text editor
+    - change C:\Windows\System32\drivers\etc\hosts (MAC: sudo nano /etc/hosts)
+    - add line 
+        127.0.0.1       gem.test
+
+    - Additional step for MAC: Check if "Include etc/extra/httpd-vhosts.conf" is uncommented in file (sudo nano /Applications/XAMPP/xamppfiles/etc/httpd.conf)
+    - change C:\xampp\apache\conf\extra\httpd-vhosts.conf (MAC: sudo nano /Applications/XAMPP/etc/extra/httpd-vhosts.conf)
+    - add the ff lines:
+        <VirtualHost *:80>
+            DocumentRoot "C:/xampp/htdocs/gem/public"     (MAC: DocumentRoot "/Applications/XAMPP/xamppfiles/htdocs/gem/public")
+            ServerName gem.test
+        </VirtualHost>
+
+2. Creation of Laravel Controller/Models
+    - execute "php artisan make:controller <Name>sController"
+    - execute "php artisan make:model <Name> -m"
+
+3. Building of SASS(CSS) and VUE(JS) files for Laravel Project 
+    - OPTION 1: After changing any files in /resources/assets/js or /resources/assets/css, you should build that in order to reflect the changes. To build execute: "npm run dev" in the root project folder(/xampp/htdocs/gem)
+    - OPTION 2: If you wish automatic building when changing any SASS and VUE files, you should execute "npm run watch" instead in the rood project folder(/xampp/htdocs/gem)
+
+---
+# Environments
+For the backend APIs, there will be 3 environments: DEV, UAT and PROD
+- `DEV`: for local testing
+- `UAT`: for client testing
+- `PROD`: for users 
+
+
+### Switching Environments
+*to follow*
+
+
+---
+# Collaboration Workflow
+*to follow*
+
+---
+# Guides
+If you are unaware of certain tech, you can find basic information/commands in the guides below:
+- Basics
+    - [Git](http://rogerdudler.github.io/git-guide/)
+        - useful commands:
+            - prune all stale remotes: `git remote prune origin`
+            - stash current modified/untracked files: `git stash`
+            - recover stash: `git stash apply --index`
+    - [LaravelCollective](https://laravelcollective.com/docs/master/html)
+
+            
+
+---------
 
 ## About Laravel
 
@@ -26,34 +123,3 @@ Laravel is accessible, yet powerful, providing tools needed for large, robust ap
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of any modern web application framework, making it a breeze to get started learning the framework.
 
 If you're not in the mood to read, [Laracasts](https://laracasts.com) contains over 1100 video tutorials on a range of topics including Laravel, modern PHP, unit testing, JavaScript, and more. Boost the skill level of yourself and your entire team by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for helping fund on-going Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell):
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[British Software Development](https://www.britishsoftware.co)**
-- [Fragrantica](https://www.fragrantica.com)
-- [SOFTonSOFA](https://softonsofa.com/)
-- [User10](https://user10.com)
-- [Soumettre.fr](https://soumettre.fr/)
-- [CodeBrisk](https://codebrisk.com)
-- [1Forge](https://1forge.com)
-- [TECPRESSO](https://tecpresso.co.jp/)
-- [Pulse Storm](http://www.pulsestorm.net/)
-- [Runtime Converter](http://runtimeconverter.com/)
-- [WebL'Agence](https://weblagence.com/)
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
