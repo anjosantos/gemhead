@@ -1,0 +1,31 @@
+<nav class="navbar navbar-expand-md navbar-dark bg-dark">
+    @include('inc.branding')
+
+    <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+    <ul class="navbar-nav ml-auto">
+        @if(Request::is('/'))
+            <li class="nav-item">
+                <a class="nav-link" href="/login">Login</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/register">Create Free Account</a>
+            </li>  
+        @elseif(Request::is('login'))
+            <li class="nav-item">
+                <span class="navbar-text">Don't have an account yet?</span>
+            </li>  
+            <li class="nav-item">
+                <a class="nav-link" href="/register">Create Free Account</a>
+            </li>  
+        @elseif(Request::is('register'))
+            <li class="nav-item">
+                <span class="navbar-text">Already have an account?</span>
+            </li>  
+            <li class="nav-item">
+                <a class="nav-link" href="/login">Login</a>
+            </li> 
+        @endif
+        
+    </ul>
+    </div>
+</nav>
