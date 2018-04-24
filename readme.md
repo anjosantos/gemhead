@@ -55,14 +55,18 @@ The following software needs to be installed on any dev machine:
     - remember to edit by using Administrator mode with notepad/text editor
     - change `C:\Windows\System32\drivers\etc\hosts` (MAC: `sudo nano /etc/hosts`)
     - add line 
+    ```
         127.0.0.1       gem.test
+    ```
     - Additional step for MAC: Check if `Include etc/extra/httpd-vhosts.conf` is uncommented in file (`sudo nano /Applications/XAMPP/xamppfiles/etc/httpd.conf`)
     - change `C:\xampp\apache\conf\extra\httpd-vhosts.conf` (MAC: `sudo nano /Applications/XAMPP/etc/extra/httpd-vhosts.conf`)
     - add the ff lines:
+    ```
         <VirtualHost *:80>
             DocumentRoot "C:/xampp/htdocs/gem/public"     (MAC: DocumentRoot "/Applications/XAMPP/xamppfiles/htdocs/gem/public")
             ServerName gem.test
         </VirtualHost>
+    ```
 
 2. Creation of Laravel Controller/Models
     - execute `php artisan make:controller <Name>sController`
