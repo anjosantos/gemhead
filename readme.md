@@ -27,7 +27,15 @@ The following software needs to be installed on any dev machine:
 
 ---
 # Dev Workflow
-1. Clone the project(Non Database setup).
+1. Prerequisites of Git Cloning
+    - [Generate your SSH Keys](https://help.github.com/articles/connecting-to-github-with-ssh/)
+    - Register your SSH key to our Gitlab repo: anjosantos92/gem
+    - Configure your local git settings:
+        `git config --global user.name "<user name in Gitlab>"`
+        `git config --global user.email "<email in Gitlab>"`
+
+
+2. Clone the project(Non Database setup).
 	- Open Git Bash/Terminal
     - Change Directory to xampp/htdocs: `cd xampp/htdocs`
 	- Execute the following command: `git clone git@gitlab.com:anjosantos92/gem.git`
@@ -37,13 +45,13 @@ The following software needs to be installed on any dev machine:
 	- Run Xammp: Apache, MySQL(Optional)
     - Check in browser if Application is working (gem.test)
 
-2. Creating your own Git branch management
+3. Creating your own Git branch management
     - Execute to create and switch to new working branch: `git checkout -b [name_of_your_new_branch]`
     - Execute to switch working branch: `git checkout [name_of_your_new_branch]`
     - Execute to view all local branches: `git branch`
     - Execute to fetch changes from remote branch: `git fetch [name_of_your_remote]`
 
-3. Pushing to Remote
+4. Pushing to Remote
 	- Go to Project Directory `cd xampp/htdocs/gem`
 	- `git add . ` (Add all changes made)
 	- Commit: `git ccommit -m "Comment Here"` (Commit All Chages to local Branch)
