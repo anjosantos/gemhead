@@ -18,4 +18,10 @@ Route::get('/register', 'PagesController@getRegister');
 
 Route::post('/register/submit', 'UsersController@create');
 
+
+
+Route::post('/login/checklogin', 'LoginController@checkLogin');
+Route::get('/login/successlogin', 'LoginController@successLogin');
+Route::get('/logout', 'LoginController@logout');
+
 #Route::resource('/users', 'UsersController'); to import all routes for users (create, show, update, destroy, edit)
