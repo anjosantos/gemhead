@@ -54,7 +54,7 @@ The following software needs to be installed on any dev machine:
 4. Pushing to Remote
 	- Go to Project Directory `cd xampp/htdocs/gem`
 	- `git add . ` (Add all changes made)
-	- Commit: `git ccommit -m "Comment Here"` (Commit All Chages to local Branch)
+	- Commit: `git commit -m "Comment Here"` (Commit All Chages to local Branch)
 	- To push to remote from current branch, execute this line: `git push origin [name_of_your_new_branch]`
 
 ### Additional Notes:
@@ -106,6 +106,10 @@ If you are unaware of certain tech, you can find basic information/commands in t
 - Basics
     - [Git](http://rogerdudler.github.io/git-guide/)
         - useful commands:
+            - check status: `git status`
+            - check branches: `git branch`
+            - create new branch and checkout(local): `git checkout -b [name]`
+            - push branch on remote: `git push origin [name_of_new_branch]`
             - prune all stale remotes: `git remote prune origin`
             - stash current modified/untracked files: `git stash`
             - recover stash: `git stash apply --index`
