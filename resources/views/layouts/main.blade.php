@@ -9,7 +9,7 @@
 </head>
 <body>
     @include('inc.nav.navbar-main')
-    <div class="container">        
+    <div class="main container mt-4" style="margin-bottom: 100px;">        
         <div class="row">
             <div class="col-md-8 col-lg-8">
                 @include('inc.messages')

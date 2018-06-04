@@ -9,7 +9,7 @@
 </head>
 <body>
     @include('inc.nav.navbar-landing')
-    <div class="container">
+    <div class="main container mt-4">
         @if(Request::is('/'))
             @include('inc.hero')    
         @endif

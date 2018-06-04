@@ -6,19 +6,6 @@
 <br />
 <br />
 
-@if(isset(Auth::user()->email))
-    <div class="alert alert-danger success-block">
-        <strong>Welcome {{Auth::user()->name}}</strong>
-        <br />
-        <a href="{{ url('/logout') }}" >Logout</a>
-    </div>
-@else
-    <script>
-        window.location = "/login";
-    </script>
-
-
-@endif
 
 @endsection
 

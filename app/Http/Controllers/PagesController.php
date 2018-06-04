@@ -18,4 +18,7 @@ class PagesController extends Controller
     public function getRegister(){
         return view('register');
     }
+    public function getLocation(){
+        return view('app.location');
+    }
 }

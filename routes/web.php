@@ -15,8 +15,11 @@ Route::get('/', 'PagesController@getLanding');
 Route::get('/home', 'PagesController@getHome');
 Route::get('/login', 'PagesController@getLogin');
 Route::get('/register', 'PagesController@getRegister');
+Route::get('/location', 'LocationsController@getLocations');
 
 Route::post('/register/submit', 'UsersController@create');
+
+Route::post('/location/new/submit', 'LocationsController@submit');
 
 
 
