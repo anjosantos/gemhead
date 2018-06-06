@@ -18,11 +18,10 @@ Route::get('/register', 'PagesController@getRegister');
 
 Route::post('/register/submit', 'UsersController@create');
 
-Route::get('/location', 'LocationsController@getLocations');
-Route::post('/location/new/submit', 'LocationsController@submit');
-
-Route::get('/category', 'CategoriesController@getCategories');
-Route::post('/category/new/submit', 'CategoriesController@submit');
+Route::resource('location', 'LocationsController');
+Route::resource('category', 'CategoriesController');
+Route::resource('attribute', 'AttributesController');
+Route::post('/attribute/addValue', 'AttributesController@addValue');
 
 Route::post('/login/checklogin', 'LoginController@checkLogin');
 Route::get('/login/successlogin', 'LoginController@successLogin');

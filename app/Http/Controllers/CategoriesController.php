@@ -2,17 +2,47 @@
 
 namespace App\Http\Controllers;
 
+use DB;
 use Illuminate\Http\Request;
 use App\Category;
+use App\Attribute;
 
 class CategoriesController extends Controller
 {
-    function submit(Request $request){
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $categories = Category::all();
+        return view('app.category.index')->with('categories', $categories);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
         $this->validate($request, [
             'name' => 'required'
         ]);
 
-        //Create new Location
+        //Create new Category
         $category = new Category;
         $category->name = $request->input('name');
         $category->save();
@@ -20,9 +50,53 @@ class CategoriesController extends Controller
         return redirect('/category')->with('success','Category Created');
     }
 
-    function getCategories(){
-        $categories = Category::all();
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        $category = Category::find($id);
+        $notattributesids = DB::table('attributes')->join('attribute_category','attributes.id', '=', 'attribute_category.attribute_id')->select('attributes.id')->where('attribute_category.category_id',$id)->pluck('id');
+        $notattributes = DB::table('attributes')->whereNotIn('attributes.id', $notattributesids)->get();
 
-        return view('app.category')->with('categories', $categories);
+
+        return view('app.category.show')->with('category', $category)->with('notattributes', $notattributes);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
     }
 }

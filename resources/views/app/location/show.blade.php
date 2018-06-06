@@ -1,10 +1,10 @@
 @extends('layouts.main')
 
 @section('content')
-<h1>Locations</h1>
+<a class="btn btn-default" href="{{ url()->previous() }}">Go Back</a>
+<h1>Location ID: {{$location->id}}</h1>
 <br />
 <br />
-@if(count($locations) > 0)
     <table class="table">
         <thead>
             <tr>
@@ -15,35 +15,33 @@
             </tr>
         </thead>
         <tbody> 
-        @foreach($locations as $location)
             <tr>
             <th scope="row">{{$location->id}}</th>
             <td>{{$location->country}}</td>
             <td>{{$location->province}}</td>
             <td>{{$location->city}}</td>
             </tr>
-        @endforeach
         </tbody>
     </table>
-@endif
+
 
 <br />
 <br />
 {!! Form::open(['url' => 'location/new/submit']) !!}
     <div class="form-group">
         {{Form::label('country', 'Country')}}
-        {{Form::text('country', '', ['class' => 'form-control', 'placeholder' => 'Enter Country'])}}
+        {{Form::text('country', $location->country, ['class' => 'form-control'])}}
     </div>
     <div class="form-group">
         {{Form::label('province', 'Province')}}
-        {{Form::text('province', '', ['class' => 'form-control', 'placeholder' => 'Enter Province'])}}
+        {{Form::text('province', $location->province, ['class' => 'form-control'])}}
     </div>
     <div class="form-group">
         {{Form::label('city', 'City')}}
-        {{Form::text('city', '', ['class' => 'form-control', 'placeholder' => 'Enter City'])}}
+        {{Form::text('city', $location->city, ['class' => 'form-control'])}}
     </div>
     <div>
-        {{Form::submit('Create Location', ['class' => 'btn btn-primary'])}}
+        {{Form::submit('Edit Location', ['class' => 'btn btn-primary'])}}
     </div>
 {!! Form::close() !!}
 

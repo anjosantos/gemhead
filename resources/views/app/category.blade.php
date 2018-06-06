@@ -10,6 +10,7 @@
             <tr>
             <th scope="col">#</th>
             <th scope="col">Name</th>
+            <th scope="col">Actions</th>
             </tr>
         </thead>
         <tbody> 
@@ -17,6 +18,7 @@
             <tr>
             <th scope="row">{{$category->id}}</th>
             <td>{{$category->name}}</td>
+            <td></td>
             </tr>
         @endforeach
         </tbody>

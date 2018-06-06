@@ -2,6 +2,14 @@
     @include('inc.branding')
 
     <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+    <ul class="navbar-nav mr-auto">
+        <li class="{{Request::is('about') ? 'active ' : ''}}nav-item">
+        <a class="nav-link" href="/about">About</a>
+        </li>
+        <li class="{{Request::is('contact') ? 'active ' : ''}}nav-item">
+        <a class="nav-link" href="/contact">Contact</a>
+        </li>
+    </ul>
     <ul class="navbar-nav ml-auto">
         @if(Request::is('/'))
             <li class="nav-item">

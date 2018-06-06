@@ -3,23 +3,17 @@
 
     <div class="collapse navbar-collapse" id="navbarsExampleDefault">
     <ul class="navbar-nav mr-auto">
-        <li class="{{Request::is('home') ? 'active ' : ''}}nav-item">
-        <a class="nav-link" href="/home">Home</a>
-        </li>
-        <li class="{{Request::is('about') ? 'active ' : ''}}nav-item">
-        <a class="nav-link" href="/about">About</a>
-        </li>
-        <li class="{{Request::is('contact') ? 'active ' : ''}}nav-item">
-        <a class="nav-link" href="/contact">Contact</a>
-        </li>
         <li class="{{Request::is('messages') ? 'active ' : ''}}nav-item">
-        <a class="nav-link" href="/messages">Messages</a>
+            <a class="nav-link" href="/messages">Messages</a>
         </li>
         <li class="{{Request::is('location') ? 'active ' : ''}}nav-item">
-        <a class="nav-link" href="/location">Locations</a>
+            <a class="nav-link" href="/location">Locations</a>
         </li>
         <li class="{{Request::is('category') ? 'active ' : ''}}nav-item">
-        <a class="nav-link" href="/category">Categories</a>
+            <a class="nav-link" href="/category">Categories</a>
+        </li>
+        <li class="{{Request::is('attribute') ? 'active ' : ''}}nav-item">
+            <a class="nav-link" href="/attribute">Attributes</a>
         </li>
     </ul>
     <form class="form-inline my-2 my-lg-0">
