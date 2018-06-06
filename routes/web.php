@@ -15,13 +15,14 @@ Route::get('/', 'PagesController@getLanding');
 Route::get('/home', 'PagesController@getHome');
 Route::get('/login', 'PagesController@getLogin');
 Route::get('/register', 'PagesController@getRegister');
-Route::get('/location', 'LocationsController@getLocations');
 
 Route::post('/register/submit', 'UsersController@create');
 
+Route::get('/location', 'LocationsController@getLocations');
 Route::post('/location/new/submit', 'LocationsController@submit');
 
-
+Route::get('/category', 'CategoriesController@getCategories');
+Route::post('/category/new/submit', 'CategoriesController@submit');
 
 Route::post('/login/checklogin', 'LoginController@checkLogin');
 Route::get('/login/successlogin', 'LoginController@successLogin');

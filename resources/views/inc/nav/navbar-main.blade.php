@@ -18,6 +18,9 @@
         <li class="{{Request::is('location') ? 'active ' : ''}}nav-item">
         <a class="nav-link" href="/location">Locations</a>
         </li>
+        <li class="{{Request::is('category') ? 'active ' : ''}}nav-item">
+        <a class="nav-link" href="/category">Categories</a>
+        </li>
     </ul>
     <form class="form-inline my-2 my-lg-0">
         <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search">
