@@ -27,7 +27,7 @@
 
 <br />
 <br />
-{!! Form::open(['url' => 'location/new/submit']) !!}
+{!! Form::open(['action' => ['LocationsController@update', $location->id], 'method' => 'POST']) !!}
     <div class="form-group">
         {{Form::label('country', 'Country')}}
         {{Form::text('country', $location->country, ['class' => 'form-control'])}}
@@ -40,11 +40,17 @@
         {{Form::label('city', 'City')}}
         {{Form::text('city', $location->city, ['class' => 'form-control'])}}
     </div>
+    {{Form::hidden('_method','PUT')}}
     <div>
         {{Form::submit('Edit Location', ['class' => 'btn btn-primary'])}}
     </div>
 {!! Form::close() !!}
-
+<div>
+    {!! Form::open(['action' => ['LocationsController@destroy', $location->id], 'method' => 'POST', 'class' => 'pull-right']) !!}
+        {{Form::hidden('_method','DELETE')}}
+        {{Form::submit('Delete', ['class' => 'btn btn-danger'])}}
+    {!! Form::close() !!}
+</div>
 @endsection
 
 @section('sidebar')

@@ -23,16 +23,23 @@
 
 <br />
 <br />
-{!! Form::open(['action' => 'CategoriesController@store', 'method' => 'POST']) !!}
+{!! Form::open(['action' => ['CategoriesController@update', $category->id], 'method' => 'POST']) !!}
     <div class="form-group">
         {{Form::label('name', 'Category Name')}}
         {{Form::text('name', $category->name, ['class' => 'form-control'])}}
+        {{Form::hidden('_method','PUT')}}
     </div>
     <div>
         {{Form::submit('Edit Category', ['class' => 'btn btn-primary'])}}
     </div>
 {!! Form::close() !!}
 <br />
+<div>
+    {!! Form::open(['action' => ['CategoriesController@destroy', $category->id], 'method' => 'POST', 'class' => 'pull-right']) !!}
+        {{Form::hidden('_method','DELETE')}}
+        {{Form::submit('Delete', ['class' => 'btn btn-danger'])}}
+    {!! Form::close() !!}
+</div>
 <br />
 <h2>Attributes</h2>
 @if(count($category->attributes) > 0)

@@ -81,7 +81,16 @@ class AttributesController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $this->validate($request, [
+            'name' => 'required'
+        ]);
+
+        //Update new Attribute
+        $attribute = Attribute::find($id);
+        $attribute->name = $request->input('name');
+        $attribute->save();
+
+        return redirect('/attribute')->with('success','Attribute Created');
     }
 
     /**
@@ -92,7 +101,10 @@ class AttributesController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $attribute = Attribute::find($id);
+        $attribute->delete();
+
+        return redirect('/attribute')->with('success','Attribute Deleted');
     }
 
     public function addValue(Request $request){

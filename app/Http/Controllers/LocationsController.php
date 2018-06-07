@@ -84,7 +84,20 @@ class LocationsController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $this->validate($request, [
+            'country' => 'required',
+            'province' => 'required',
+            'city' => 'required'
+        ]);
+
+        //Update new Location
+        $location = Location::find($id);
+        $location->country = $request->input('country');
+        $location->province = $request->input('province');
+        $location->city = $request->input('city');
+        $location->save();
+
+        return redirect('/location')->with('success','Location Updated');
     }
 
     /**
@@ -95,6 +108,9 @@ class LocationsController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $location = Location::find($id);
+        $location->delete();
+
+        return redirect('/location')->with('success','Location Deleted');
     }
 }
