@@ -3,6 +3,9 @@
 
     <div class="collapse navbar-collapse" id="navbarsExampleDefault">
     <ul class="navbar-nav mr-auto">
+        <li class="{{Request::is('listing') ? 'active ' : ''}}nav-item">
+            <a class="nav-link" href="/listing">Listings</a>
+        </li>
         <li class="{{Request::is('messages') ? 'active ' : ''}}nav-item">
             <a class="nav-link" href="/messages">Messages</a>
         </li>

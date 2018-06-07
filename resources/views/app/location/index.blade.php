@@ -12,6 +12,7 @@
             <th scope="col">Country</th>
             <th scope="col">Province</th>
             <th scope="col">City</th>
+            <th scope="col">Actions</th>
             </tr>
         </thead>
         <tbody> 
@@ -21,6 +22,12 @@
             <td>{{$location->country}}</td>
             <td>{{$location->province}}</td>
             <td>{{$location->city}}</td>
+            <td>
+                {!! Form::open(['action' => ['LocationsController@destroy', $location->id], 'method' => 'POST']) !!}
+                    {{Form::hidden('_method','DELETE')}}
+                    {{Form::submit('Delete', ['class' => 'btn btn-danger'])}}
+                {!! Form::close() !!}
+            </td>
             </tr>
         @endforeach
         </tbody>
@@ -29,6 +36,7 @@
 
 <br />
 <br />
+<h2>Create New Location</h2>
 {!! Form::open(['action' => 'LocationsController@store', 'method' => 'POST']) !!}
     <div class="form-group">
         {{Form::label('country', 'Country')}}

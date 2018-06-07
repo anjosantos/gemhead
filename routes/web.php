@@ -20,8 +20,11 @@ Route::post('/register/submit', 'UsersController@create');
 
 Route::resource('location', 'LocationsController');
 Route::resource('category', 'CategoriesController');
+Route::get('/category/addattribute/{cid}/{aid}','CategoriesController@addAttribute');
+Route::get('/category/removeattribute/{cid}/{aid}','CategoriesController@removeAttribute');
 Route::resource('attribute', 'AttributesController');
-Route::post('/attribute/addValue', 'AttributesController@addValue');
+Route::resource('attributevalue', 'AttributeValuesController');
+Route::resource('listing', 'ListingsController');
 
 Route::post('/login/checklogin', 'LoginController@checkLogin');
 Route::get('/login/successlogin', 'LoginController@successLogin');

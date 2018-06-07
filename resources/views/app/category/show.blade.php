@@ -2,27 +2,9 @@
 
 @section('content')
 <a class="btn btn-default" href="{{ url()->previous() }}">Go Back</a>
-<h1>Categories</h1>
+<h1>Category {{$category->name}}</h1>
 <br />
-<br />
-    <table class="table">
-        <thead>
-            <tr>
-            <th scope="col">#</th>
-            <th scope="col">Name</th>
-            </tr>
-        </thead>
-        <tbody> 
-            <tr>
-            <th scope="row">{{$category->id}}</th>
-            <td>{{$category->name}}</td>
-            </tr>
-        </tbody>
-    </table>
-
-
-<br />
-<br />
+<h2>Update Category</h2>
 {!! Form::open(['action' => ['CategoriesController@update', $category->id], 'method' => 'POST']) !!}
     <div class="form-group">
         {{Form::label('name', 'Category Name')}}
@@ -30,7 +12,7 @@
         {{Form::hidden('_method','PUT')}}
     </div>
     <div>
-        {{Form::submit('Edit Category', ['class' => 'btn btn-primary'])}}
+        {{Form::submit('Update Category', ['class' => 'btn btn-primary'])}}
     </div>
 {!! Form::close() !!}
 <br />
@@ -41,7 +23,10 @@
     {!! Form::close() !!}
 </div>
 <br />
-<h2>Attributes</h2>
+<hr>
+<br />
+<br />
+<h2>Category Attributes</h2>
 @if(count($category->attributes) > 0)
     <table class="table">
         <thead>
@@ -56,7 +41,7 @@
             <tr>
             <th scope="row"><a href="/attribute/{{$attribute->id}}">{{$attribute->id}}</a></th>
             <td>{{$attribute->name}}</td>
-            <th scope="col"><a href="">Remove</a></th>
+            <th scope="col"><a href="/category/removeattribute/{{$category->id}}/{{$attribute->id}}">Remove</a></th>
             </tr>
         @endforeach
         </tbody>
@@ -79,7 +64,7 @@
             <tr>
             <th scope="row"><a href="/attribute/{{$notattribute->id}}">{{$notattribute->id}}</a></th>
             <td>{{$notattribute->name}}</td>
-            <th scope="col"><a href="">Add</a></th>
+            <th scope="col"><a href="/category/addattribute/{{$category->id}}/{{$notattribute->id}}">Add</a></th>
             </tr>
         @endforeach
         </tbody>

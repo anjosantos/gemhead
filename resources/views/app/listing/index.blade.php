@@ -1,0 +1,42 @@
+@extends('layouts.main')
+
+@section('content')
+<h1>All Listings</h1>
+<br />
+<br />
+@if(count($listings) > 0)
+    <table class="table">
+        <thead>
+            <tr>
+            <th scope="col">#</th>
+            <th scope="col">Title</th>
+            <th scope="col">Condition</th>
+            <th scope="col">Budget</th>
+            <th scope="col">Status</th>
+            <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody> 
+        @foreach($listings as $listing)
+            <tr>
+            <th scope="row"><a href="/listing/{{$listing->id}}">{{$listing->id}}</a></th>
+            <td>{{$listing->title}}</td>
+            <td>{{$listing->condition}}</td>
+            <td>{{$listing->budget}}</td>
+            <td>{{$listing->status}}</td>
+            <td>
+                {!! Form::open(['action' => ['ListingsController@destroy', $listing->id], 'method' => 'POST']) !!}
+                    {{Form::hidden('_method','DELETE')}}
+                    {{Form::submit('Delete', ['class' => 'btn btn-danger'])}}
+                {!! Form::close() !!}
+            </td>
+            </tr>
+        @endforeach
+        </tbody>
+    </table>
+
+@endif
+
+<a href="/listing/create">Create New Listing</a>
+
+@endsection

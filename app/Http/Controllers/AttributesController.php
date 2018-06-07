@@ -106,12 +106,4 @@ class AttributesController extends Controller
 
         return redirect('/attribute')->with('success','Attribute Deleted');
     }
-
-    public function addValue(Request $request){
-        $av = new AttributeValue;
-        $av->attribute_id = $request->input('id');
-        $av->value = $request->input('value');
-        $av->save();
-        return redirect('/attribute/'.$request->input('id'))->with('success','Value Added');
-    }
 }

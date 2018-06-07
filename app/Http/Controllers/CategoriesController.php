@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use App\Category;
 use App\Attribute;
 
@@ -110,5 +111,19 @@ class CategoriesController extends Controller
         $category->delete();
 
         return redirect('/category')->with('success','Category Deleted');
+    }
+    public function addAttribute(){
+        $cid = Route::input('cid');
+        $aid = Route::input('aid');
+        $category = Category::find($cid);
+        $category->attributes()->attach($aid);
+        return redirect('/category/'.$cid)->with('success','Attribute added from Category');
+    }
+    public function removeAttribute(){
+        $cid = Route::input('cid');
+        $aid = Route::input('aid');
+        $category = Category::find($cid);
+        $category->attributes()->detach($aid);
+        return redirect('/category/'.$cid)->with('success','Attribute removed from Category');
     }
 }

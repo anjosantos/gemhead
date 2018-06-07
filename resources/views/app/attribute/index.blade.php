@@ -10,6 +10,7 @@
             <tr>
             <th scope="col">#</th>
             <th scope="col">Name</th>
+            <th scope="col">Actions</th>
             </tr>
         </thead>
         <tbody> 
@@ -17,6 +18,12 @@
             <tr>
             <th scope="row"><a href="/attribute/{{$attribute->id}}">{{$attribute->id}}</a></th>
             <td>{{$attribute->name}}</td>
+            <td>
+                {!! Form::open(['action' => ['AttributesController@destroy', $attribute->id], 'method' => 'POST']) !!}
+                    {{Form::hidden('_method','DELETE')}}
+                    {{Form::submit('Delete', ['class' => 'btn btn-danger'])}}
+                {!! Form::close() !!}
+            </td>
             </tr>
         @endforeach
         </tbody>
@@ -25,6 +32,7 @@
 
 <br />
 <br />
+<h2>Create New Attribute</h2>
 {!! Form::open(['action' => 'AttributesController@store', 'method' => 'POST']) !!}
     <div class="form-group">
         {{Form::label('name', 'Attribute Name')}}

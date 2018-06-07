@@ -3,30 +3,6 @@
 @section('content')
 <a class="btn btn-default" href="{{ url()->previous() }}">Go Back</a>
 <h1>Location ID: {{$location->id}}</h1>
-<br />
-<br />
-    <table class="table">
-        <thead>
-            <tr>
-            <th scope="col">#</th>
-            <th scope="col">Country</th>
-            <th scope="col">Province</th>
-            <th scope="col">City</th>
-            </tr>
-        </thead>
-        <tbody> 
-            <tr>
-            <th scope="row">{{$location->id}}</th>
-            <td>{{$location->country}}</td>
-            <td>{{$location->province}}</td>
-            <td>{{$location->city}}</td>
-            </tr>
-        </tbody>
-    </table>
-
-
-<br />
-<br />
 {!! Form::open(['action' => ['LocationsController@update', $location->id], 'method' => 'POST']) !!}
     <div class="form-group">
         {{Form::label('country', 'Country')}}
@@ -42,7 +18,7 @@
     </div>
     {{Form::hidden('_method','PUT')}}
     <div>
-        {{Form::submit('Edit Location', ['class' => 'btn btn-primary'])}}
+        {{Form::submit('Update Location', ['class' => 'btn btn-primary'])}}
     </div>
 {!! Form::close() !!}
 <div>

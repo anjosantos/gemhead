@@ -25,6 +25,7 @@
 
 <br />
 <br />
+<h2>Create New Category</h2>
 {!! Form::open(['action' => 'CategoriesController@store', 'method' => 'POST']) !!}
     <div class="form-group">
         {{Form::label('name', 'Category Name')}}
