@@ -1,6 +1,45 @@
 @extends('layouts.main')
 
 @section('content')
+<script>
+$(document).ready(function(){
+
+    var defaultoptionProvince = '<option selected="selected" value="">Pick a Province...</option>';
+    var defaultoptionCity = '<option selected="selected" value="">Pick a City...</option>';
+
+    $('#country').change(function(e){
+            console.log(e);
+            var selected = e.target.value;
+
+            $("#province").html(defaultoptionProvince);
+            $("#city").html(defaultoptionCity);
+
+            $.ajax({
+                type:'POST',
+                url:'/listing/'+selected+'/getprovinces',
+                data:'_token = <?php echo csrf_token() ?>',
+                success:function(data){
+                    $("#province").html(data.provinces);
+                }
+            });
+    });
+
+    $('#province').change(function(e){
+            console.log(e);
+            var selected = e.target.value;
+
+            $("#city").html(defaultoptionCity);
+            $.ajax({
+                type:'POST',
+                url:'/listing/'+$("#country").val()+'/'+selected+'/getcities',
+                data:'_token = <?php echo csrf_token() ?>',
+                success:function(data){
+                    $("#city").html(data.cities);
+                }
+            });
+    });
+});
+</script>
 <h1>Create New Listing</h1>
 
 <br />
@@ -19,6 +58,22 @@
         {{Form::text('budget', '', ['class' => 'form-control', 'placeholder' => 'Enter Budget'])}}
     </div>
     <div class="form-group">
+        {{Form::label('category', 'Category')}}
+        {{Form::select('category', $categories, null, ['class' => 'form-control', 'placeholder' => 'Pick a Category...'])}}
+    </div>
+    <div class="form-group">
+        {{Form::label('country', 'Country')}}
+        {{Form::select('country', $countries, null, ['class' => 'form-control', 'placeholder' => 'Pick a Country...'])}}
+    </div>
+    <div class="form-group">
+        {{Form::label('province', 'Province')}}
+        {{Form::select('province', [''=>'Pick a Province...'], null, ['class' => 'form-control'])}}
+    </div>
+    <div class="form-group">
+        {{Form::label('city', 'City')}}
+        {{Form::select('city', [''=>'Pick a City...'], null, ['class' => 'form-control'])}}
+    </div>
+    <div class="form-group">
         {{Form::label('description', 'Description')}}
         {{Form::textarea('description', '', ['class' => 'form-control', 'placeholder' => 'Enter Description'])}}
     </div>
@@ -26,6 +81,8 @@
     <div>
         {{Form::submit('Create Listing', ['class' => 'btn btn-primary'])}}
     </div>
+    <div id = 'msg'>This message will be replaced using Ajax. 
+         Click the button to replace the message.</div>
 {!! Form::close() !!}
 
 @endsection

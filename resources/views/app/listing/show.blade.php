@@ -1,7 +1,47 @@
 @extends('layouts.main')
 
 @section('content')
-<h1>Create New Listing</h1>
+<script>
+$(document).ready(function(){
+
+    var defaultoptionProvince = '<option selected="selected" value="">Pick a Province...</option>';
+    var defaultoptionCity = '<option selected="selected" value="">Pick a City...</option>';
+
+    $('#country').change(function(e){
+            console.log(e);
+            var selected = e.target.value;
+
+            $("#province").html(defaultoptionProvince);
+            $("#city").html(defaultoptionCity);
+
+            $.ajax({
+                type:'POST',
+                url:'/listing/'+selected+'/getprovinces',
+                data:'_token = <?php echo csrf_token() ?>',
+                success:function(data){
+                    $("#province").html(data.provinces);
+                }
+            });
+    });
+
+    $('#province').change(function(e){
+            console.log(e);
+            var selected = e.target.value;
+            
+            $("#city").html(defaultoptionCity);
+
+            $.ajax({
+                type:'POST',
+                url:'/listing/'+$("#country").val()+'/'+selected+'/getcities',
+                data:'_token = <?php echo csrf_token() ?>',
+                success:function(data){
+                    $("#city").html(data.cities);
+                }
+            });
+    });
+});
+</script>
+<h1>Listing</h1>
 
 <br />
 <br />
@@ -17,6 +57,22 @@
     <div class="form-group">
         {{Form::label('budget', 'Budget')}}
         {{Form::text('budget', $listing->budget, ['class' => 'form-control'])}}
+    </div>
+    <div class="form-group">
+        {{Form::label('category', 'Category')}}
+        {{Form::select('category', $categories, $listing->category->id, ['class' => 'form-control'])}}
+    </div>
+    <div class="form-group">
+        {{Form::label('country', 'Country')}}
+        {{Form::select('country', $countries, $listing->location->country, ['class' => 'form-control'])}}
+    </div>
+    <div class="form-group">
+        {{Form::label('province', 'Province')}}
+        {{Form::select('province', $provinces, $listing->location->province, ['class' => 'form-control'])}}
+    </div>
+    <div class="form-group">
+        {{Form::label('city', 'City')}}
+        {{Form::select('city', $cities, $listing->location->city, ['class' => 'form-control'])}}
     </div>
     <div class="form-group">
         {{Form::label('description', 'Description')}}

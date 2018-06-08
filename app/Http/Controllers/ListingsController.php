@@ -3,7 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use App\Listing;
+use App\Category;
+use App\Location;
+use Auth;
 
 class ListingsController extends Controller
 {
@@ -25,7 +29,11 @@ class ListingsController extends Controller
      */
     public function create()
     {
-        return view('app.listing.create');
+        $categories = Category::pluck('name', 'id');
+        $countries = Location::groupBy('country')->pluck('country','country');
+        return view('app.listing.create')
+            ->with('categories', $categories)
+            ->with('countries', $countries);
     }
 
     /**
@@ -42,12 +50,17 @@ class ListingsController extends Controller
             'budget' => 'required',
             'description' => 'required'
         ]);
+        $location = Location::where([
+                        ['country', '=', $request->input('country')],
+                        ['province', '=', $request->input('province')],
+                        ['city', '=', $request->input('city')]
+                        ])->first();
 
         //Create new Listing
         $listing = new Listing;
-        $listing->user_id = 0;//to be changed
-        $listing->category_id = 0;
-        $listing->location_id = 0;
+        $listing->user_id = Auth::user()->id;
+        $listing->category_id = $request->input('category');
+        $listing->location_id = $location->id;
         $listing->title = $request->input('title');
         $listing->condition = $request->input('condition');
         $listing->budget = $request->input('budget');
@@ -69,7 +82,19 @@ class ListingsController extends Controller
     public function show($id)
     {
         $listing = Listing::find($id);
-        return view('app.listing.show')->with('listing', $listing);
+        $categories = Category::pluck('name', 'id');
+        $countries = Location::groupBy('country')->pluck('country','country');
+        $provinces = Location::groupBy('province')->where('country', '=', $listing->location->country)->pluck('province','province');
+        $cities = Location::groupBy('city')->where([
+            ['country', '=', $listing->location->country],
+            ['province', '=', $listing->location->province]
+            ])->pluck('city','city');
+        return view('app.listing.show')
+            ->with('listing', $listing)
+            ->with('categories', $categories)
+            ->with('countries', $countries)
+            ->with('provinces', $provinces)
+            ->with('cities', $cities);
     }
 
     /**
@@ -99,11 +124,17 @@ class ListingsController extends Controller
             'description' => 'required'
         ]);
 
+        $location = Location::where([
+            ['country', '=', $request->input('country')],
+            ['province', '=', $request->input('province')],
+            ['city', '=', $request->input('city')]
+            ])->first();
+
         //Update new Listing
         $listing = Listing::find($id);
-        $listing->user_id = 0;//to be changed
-        $listing->category_id = 0;
-        $listing->location_id = 0;
+        $listing->user_id = Auth::user()->id;
+        $listing->category_id = $request->input('category');
+        $listing->location_id = $location->id;
         $listing->title = $request->input('title');
         $listing->condition = $request->input('condition');
         $listing->budget = $request->input('budget');
@@ -128,5 +159,27 @@ class ListingsController extends Controller
         $listing->delete();
 
         return redirect('/listing')->with('success','Listing Deleted');
+    }
+    public function getProvinces(){
+        $country = Route::input('country');
+        $provinces = Location::groupBy('province')->where('country', '=', $country)->pluck('province','province');
+        $provinceshtml = '<option selected="selected" value="">Pick a Province...</option>';
+        foreach ($provinces as $province) {
+            $provinceshtml = $provinceshtml . '<option value="'.$province.'">'.$province.'</option>';
+        }
+        return response()->json(array('provinces'=> $provinceshtml), 200);
+    }
+    public function getCities(){
+        $province = Route::input('province');
+        $country = Route::input('country');
+        $cities = Location::groupBy('city')->where([
+            ['country', '=', $country],
+            ['province', '=', $province]
+            ])->pluck('city','city');
+        $citieshtml = '<option selected="selected" value="">Pick a City...</option>';
+        foreach ($cities as $city) {
+            $citieshtml = $citieshtml . '<option value="'.$city.'">'.$city.'</option>';
+        }
+        return response()->json(array('cities'=> $citieshtml), 200);
     }
 }

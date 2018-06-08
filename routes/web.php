@@ -25,6 +25,8 @@ Route::get('/category/removeattribute/{cid}/{aid}','CategoriesController@removeA
 Route::resource('attribute', 'AttributesController');
 Route::resource('attributevalue', 'AttributeValuesController');
 Route::resource('listing', 'ListingsController');
+Route::post('/listing/{country}/getprovinces','ListingsController@getProvinces');
+Route::post('/listing/{country}/{province}/getcities','ListingsController@getCities');
 
 Route::post('/login/checklogin', 'LoginController@checkLogin');
 Route::get('/login/successlogin', 'LoginController@successLogin');
