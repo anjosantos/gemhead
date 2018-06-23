@@ -7,9 +7,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Category;
 use App\Attribute;
+use App\Http\Traits\AppUtil;
 
 class CategoriesController extends Controller
 {
+    use AppUtil;
     /**
      * Display a listing of the resource.
      *
@@ -17,6 +19,7 @@ class CategoriesController extends Controller
      */
     public function index()
     {
+        $this->checkIfAdmin();
         $categories = Category::all();
         return view('app.category.index')->with('categories', $categories);
     }
@@ -39,6 +42,7 @@ class CategoriesController extends Controller
      */
     public function store(Request $request)
     {
+        $this->checkIfAdmin();
         $this->validate($request, [
             'name' => 'required'
         ]);
@@ -59,6 +63,7 @@ class CategoriesController extends Controller
      */
     public function show($id)
     {
+        $this->checkIfAdmin();
         $category = Category::find($id);
         $notattributesids = DB::table('attributes')->join('attribute_category','attributes.id', '=', 'attribute_category.attribute_id')->select('attributes.id')->where('attribute_category.category_id',$id)->pluck('id');
         $notattributes = DB::table('attributes')->whereNotIn('attributes.id', $notattributesids)->get();
@@ -87,6 +92,7 @@ class CategoriesController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $this->checkIfAdmin();
         $this->validate($request, [
             'name' => 'required'
         ]);
@@ -107,12 +113,14 @@ class CategoriesController extends Controller
      */
     public function destroy($id)
     {
+        $this->checkIfAdmin();
         $category = Category::find($id);
         $category->delete();
 
         return redirect('/category')->with('success','Category Deleted');
     }
     public function addAttribute(){
+        $this->checkIfAdmin();
         $cid = Route::input('cid');
         $aid = Route::input('aid');
         $category = Category::find($cid);
@@ -120,6 +128,7 @@ class CategoriesController extends Controller
         return redirect('/category/'.$cid)->with('success','Attribute added from Category');
     }
     public function removeAttribute(){
+        $this->checkIfAdmin();
         $cid = Route::input('cid');
         $aid = Route::input('aid');
         $category = Category::find($cid);

@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Location;
+use App\Http\Traits\AppUtil;
 
 class LocationsController extends Controller
 {
+    use AppUtil;
     /**
      * Display a listing of the resource.
      *
@@ -14,6 +16,7 @@ class LocationsController extends Controller
      */
     public function index()
     {
+        $this->checkIfAdmin();
         $locations = Location::all();
         return view('app.location.index')->with('locations', $locations);
     }
@@ -36,6 +39,7 @@ class LocationsController extends Controller
      */
     public function store(Request $request)
     {
+        $this->checkIfAdmin();
         $this->validate($request, [
             'country' => 'required',
             'province' => 'required',
@@ -60,6 +64,7 @@ class LocationsController extends Controller
      */
     public function show($id)
     {
+        $this->checkIfAdmin();
         $location = Location::find($id);
         return view('app.location.show')->with('location', $location);
     }
@@ -84,6 +89,7 @@ class LocationsController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $this->checkIfAdmin();
         $this->validate($request, [
             'country' => 'required',
             'province' => 'required',
@@ -108,6 +114,7 @@ class LocationsController extends Controller
      */
     public function destroy($id)
     {
+        $this->checkIfAdmin();
         $location = Location::find($id);
         $location->delete();
 

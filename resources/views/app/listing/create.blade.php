@@ -4,40 +4,56 @@
 <script>
 $(document).ready(function(){
 
+    $('#category').change(function(e){
+        console.log(e);
+        var selected = e.target.value;
+        $("#attributes").html("");
+
+        $.ajax({
+            type:'POST',
+            url:'/listing/getcategories/'+selected,
+            data:'_token = <?php echo csrf_token() ?>',
+            success:function(data){
+                $("#attributes").html(data.attributes);
+                //alert(data.attributes);
+            }
+        });
+    });
     var defaultoptionProvince = '<option selected="selected" value="">Pick a Province...</option>';
     var defaultoptionCity = '<option selected="selected" value="">Pick a City...</option>';
 
     $('#country').change(function(e){
-            console.log(e);
-            var selected = e.target.value;
+        console.log(e);
+        var selected = e.target.value;
 
-            $("#province").html(defaultoptionProvince);
-            $("#city").html(defaultoptionCity);
+        $("#province").html(defaultoptionProvince);
+        $("#city").html(defaultoptionCity);
 
-            $.ajax({
-                type:'POST',
-                url:'/listing/'+selected+'/getprovinces',
-                data:'_token = <?php echo csrf_token() ?>',
-                success:function(data){
-                    $("#province").html(data.provinces);
-                }
-            });
+        $.ajax({
+            type:'POST',
+            url:'/listing/'+selected+'/getprovinces',
+            data:'_token = <?php echo csrf_token() ?>',
+            success:function(data){
+                $("#province").html(data.provinces);
+            }
+        });
     });
 
     $('#province').change(function(e){
-            console.log(e);
-            var selected = e.target.value;
+        console.log(e);
+        var selected = e.target.value;
 
-            $("#city").html(defaultoptionCity);
-            $.ajax({
-                type:'POST',
-                url:'/listing/'+$("#country").val()+'/'+selected+'/getcities',
-                data:'_token = <?php echo csrf_token() ?>',
-                success:function(data){
-                    $("#city").html(data.cities);
-                }
-            });
+        $("#city").html(defaultoptionCity);
+        $.ajax({
+            type:'POST',
+            url:'/listing/'+$("#country").val()+'/'+selected+'/getcities',
+            data:'_token = <?php echo csrf_token() ?>',
+            success:function(data){
+                $("#city").html(data.cities);
+            }
+        });
     });
+    
 });
 </script>
 <h1>Create New Listing</h1>
@@ -61,6 +77,7 @@ $(document).ready(function(){
         {{Form::label('category', 'Category')}}
         {{Form::select('category', $categories, null, ['class' => 'form-control', 'placeholder' => 'Pick a Category...'])}}
     </div>
+    <div id="attributes"></div>
     <div class="form-group">
         {{Form::label('country', 'Country')}}
         {{Form::select('country', $countries, null, ['class' => 'form-control', 'placeholder' => 'Pick a Country...'])}}

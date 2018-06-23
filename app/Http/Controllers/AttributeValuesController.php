@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\AttributeValue;
+use App\Http\Traits\AppUtil;
 
 class AttributeValuesController extends Controller
 {
+    use AppUtil;
     /**
      * Display a listing of the resource.
      *
@@ -35,6 +37,7 @@ class AttributeValuesController extends Controller
      */
     public function store(Request $request)
     {
+        $this->checkIfAdmin();
         $av = new AttributeValue;
         $av->attribute_id = $request->input('id');
         $av->value = $request->input('value');
@@ -84,6 +87,7 @@ class AttributeValuesController extends Controller
      */
     public function destroy($id)
     {
+        $this->checkIfAdmin();
         $attributevalue = AttributeValue::find($id);
         $attributevalue->delete();
 

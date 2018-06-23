@@ -27,6 +27,7 @@ Route::resource('attributevalue', 'AttributeValuesController');
 Route::resource('listing', 'ListingsController');
 Route::post('/listing/{country}/getprovinces','ListingsController@getProvinces');
 Route::post('/listing/{country}/{province}/getcities','ListingsController@getCities');
+Route::post('/listing/getcategories/{category}','ListingsController@getCategories');
 
 Route::post('/login/checklogin', 'LoginController@checkLogin');
 Route::get('/login/successlogin', 'LoginController@successLogin');

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use App\Listing;
 use App\Category;
 use App\Location;
+use App\AttributeListing;
 use Auth;
 
 class ListingsController extends Controller
@@ -18,7 +19,8 @@ class ListingsController extends Controller
      */
     public function index()
     {
-        $listings = Listing::all();
+        $userId = Auth::id();
+        $listings = Listing::where('user_id', '=', $userId)->get();
         return view('app.listing.index')->with('listings', $listings);
     }
 
@@ -70,6 +72,17 @@ class ListingsController extends Controller
         $listing->status = 'Inactive';
         $listing->save();
 
+        //Create new Attribute Listing
+        $category = Category::find($listing->category_id);
+        $attributes = $category->attributes;
+        foreach ($attributes as $attribute) {
+            $attributelisting = new AttributeListing;
+            $attributelisting->attribute_id = $attribute->id;
+            $attributelisting->listing_id = $listing->id;
+            $attributelisting->choice = $request->input(strtolower($attribute->name));
+            $attributelisting->save();
+        }        
+
         return redirect('/listing')->with('success','Listing Created');
     }
 
@@ -89,12 +102,48 @@ class ListingsController extends Controller
             ['country', '=', $listing->location->country],
             ['province', '=', $listing->location->province]
             ])->pluck('city','city');
+        
+        $category = Category::find($listing->category_id);
+        $attributes = $category->attributes;
+        /*$citieshtml = '<option selected="selected" value="">Pick a City...</option>';*/
+        $attributeshtml = '';
+        foreach ($attributes as $attribute) {
+            $attributeshtml = $attributeshtml . '<div class="form-group">
+            <label for="'.strtolower($attribute->name).'">'.$attribute->name.'</label>
+            <select class="form-control" id="'.strtolower($attribute->name).'" name="'.strtolower($attribute->name).'">';
+            $values = $attribute->values;
+            foreach ($values as $value) {
+                $attributeshtml = $attributeshtml . '<option value="'.$value->value.'" ';
+
+                $attributelisting = AttributeListing::where([
+                    ['attribute_id', '=', $value->attribute_id],
+                    ['listing_id', '=', $listing->id]
+                    ])->get()->first();
+                if($attributelisting != ""){
+                    if($attributelisting->choice == $value->value){
+                        $attributeshtml = $attributeshtml . 'selected="selected" ';
+                                        
+                    }
+                }
+                   
+                $attributeshtml = $attributeshtml .'>'.$value->value.'</option>';
+            }
+            $attributeshtml = $attributeshtml . '</select></div>';
+        }
+        
+        
+        
+            if(auth()->user()->id !==$listing->user_id){
+            return redirect('/listing')->with('error','Unauthorized Page');
+        }
+
         return view('app.listing.show')
             ->with('listing', $listing)
             ->with('categories', $categories)
             ->with('countries', $countries)
             ->with('provinces', $provinces)
-            ->with('cities', $cities);
+            ->with('cities', $cities)
+            ->with('attributeshtml', $attributeshtml);
     }
 
     /**
@@ -144,7 +193,22 @@ class ListingsController extends Controller
         $listing->status = 'Inactive';
         $listing->save();
 
-        return redirect('/listing')->with('success','Listing Created');
+        //Create new Attribute Listing
+        $attributelistings = AttributeListing::where([
+            ['listing_id', '=', $listing->id]
+            ]);
+        $attributelistings->delete();
+        $category = Category::find($listing->category_id);
+        $attributes = $category->attributes;
+        foreach ($attributes as $attribute) {
+            $attributelisting = new AttributeListing;
+            $attributelisting->attribute_id = $attribute->id;
+            $attributelisting->listing_id = $listing->id;
+            $attributelisting->choice = $request->input(strtolower($attribute->name));
+            $attributelisting->save();
+        }  
+
+        return redirect('/listing')->with('success','Listing Updated');
     }
 
     /**
@@ -157,6 +221,16 @@ class ListingsController extends Controller
     {
         $listing = Listing::find($id);
         $listing->delete();
+
+        //Create new Attribute Listing
+        $attributelistings = AttributeListing::where([
+            ['listing_id', '=', $listing->id]
+            ]);
+        $attributelistings->delete();
+
+        if(auth()->user()->id !==$listing->user_id){
+            return redirect('/listing')->with('error','Unauthorized Page');
+        }
 
         return redirect('/listing')->with('success','Listing Deleted');
     }
@@ -181,5 +255,24 @@ class ListingsController extends Controller
             $citieshtml = $citieshtml . '<option value="'.$city.'">'.$city.'</option>';
         }
         return response()->json(array('cities'=> $citieshtml), 200);
+    }
+    public function getCategories(){
+        $categoryID = Route::input('category');
+        $category = Category::find($categoryID);
+        $attributes = $category->attributes;
+        /*$citieshtml = '<option selected="selected" value="">Pick a City...</option>';*/
+        $attributeshtml = '';
+        foreach ($attributes as $attribute) {
+            $attributeshtml = $attributeshtml . '<div class="form-group">
+            <label for="'.strtolower($attribute->name).'">'.$attribute->name.'</label>
+            <select class="form-control" id="'.strtolower($attribute->name).'" name="'.strtolower($attribute->name).'">
+            <option selected="selected" value="">Pick a '.$attribute->name.'...</option>';
+            $values = $attribute->values;
+            foreach ($values as $value) {
+                $attributeshtml = $attributeshtml . '<option value="'.$value->value.'">'.$value->value.'</option>';
+            }
+            $attributeshtml = $attributeshtml . '</select></div>';
+        }
+        return response()->json(array('attributes'=> $attributeshtml), 200);
     }
 }

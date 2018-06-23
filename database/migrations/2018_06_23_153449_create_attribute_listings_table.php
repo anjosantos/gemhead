@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateCategoriesAttributesTable extends Migration
+class CreateAttributeListingsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,11 @@ class CreateCategoriesAttributesTable extends Migration
      */
     public function up()
     {
-        Schema::create('attribute_category', function (Blueprint $table) {
+        Schema::create('attribute_listings', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('attribute_id');
-            $table->integer('category_id');
+            $table->integer('listing_id');
+            $table->string('choice');
             $table->timestamps();
         });
     }
@@ -28,6 +29,6 @@ class CreateCategoriesAttributesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('attribute_values');
+        Schema::dropIfExists('attribute_listings');
     }
 }

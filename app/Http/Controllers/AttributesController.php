@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Attribute;
 use App\AttributeValue;
+use App\Http\Traits\AppUtil;
 
 class AttributesController extends Controller
 {
+    use AppUtil;
     /**
      * Display a listing of the resource.
      *
@@ -15,6 +17,7 @@ class AttributesController extends Controller
      */
     public function index()
     {
+        $this->checkIfAdmin();
         $attributes = Attribute::all();
         return view('app.attribute.index')->with('attributes', $attributes);
     }
@@ -37,6 +40,7 @@ class AttributesController extends Controller
      */
     public function store(Request $request)
     {
+        $this->checkIfAdmin();
         $this->validate($request, [
             'name' => 'required'
         ]);
@@ -44,6 +48,7 @@ class AttributesController extends Controller
         //Create new Attribute
         $attribute = new Attribute;
         $attribute->name = $request->input('name');
+        $attribute->isnumeric = false;
         $attribute->save();
 
         return redirect('/attribute')->with('success','Attribute Created');
@@ -57,6 +62,7 @@ class AttributesController extends Controller
      */
     public function show($id)
     {
+        $this->checkIfAdmin();
         $attribute = Attribute::find($id);
         return view('app.attribute.show')->with('attribute', $attribute);
     }
@@ -81,6 +87,7 @@ class AttributesController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $this->checkIfAdmin();
         $this->validate($request, [
             'name' => 'required'
         ]);
@@ -88,6 +95,7 @@ class AttributesController extends Controller
         //Update new Attribute
         $attribute = Attribute::find($id);
         $attribute->name = $request->input('name');
+        $attribute->isnumeric = false;
         $attribute->save();
 
         return redirect('/attribute')->with('success','Attribute Created');
@@ -101,6 +109,7 @@ class AttributesController extends Controller
      */
     public function destroy($id)
     {
+        $this->checkIfAdmin();
         $attribute = Attribute::find($id);
         $attribute->delete();
 

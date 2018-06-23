@@ -7,6 +7,22 @@ $(document).ready(function(){
     var defaultoptionProvince = '<option selected="selected" value="">Pick a Province...</option>';
     var defaultoptionCity = '<option selected="selected" value="">Pick a City...</option>';
 
+    $('#category').change(function(e){
+        console.log(e);
+        var selected = e.target.value;
+        $("#attributes").html("");
+
+        $.ajax({
+            type:'POST',
+            url:'/listing/getcategories/'+selected,
+            data:'_token = <?php echo csrf_token() ?>',
+            success:function(data){
+                $("#attributes").html(data.attributes);
+                //alert(data.attributes);
+            }
+        });
+    });
+
     $('#country').change(function(e){
             console.log(e);
             var selected = e.target.value;
@@ -62,6 +78,7 @@ $(document).ready(function(){
         {{Form::label('category', 'Category')}}
         {{Form::select('category', $categories, $listing->category->id, ['class' => 'form-control'])}}
     </div>
+    <div id="attributes">{!!$attributeshtml!!}</div>
     <div class="form-group">
         {{Form::label('country', 'Country')}}
         {{Form::select('country', $countries, $listing->location->country, ['class' => 'form-control'])}}
