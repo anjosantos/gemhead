@@ -30,6 +30,9 @@ Route::post('/listing/{country}/getprovinces','ListingsController@getProvinces')
 Route::post('/listing/{country}/{province}/getcities','ListingsController@getCities');
 Route::post('/listing/getcategories/{category}','ListingsController@getCategories');
 Route::get('/listing/getcategories/all','ListingsController@getAll');
+Route::resource('message', 'MessagesController');
+Route::get('/message/sendmessage/{rid}','MessagesController@sendMessage');
+Route::get('/message/conversation/{rid}','MessagesController@conversation');
 
 Route::post('/login/checklogin', 'LoginController@checkLogin');
 Route::get('/login/successlogin', 'LoginController@successLogin');

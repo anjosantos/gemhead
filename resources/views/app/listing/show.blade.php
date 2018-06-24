@@ -61,7 +61,11 @@ $(document).ready(function(){
 @if(Auth::user()->id == $listing->user_id)
     <a href="/listing/{{$listing->id}}/edit" class="btn btn-primary">Update</a>
 @else
-    <a href="#" class="btn btn-primary">Message</a>
+    @if(isset(Auth::user()->email))
+        <a href="/message/sendmessage/{{$listing->user_id}}" class="btn btn-primary">Message</a>
+    @else
+        <a href="#" class="btn btn-primary">Message</a>
+    @endif
 @endif
 <br />
 <br />
