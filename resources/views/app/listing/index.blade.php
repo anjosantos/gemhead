@@ -1,7 +1,7 @@
 @extends('layouts.main')
 
 @section('content')
-<h1>All Listings</h1>
+<h1>Your Listings</h1>
 <br />
 <br />
 @if(count($listings) > 0)
@@ -25,6 +25,7 @@
             <td>{{$listing->budget}}</td>
             <td>{{$listing->status}}</td>
             <td>
+                <a href="/listing/{{$listing->id}}/edit" class="btn btn-primary">Update</a>
                 {!! Form::open(['action' => ['ListingsController@destroy', $listing->id], 'method' => 'POST']) !!}
                     {{Form::hidden('_method','DELETE')}}
                     {{Form::submit('Delete', ['class' => 'btn btn-danger'])}}

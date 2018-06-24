@@ -13,28 +13,23 @@
             <a class="nav-link" href="/messages">Messages</a>
         </li>
         @if(Auth::user()->isadmin == 1)
-        <li class="{{Request::is('location') ? 'active ' : ''}}nav-item">
-            <a class="nav-link" href="/location">Locations</a>
-        </li>
-        <li class="{{Request::is('category') ? 'active ' : ''}}nav-item">
-            <a class="nav-link" href="/category">Categories</a>
-        </li>
-        <li class="{{Request::is('attribute') ? 'active ' : ''}}nav-item">
-            <a class="nav-link" href="/attribute">Attributes</a>
-        </li>
+            <li class="{{Request::is('location') ? 'active ' : ''}}nav-item">
+                <a class="nav-link" href="/location">Locations</a>
+            </li>
+            <li class="{{Request::is('category') ? 'active ' : ''}}nav-item">
+                <a class="nav-link" href="/category">Categories</a>
+            </li>
+            <li class="{{Request::is('attribute') ? 'active ' : ''}}nav-item">
+                <a class="nav-link" href="/attribute">Attributes</a>
+            </li>
         @endif
+        
     </ul>
     <form class="form-inline my-2 my-lg-0">
         <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search">
         <button class="btn btn-outline-success my-2 my-sm-0 mr-sm-2" type="submit">Search</button>
-        @if(isset(Auth::user()->email))
-            <strong class="navbar-brand mr-sm-2">{{Auth::user()->name}}</strong>
-            <button class="btn btn-outline-danger my-2 my-sm-0" type="button" onclick="window.location = '/logout'">Logout</button>
-        @else
-            <script>
-                window.location = "/login";
-            </script>
-        @endif
+        <strong class="navbar-brand mr-sm-2">{{Auth::user()->name}}</strong>
+        <button class="btn btn-outline-danger my-2 my-sm-0" type="button" onclick="window.location = '/logout'">Logout</button>
     </form>
     </div>
 </nav>

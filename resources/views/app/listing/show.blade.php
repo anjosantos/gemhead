@@ -58,47 +58,48 @@ $(document).ready(function(){
 });
 </script>
 <h1>Listing</h1>
-
+@if(Auth::user()->id == $listing->user_id)
+    <a href="/listing/{{$listing->id}}/edit" class="btn btn-primary">Update</a>
+@else
+    <a href="#" class="btn btn-primary">Message</a>
+@endif
 <br />
 <br />
 {!! Form::open(['action' => ['ListingsController@update', $listing->id], 'method' => 'POST']) !!}
     <div class="form-group">
         {{Form::label('title', 'Title')}}
-        {{Form::text('title', $listing->title, ['class' => 'form-control'])}}
+        {{Form::text('title', $listing->title, ['class' => 'form-control', 'disabled' => 'disabled'])}}
     </div>
     <div class="form-group">
         {{Form::label('condition', 'Condition')}}
-        {{Form::text('condition', $listing->condition, ['class' => 'form-control'])}}
+        {{Form::text('condition', $listing->condition, ['class' => 'form-control', 'disabled' => 'disabled'])}}
     </div>
     <div class="form-group">
         {{Form::label('budget', 'Budget')}}
-        {{Form::text('budget', $listing->budget, ['class' => 'form-control'])}}
+        {{Form::text('budget', $listing->budget, ['class' => 'form-control', 'disabled' => 'disabled'])}}
     </div>
     <div class="form-group">
         {{Form::label('category', 'Category')}}
-        {{Form::select('category', $categories, $listing->category->id, ['class' => 'form-control'])}}
+        {{Form::select('category', $categories, $listing->category->id, ['class' => 'form-control', 'disabled' => 'disabled'])}}
     </div>
     <div id="attributes">{!!$attributeshtml!!}</div>
     <div class="form-group">
         {{Form::label('country', 'Country')}}
-        {{Form::select('country', $countries, $listing->location->country, ['class' => 'form-control'])}}
+        {{Form::select('country', $countries, $listing->location->country, ['class' => 'form-control', 'disabled' => 'disabled'])}}
     </div>
     <div class="form-group">
         {{Form::label('province', 'Province')}}
-        {{Form::select('province', $provinces, $listing->location->province, ['class' => 'form-control'])}}
+        {{Form::select('province', $provinces, $listing->location->province, ['class' => 'form-control', 'disabled' => 'disabled'])}}
     </div>
     <div class="form-group">
         {{Form::label('city', 'City')}}
-        {{Form::select('city', $cities, $listing->location->city, ['class' => 'form-control'])}}
+        {{Form::select('city', $cities, $listing->location->city, ['class' => 'form-control', 'disabled' => 'disabled'])}}
     </div>
     <div class="form-group">
         {{Form::label('description', 'Description')}}
-        {{Form::textarea('description', $listing->description, ['class' => 'form-control'])}}
+        {{Form::textarea('description', $listing->description, ['class' => 'form-control', 'disabled' => 'disabled'])}}
     </div>
     {{Form::hidden('_method','PUT')}}
-    <div>
-        {{Form::submit('Update Listing', ['class' => 'btn btn-primary'])}}
-    </div>
 {!! Form::close() !!}
 
 @endsection

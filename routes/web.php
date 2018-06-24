@@ -12,7 +12,8 @@
 */
 
 Route::get('/', 'PagesController@getLanding');
-Route::get('/home', 'PagesController@getHome');
+//Route::get('/home', 'PagesController@getHome');
+Route::get('/home', 'ListingsController@getAll');
 Route::get('/login', 'PagesController@getLogin');
 Route::get('/register', 'PagesController@getRegister');
 
@@ -28,9 +29,13 @@ Route::resource('listing', 'ListingsController');
 Route::post('/listing/{country}/getprovinces','ListingsController@getProvinces');
 Route::post('/listing/{country}/{province}/getcities','ListingsController@getCities');
 Route::post('/listing/getcategories/{category}','ListingsController@getCategories');
+Route::get('/listing/getcategories/all','ListingsController@getAll');
 
 Route::post('/login/checklogin', 'LoginController@checkLogin');
 Route::get('/login/successlogin', 'LoginController@successLogin');
 Route::get('/logout', 'LoginController@logout');
 
 #Route::resource('/users', 'UsersController'); to import all routes for users (create, show, update, destroy, edit)
+Auth::routes();
+
+

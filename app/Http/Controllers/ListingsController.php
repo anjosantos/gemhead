@@ -13,6 +13,28 @@ use Auth;
 class ListingsController extends Controller
 {
     /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        $this->middleware('auth')->except('show');
+    }
+
+    /**
+     * Display all listings.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function getAll()
+    {
+        $userId = Auth::id();
+        $listings = Listing::all();
+        return view('app.home')->with('listings', $listings);
+    }
+
+    /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
@@ -96,6 +118,65 @@ class ListingsController extends Controller
     {
         $listing = Listing::find($id);
         $categories = Category::pluck('name', 'id');
+        $countries = Location::groupBy('country')->where('id', '=', $listing->location->id)->pluck('country','country');
+        $provinces = Location::groupBy('province')->where([
+            ['id', '=', $listing->location->id],
+            ['country', '=', $listing->location->country]
+            ])->pluck('province','province');
+        $cities = Location::groupBy('city')->where([
+            ['id', '=', $listing->location->id],
+            ['country', '=', $listing->location->country],
+            ['province', '=', $listing->location->province]
+            ])->pluck('city','city');
+        
+        $category = Category::find($listing->category_id);
+        $attributes = $category->attributes;
+        /*$citieshtml = '<option selected="selected" value="">Pick a City...</option>';*/
+        $attributeshtml = '';
+        foreach ($attributes as $attribute) {
+            $attributeshtml = $attributeshtml . '<div class="form-group">
+            <label for="'.strtolower($attribute->name).'">'.$attribute->name.'</label>
+            <select class="form-control" id="'.strtolower($attribute->name).'" disabled="disabled" name="'.strtolower($attribute->name).'">';
+            $values = $attribute->values;
+            foreach ($values as $value) {
+                
+
+                $attributelisting = AttributeListing::where([
+                    ['attribute_id', '=', $value->attribute_id],
+                    ['listing_id', '=', $listing->id]
+                    ])->get()->first();
+                if($attributelisting != ""){
+                    if($attributelisting->choice == $value->value){
+                        $attributeshtml = $attributeshtml . '<option value="'.$value->value.'" ';
+                        $attributeshtml = $attributeshtml . 'selected="selected" ';
+                        $attributeshtml = $attributeshtml .'>'.$value->value.'</option>';       
+                    }
+                }
+                   
+                
+            }
+            $attributeshtml = $attributeshtml . '</select></div>';
+        }
+
+        return view('app.listing.show')
+            ->with('listing', $listing)
+            ->with('categories', $categories)
+            ->with('countries', $countries)
+            ->with('provinces', $provinces)
+            ->with('cities', $cities)
+            ->with('attributeshtml', $attributeshtml);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        $listing = Listing::find($id);
+        $categories = Category::pluck('name', 'id');
         $countries = Location::groupBy('country')->pluck('country','country');
         $provinces = Location::groupBy('province')->where('country', '=', $listing->location->country)->pluck('province','province');
         $cities = Location::groupBy('city')->where([
@@ -137,24 +218,13 @@ class ListingsController extends Controller
             return redirect('/listing')->with('error','Unauthorized Page');
         }
 
-        return view('app.listing.show')
+        return view('app.listing.edit')
             ->with('listing', $listing)
             ->with('categories', $categories)
             ->with('countries', $countries)
             ->with('provinces', $provinces)
             ->with('cities', $cities)
             ->with('attributeshtml', $attributeshtml);
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
     }
 
     /**

@@ -8,7 +8,12 @@
     @include('inc.imports')
 </head>
 <body>
-    @include('inc.nav.navbar-main')
+    @if(isset(Auth::user()->email))
+        @include('inc.nav.navbar-main')
+    @else
+        @include('inc.nav.navbar-landing')
+    @endif
+    
     <div class="main container mt-4" style="margin-bottom: 100px;">        
         <div class="row">
             <div class="col-md-8 col-lg-8">
