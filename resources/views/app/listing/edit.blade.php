@@ -61,7 +61,7 @@ $(document).ready(function(){
 
 <br />
 <br />
-{!! Form::open(['action' => ['ListingsController@update', $listing->id], 'method' => 'POST']) !!}
+{!! Form::open(['action' => ['ListingsController@update', $listing->id], 'method' => 'POST', 'enctype' => 'multipart/form-data']) !!}
     <div class="form-group">
         {{Form::label('title', 'Title')}}
         {{Form::text('title', $listing->title, ['class' => 'form-control'])}}
@@ -94,6 +94,9 @@ $(document).ready(function(){
     <div class="form-group">
         {{Form::label('description', 'Description')}}
         {{Form::textarea('description', $listing->description, ['class' => 'form-control'])}}
+    </div>
+    <div class="form-group">
+        {{Form::file('image')}}
     </div>
     {{Form::hidden('_method','PUT')}}
     <div>

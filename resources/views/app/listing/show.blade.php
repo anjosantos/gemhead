@@ -71,6 +71,9 @@ $(document).ready(function(){
 <br />
 {!! Form::open(['action' => ['ListingsController@update', $listing->id], 'method' => 'POST']) !!}
     <div class="form-group">
+        <img style="width:100%" src="/storage/images/{{$listing->image}}">
+    </div>
+    <div class="form-group">
         {{Form::label('title', 'Title')}}
         {{Form::text('title', $listing->title, ['class' => 'form-control', 'disabled' => 'disabled'])}}
     </div>

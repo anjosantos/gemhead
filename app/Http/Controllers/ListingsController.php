@@ -9,6 +9,7 @@ use App\Category;
 use App\Location;
 use App\AttributeListing;
 use Auth;
+use Illuminate\Support\Facades\Storage;
 
 class ListingsController extends Controller
 {
@@ -72,13 +73,31 @@ class ListingsController extends Controller
             'title' => 'required',
             'condition' => 'required',
             'budget' => 'required',
-            'description' => 'required'
+            'description' => 'required',
+            'image' => 'image|nullable|max:1999'
         ]);
         $location = Location::where([
                         ['country', '=', $request->input('country')],
                         ['province', '=', $request->input('province')],
                         ['city', '=', $request->input('city')]
                         ])->first();
+
+        //Handle File Upload
+        if($request->hasFile('image')){
+            //Get FileName
+            $filenameWithExt = $request->file('image')->getClientOriginalName();
+            //Get just filename
+            $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
+            //Get just ext
+            $extension = $request->file('image')->getClientOriginalExtension();
+            
+            $fileNameToStore = $filename.'_'.time().'.'.$extension;
+            //File Upload
+            $path = $request->file('image')->storeAs('public/images',$fileNameToStore);
+        }else{
+            $fileNameToStore = "noimage.jpg";
+        }
+
 
         //Create new Listing
         $listing = new Listing;
@@ -92,6 +111,7 @@ class ListingsController extends Controller
         $listing->views = 0;
         $listing->clicks = 0;
         $listing->status = 'Inactive';
+        $listing->image = $fileNameToStore;
         $listing->save();
 
         //Create new Attribute Listing
@@ -249,6 +269,20 @@ class ListingsController extends Controller
             ['city', '=', $request->input('city')]
             ])->first();
 
+        //Handle File Upload
+        if($request->hasFile('image')){
+            //Get FileName
+            $filenameWithExt = $request->file('image')->getClientOriginalName();
+            //Get just filename
+            $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
+            //Get just ext
+            $extension = $request->file('image')->getClientOriginalExtension();
+            
+            $fileNameToStore = $filename.'_'.time().'.'.$extension;
+            //File Upload
+            $path = $request->file('image')->storeAs('public/images',$fileNameToStore);
+        }
+
         //Update new Listing
         $listing = Listing::find($id);
         $listing->user_id = Auth::user()->id;
@@ -261,7 +295,15 @@ class ListingsController extends Controller
         $listing->views = 0;
         $listing->clicks = 0;
         $listing->status = 'Inactive';
+        if($request->hasFile('image')){
+            if($listing->image != 'noimage.jpg'){
+                //Delete Image
+                Storage::delete('public/images/'.$listing->image);
+            }
+            $listing->image = $fileNameToStore;
+        }
         $listing->save();
+        
 
         //Create new Attribute Listing
         $attributelistings = AttributeListing::where([
@@ -291,6 +333,11 @@ class ListingsController extends Controller
     {
         $listing = Listing::find($id);
         $listing->delete();
+
+        if($listing->image != 'noimage.jpg'){
+            //Delete Image
+            Storage::delete('public/images/'.$listing->image);
+        }
 
         //Create new Attribute Listing
         $attributelistings = AttributeListing::where([

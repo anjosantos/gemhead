@@ -22,6 +22,7 @@ class CreateListingsTable extends Migration
             $table->integer('condition');
             $table->integer('budget');
             $table->mediumText('description');
+            $table->string('image');
             $table->integer('views');
             $table->integer('clicks');
             $table->string('status');
