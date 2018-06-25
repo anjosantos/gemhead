@@ -18,6 +18,7 @@ Route::get('/login', 'PagesController@getLogin');
 Route::get('/register', 'PagesController@getRegister');
 
 Route::post('/register/submit', 'UsersController@create');
+Route::get('/verifyemail/{token}', 'Auth\RegisterController@verify');
 
 Route::resource('location', 'LocationsController');
 Route::resource('category', 'CategoriesController');

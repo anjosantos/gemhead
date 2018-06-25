@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 
@@ -35,5 +36,28 @@ class LoginController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except('logout');
+    }
+    /**
+     * Handle an authentication attempt.
+     *
+     * @param  \Illuminate\Http\Request $request
+     *
+     * @return Response
+     */
+    protected function authenticated( Request $request, $user ) {
+
+        if($user->verified){
+             return redirect()->intended($this->redirectPath()); 
+        }
+    
+        $this->guard()->logout();
+    
+        $request->session()->flush();
+    
+        $request->session()->regenerate();
+    
+        return redirect()->back()
+                         ->withInput($request->except('password'))
+                         ->withError('Please activate your account.');
     }
 }
