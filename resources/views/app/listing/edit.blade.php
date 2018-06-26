@@ -62,6 +62,15 @@ $(document).ready(function(){
 <br />
 <br />
 {!! Form::open(['action' => ['ListingsController@update', $listing->id], 'method' => 'POST', 'enctype' => 'multipart/form-data']) !!}
+    
+    @if($listing->image != 'noimage.jpg')
+        <div class="form-group">
+            <img style="width:100%" src="/storage/images/{{$listing->image}}">
+        </div>
+        <div class="form-group">
+            <a href="/listing/{{$listing->id}}/edit/removeimage" class="btn btn-primary">Remove Current Image</a>
+        </div>
+    @endif
     <div class="form-group">
         {{Form::label('title', 'Title')}}
         {{Form::text('title', $listing->title, ['class' => 'form-control'])}}

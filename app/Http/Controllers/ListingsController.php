@@ -392,4 +392,16 @@ class ListingsController extends Controller
         }
         return response()->json(array('attributes'=> $attributeshtml), 200);
     }
+    public function removeImage(){
+        $lid = Route::input('lid');
+        $listing = Listing::find($lid);
+        if($listing->image != 'noimage.jpg'){
+            //Delete Image
+            Storage::delete('public/images/'.$listing->image);
+        }
+        $listing->image = 'noimage.jpg';
+        $listing->save();
+
+        return redirect('/listing/'.$lid.'/edit')->with('success','Image Deleted');   
+    }
 }
