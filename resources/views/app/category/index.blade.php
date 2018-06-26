@@ -21,6 +21,7 @@
         @endforeach
         </tbody>
     </table>
+    {{$categories->links()}}
 @endif
 
 <br />

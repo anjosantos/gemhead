@@ -28,6 +28,7 @@
         @endforeach
         </tbody>
     </table>
+    {{$attributes->links()}}
 @endif
 
 <br />

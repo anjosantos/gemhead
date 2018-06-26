@@ -26,7 +26,7 @@ class LocationsController extends Controller
     public function index()
     {
         $this->checkIfAdmin();
-        $locations = Location::all();
+        $locations = Location::paginate(10);
         return view('app.location.index')->with('locations', $locations);
     }
 

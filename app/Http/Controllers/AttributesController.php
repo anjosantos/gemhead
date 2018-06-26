@@ -27,7 +27,7 @@ class AttributesController extends Controller
     public function index()
     {
         $this->checkIfAdmin();
-        $attributes = Attribute::all();
+        $attributes = Attribute::paginate(10);
         return view('app.attribute.index')->with('attributes', $attributes);
     }
 

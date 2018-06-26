@@ -32,6 +32,7 @@
         @endforeach
         </tbody>
     </table>
+    {{$locations-> links()}}
 @endif
 
 <br />

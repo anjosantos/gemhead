@@ -29,7 +29,7 @@ class CategoriesController extends Controller
     public function index()
     {
         $this->checkIfAdmin();
-        $categories = Category::all();
+        $categories = Category::paginate(10);
         return view('app.category.index')->with('categories', $categories);
     }
 
