@@ -31,8 +31,37 @@ class ListingsController extends Controller
     public function getAll()
     {
         $userId = Auth::id();
-        $listings = Listing::all();
-        return view('app.home')->with('listings', $listings);
+        $categories = Category::pluck('name', 'id');
+        $locations = Location::pluck('city', 'id');
+        $descOrAsc = '';
+
+        $listings = new Listing;
+
+        if(request()->has('category')){
+            $listings = $listings->where('category_id', request('category'));
+        }
+
+        if(request()->has('location')){
+            $listings = $listings->where('location_id', request('location'));
+        }
+
+        if(request()->has('sort')){
+            $sortValue = request('sort');
+            $sortValueSplit = explode('_', $sortValue);
+            $descOrAsc = $sortValueSplit[1];
+            $listings = $listings->orderBy($sortValueSplit[0], $descOrAsc);
+        }
+
+        $listings = $listings->paginate(9)->appends([
+            'location' => request('location'),
+            'category' => request('category'),
+            'sort' => request('sort')
+        ]);
+
+        return view('app.home')
+        ->with('locations', $locations)
+        ->with('categories', $categories)
+        ->with('listings', $listings);
     }
 
     /**
@@ -43,7 +72,7 @@ class ListingsController extends Controller
     public function index()
     {
         $userId = Auth::id();
-        $listings = Listing::where('user_id', '=', $userId)->get();
+        $listings = Listing::where('user_id', '=', $userId)->paginate(5);
         return view('app.listing.index')->with('listings', $listings);
     }
 

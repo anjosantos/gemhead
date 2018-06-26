@@ -35,9 +35,9 @@
         @endforeach
         </tbody>
     </table>
-
+    {{$listings-> links()}}
 @endif
 
-<a href="/listing/create">Create New Listing</a>
+<a href="/listing/create" class="btn btn-primary">Create New Listing</a>
 
 @endsection

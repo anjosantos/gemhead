@@ -1,24 +1,88 @@
 @extends('layouts.main')
 
 @section('content')
+<script>
+$(document).ready(function(){
+
+    $('#sortdropdown').change(function(e){
+        console.log(e);
+        var selected = e.target.value;
+        if(selected == "no_sort"){
+            location.href = "<?php echo route('listing.all', ['category' => request('category'), 'location' => request('location')]); ?>";
+        }else{
+            location.href = "<?php echo route('listing.all', ['category' => request('category'), 'location' => request('location'), 'sort' => '']); ?>"+selected;
+        }
+    });
+    let searchParams = new URLSearchParams(window.location.search);
+    if(searchParams.has('sort')){
+        let paramSort = searchParams.get('sort')
+        $('#sortdropdown').val(paramSort);
+    }
+    $('#filtercategorydropdown').change(function(e){
+        console.log(e);
+        var selected = e.target.value;
+        if(selected == ""){
+            location.href = "<?php echo route('listing.all', ['sort' => request('sort'), 'location' => request('location')]); ?>";
+        }else{
+            location.href = "<?php echo route('listing.all', ['sort' => request('sort'), 'location' => request('location'), 'category' => '']); ?>"+selected;
+        }
+    });
+    if(searchParams.has('category')){
+        let paramCat = searchParams.get('category')
+        $('#filtercategorydropdown').val(paramCat);
+    }
+    $('#filterlocationdropdown').change(function(e){
+        console.log(e);
+        var selected = e.target.value;
+        if(selected == ""){
+            location.href = "<?php echo route('listing.all', ['category' => request('category'), 'sort' => request('sort')]); ?>";
+        }else{
+            location.href = "<?php echo route('listing.all', ['category' => request('category'), 'sort' => request('sort'), 'location' => '']); ?>"+selected;
+        }
+    });
+    if(searchParams.has('location')){
+        let paramLoc = searchParams.get('location')
+        $('#filterlocationdropdown').val(paramLoc);
+    }
+    
+});
+</script>
 <h1>All Gems</h1>
 <div class="container">
-    <div class="row">
-    @foreach($listings as $listing)
-
-        <div class="col-md-4">
-            <div class="card">
-                <img style="width:100%" class="card-img-top" src="/storage/images/{{$listing->image}}" alt="Card image cap">
-                <div class="card-body">
-                    <a href="/listing/{{$listing->id}}"><h4 class="card-title">{{$listing->title}}</h4></a>
-                    <p class="card-text lead">Category: {{$listing->category->name}}</p>
-                </div>
-            </div>
+    @if(count($listings) > 0)
+        <div class="row">
+            <select class="select" id="sortdropdown">
+                <option value="no_sort">Select Sort..</option>
+                <option value="budget_asc">Budget ASC</option>
+                <option value="budget_desc">Budget DESC</option>
+                <option value="condition_asc">Condition ASC</option>
+                <option value="condition_desc">Condition DESC</option>
+            </select>
             
-            
+            {{Form::select('filtercategorydropdown', $categories, null, ['id' => 'filtercategorydropdown','placeholder' => 'All Categories'])}}
+            {{Form::select('filterlocationdropdown', $locations, null, ['id' => 'filterlocationdropdown','placeholder' => 'All Location'])}}
         </div>
-    @endforeach
-    </div>
+        <div class="row">
+            @foreach($listings as $listing)
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <img style="width:100%" class="card-img-top" src="/storage/images/{{$listing->image}}" alt="Card image cap">
+                        <div class="card-body">
+                            <a href="/listing/{{$listing->id}}"><h4 class="card-title">{{$listing->title}}</h4></a>
+                            <p class="card-text lead">Category: {{$listing->category->name}}</p>
+                        </div>
+                    </div>
+                    
+                    
+                </div>
+            @endforeach
+        </div>
+        <div class="row">
+            {{$listings-> links()}}
+        </div>
+    @endif
+    
 </div>
 <br />
 <br />

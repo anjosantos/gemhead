@@ -13,7 +13,7 @@
 
 Route::get('/', 'PagesController@getLanding');
 //Route::get('/home', 'PagesController@getHome');
-Route::get('/home', 'ListingsController@getAll');
+Route::get('/home', 'ListingsController@getAll')->name('listing.all');
 Route::get('/login', 'PagesController@getLogin');
 Route::get('/register', 'PagesController@getRegister');
 
