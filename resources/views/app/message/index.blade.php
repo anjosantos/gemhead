@@ -15,6 +15,17 @@
     
 @endforeach
 
+<h3>Guest Messages</h3>
+@foreach($messagesFromGuests as $message)
 
+    <div class="card">
+    <div class="card-body">
+        <h4 class="card-title">Guest {{$messagesFromGuestsCount--}}</h4>
+        <p class="card-text lead">{{$message->message}}</p>
+    </div>
+    </div>
+    
+    
+@endforeach
 
 @endsection

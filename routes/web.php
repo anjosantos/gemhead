@@ -34,7 +34,8 @@ Route::get('/listing/getcategories/all','ListingsController@getAll');
 Route::get('/listing/{lid}/edit/removeimage','ListingsController@removeImage');
 
 Route::resource('message', 'MessagesController');
-Route::get('/message/sendmessage/{rid}','MessagesController@sendMessage');
+Route::get('/message/sendmessage/{rid}/{lid}','MessagesController@sendMessage');
+Route::get('/message/sendmessage/guest/{rid}/{lid}','MessagesController@sendMessageFromGuest');
 Route::get('/message/conversation/{rid}','MessagesController@conversation');
 
 Route::resource('/users', 'UsersController');

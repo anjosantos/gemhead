@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Message;
 use App\User;
+use App\Listing;
 use Auth;
 
 class MessagesController extends Controller
@@ -17,7 +18,7 @@ class MessagesController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware('auth')->except('sendMessageFromGuest', 'store');
     }
     /**
      * Display a listing of the resource.
@@ -34,8 +35,12 @@ class MessagesController extends Controller
         $users = User::whereIn('id', $messagesReceived)
             ->orderByRaw("field(id,{$placeholders})", $messagesReceived)->get();
         
+        $messagesFromGuests = Message::where([['user_id','=',0],['r_user_id','=',Auth::user()->id]])->latest()->get();
+        $messagesFromGuestsCount = $messagesFromGuests->count();
+
         return view('app.message.index')
-            ->with('messages', $messagesReceived)
+            ->with('messagesFromGuests', $messagesFromGuests)
+            ->with('messagesFromGuestsCount', $messagesFromGuestsCount)
             ->with('users', $users);
     }
 
@@ -63,12 +68,23 @@ class MessagesController extends Controller
 
         //Create new Category
         $message = new Message;
-        $message->user_id = Auth::user()->id;
+        if(isset(Auth::user()->email)){
+            $message->user_id = Auth::user()->id;
+        }else{
+            //Guest
+            $message->user_id = 0;
+        }
         $message->r_user_id = $request->input('rid');
         $message->message = $request->input('message');
         $message->save();
 
-        return redirect('/message/conversation/'.$request->input('rid'));
+        if(isset(Auth::user()->email)){
+            return redirect('/message/conversation/'.$request->input('rid'));
+        }else{
+            //Guest
+            return redirect('/')->with('success', 'Message Sent');
+        }
+        
     }
 
     /**
@@ -118,6 +134,28 @@ class MessagesController extends Controller
 
     public function sendMessage(){
         $rid = Route::input('rid');
+        $lid = Route::input('lid');
+        $listing = Listing::find($lid);
+
+        //Add Click Numbers
+        $listingCurrentClicks = $listing->clicks;
+        $listingCurrentClicks++;
+        $listing->clicks = $listingCurrentClicks;
+        $listing->save();
+
+        return view('app.message.create')->with('rid', $rid);
+    }
+    public function sendMessageFromGuest(){
+        $rid = Route::input('rid');
+        $lid = Route::input('lid');
+        $listing = Listing::find($lid);
+
+        //Add Click Numbers
+        $listingCurrentClicks = $listing->clicks;
+        $listingCurrentClicks++;
+        $listing->clicks = $listingCurrentClicks;
+        $listing->save();
+
         return view('app.message.create')->with('rid', $rid);
     }
     public function conversation(){

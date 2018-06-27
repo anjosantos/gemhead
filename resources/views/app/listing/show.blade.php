@@ -58,13 +58,13 @@ $(document).ready(function(){
 });
 </script>
 <h1>Listing</h1>
-@if(Auth::user()->id == $listing->user_id)
+@if(isset(Auth::user()->email) && Auth::user()->id == $listing->user_id)
     <a href="/listing/{{$listing->id}}/edit" class="btn btn-primary">Update</a>
 @else
     @if(isset(Auth::user()->email))
-        <a href="/message/sendmessage/{{$listing->user_id}}" class="btn btn-primary">Message</a>
+        <a href="/message/sendmessage/{{$listing->user_id}}/{{$listing->id}}" class="btn btn-primary">Message</a>
     @else
-        <a href="#" class="btn btn-primary">Message</a>
+        <a href="/message/sendmessage/guest/{{$listing->user_id}}/{{$listing->id}}" class="btn btn-primary">Message</a>
     @endif
 @endif
 <br />

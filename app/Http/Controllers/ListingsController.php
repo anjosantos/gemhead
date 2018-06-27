@@ -208,7 +208,7 @@ class ListingsController extends Controller
             }
             $attributeshtml = $attributeshtml . '</select></div>';
         }
-        if(Auth::user()->id != $listing->user_id){
+        if(isset(Auth::user()->email) && Auth::user()->id != $listing->user_id){
             $listingCurrentViews = $listing->views;
             $listingCurrentViews++;
             $listing->views = $listingCurrentViews;
