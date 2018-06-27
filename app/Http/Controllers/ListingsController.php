@@ -37,6 +37,8 @@ class ListingsController extends Controller
 
         $listings = new Listing;
 
+        $listings = $listings->where('status', 'active');
+
         if(request()->has('category')){
             $listings = $listings->where('category_id', request('category'));
         }
