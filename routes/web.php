@@ -37,9 +37,13 @@ Route::resource('message', 'MessagesController');
 Route::get('/message/sendmessage/{rid}','MessagesController@sendMessage');
 Route::get('/message/conversation/{rid}','MessagesController@conversation');
 
+Route::resource('/users', 'UsersController');
+Route::resource('settings', 'SettingsController');
+
 Route::post('/login/checklogin', 'LoginController@checkLogin');
 Route::get('/login/successlogin', 'LoginController@successLogin');
 Route::get('/logout', 'LoginController@logout');
+
 
 #Route::resource('/users', 'UsersController'); to import all routes for users (create, show, update, destroy, edit)
 Auth::routes();

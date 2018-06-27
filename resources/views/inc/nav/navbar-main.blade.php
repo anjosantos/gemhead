@@ -9,8 +9,11 @@
         <li class="{{Request::is('listing') ? 'active ' : ''}}nav-item">
             <a class="nav-link" href="/listing">Listings</a>
         </li>
-        <li class="{{Request::is('messages') ? 'active ' : ''}}nav-item">
+        <li class="{{Request::is('message') ? 'active ' : ''}}nav-item">
             <a class="nav-link" href="/message">Messages</a>
+        </li>
+        <li class="{{Request::is('settings') ? 'active ' : ''}}nav-item">
+            <a class="nav-link" href="/settings">Settings</a>
         </li>
         @if(Auth::user()->isadmin == 1)
             <li class="{{Request::is('location') ? 'active ' : ''}}nav-item">
