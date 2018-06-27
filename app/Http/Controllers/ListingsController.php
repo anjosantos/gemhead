@@ -208,6 +208,13 @@ class ListingsController extends Controller
             }
             $attributeshtml = $attributeshtml . '</select></div>';
         }
+        if(Auth::user()->id != $listing->user_id){
+            $listingCurrentViews = $listing->views;
+            $listingCurrentViews++;
+            $listing->views = $listingCurrentViews;
+            $listing->save();
+        }
+        
 
         return view('app.listing.show')
             ->with('listing', $listing)
