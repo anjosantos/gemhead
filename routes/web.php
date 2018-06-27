@@ -37,6 +37,9 @@ Route::resource('message', 'MessagesController');
 Route::get('/message/sendmessage/{rid}/{lid}','MessagesController@sendMessage');
 Route::get('/message/sendmessage/guest/{rid}/{lid}','MessagesController@sendMessageFromGuest');
 Route::get('/message/conversation/{rid}','MessagesController@conversation');
+Route::get('/message/getmessages/{rid}','MessagesController@getMessages');
+Route::get('/message/getmessagescount/{uid}','MessagesController@getMessagesCount');
+Route::get('/message/getmessagescards/{uid}','MessagesController@getMessagesCards');
 
 Route::resource('/users', 'UsersController');
 Route::resource('settings', 'SettingsController');

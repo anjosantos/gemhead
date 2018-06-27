@@ -32,8 +32,18 @@ class MessagesController extends Controller
         $messagesReceived = Message::select('user_id as user_id', 'created_at')->groupBy('user_id', 'created_at' )->where('r_user_id', '=', $userId)->oldest()->get()->union($messagesSent)->sortByDesc('created_at')->pluck('user_id');
         $placeholders = implode(',',array_fill(0, count($messagesReceived), '?'));
         
-        $users = User::whereIn('id', $messagesReceived)
-            ->orderByRaw("field(id,{$placeholders})", $messagesReceived)->get();
+        if($messagesReceived->count() > 0){
+            $users = User::whereIn('id', $messagesReceived)
+                ->orderByRaw("field(id,{$placeholders})", $messagesReceived)->get();
+            
+            //Add users unseen count
+            foreach($users as $user){
+                $newMessagesCount = Message::where([['user_id', '=', $user->id],['r_user_id', '=', $userId],['seen', '=', 0]])->get()->count();
+                $user['count'] = $newMessagesCount;
+            }
+        }else{
+            $users = [];
+        }
         
         $messagesFromGuests = Message::where([['user_id','=',0],['r_user_id','=',Auth::user()->id]])->latest()->get();
         $messagesFromGuestsCount = $messagesFromGuests->count();
@@ -70,10 +80,13 @@ class MessagesController extends Controller
         $message = new Message;
         if(isset(Auth::user()->email)){
             $message->user_id = Auth::user()->id;
+            $message->name = "";
         }else{
             //Guest
             $message->user_id = 0;
+            $message->name = "";
         }
+        $message->seen = false;
         $message->r_user_id = $request->input('rid');
         $message->message = $request->input('message');
         $message->save();
@@ -162,10 +175,72 @@ class MessagesController extends Controller
         $userId = Auth::user()->id;
         $rid = Route::input('rid');
         $messages = Message::where([['user_id', '=', $userId],['r_user_id', '=', $rid]])->orWhere([['user_id', '=', $rid],['r_user_id', '=', $userId]])->oldest()->get();
+        $messagesForYou = Message::where([['user_id', '=', $rid],['r_user_id', '=', $userId],['seen', '=', 0]])->get();
+        foreach($messagesForYou as $message){
+            $message->seen = true;
+            $message->save();
+        }
         $receiver = User::find($rid);
 
         return view('app.message.conversation')
             ->with('receiver', $receiver)
             ->with('messages', $messages);
+    }
+    public function getMessages(){
+        $rid = Route::input('rid'); //This is your chatfriend
+        $receiver = User::find($rid);
+        $userId = Auth::user()->id;
+        $messagesForYou = Message::where([['user_id', '=', $rid],['r_user_id', '=', $userId],['seen', '=', 0]])->get();
+        $htmlNewMessages = "";
+        foreach($messagesForYou as $message){
+
+            //message html first bread
+            $htmlNewMessages = $htmlNewMessages.'<div class="card">';
+            $htmlNewMessages = $htmlNewMessages.'<div class="card-body bg-info">';
+            
+            //message html burger
+            $htmlNewMessages = $htmlNewMessages.'<p class="lead">'.$message->message.'</p>';
+
+            //message html bottom bread
+            $htmlNewMessages = $htmlNewMessages.'</div></div>';            
+
+            $message->seen = true;
+            $message->save();
+        }
+        return response()->json(array('newmessages'=> $htmlNewMessages), 200);
+
+    }
+    public function getMessagesCount(){
+        $uid = Route::input('uid'); //This is your chatfriend
+        $userId = Auth::user()->id;
+        $newMessagesCount = Message::where([['user_id', '=', $uid],['r_user_id', '=', $userId],['seen', '=', 0]])->get()->count();
+        
+        return response()->json(array('count'=> $newMessagesCount), 200);
+
+    }
+    public function getMessagesCards(){
+        $userId = Auth::user()->id;
+        $messagesReceived = Message::select('user_id as user_id', 'created_at')
+                        ->groupBy('user_id', 'created_at' )
+                        ->where([
+                            ['r_user_id', '=', $userId],
+                            ['seen', '=', 0]])->oldest()
+                        ->get()->sortByDesc('created_at')->pluck('user_id');
+        $placeholders = implode(',',array_fill(0, count($messagesReceived), '?'));
+        
+        if($messagesReceived->count() > 0){
+            $cards = User::whereIn('id', $messagesReceived)
+                ->orderByRaw("field(id,{$placeholders})", $messagesReceived)->get();
+            
+            //Add users unseen count
+            foreach($cards as $card){
+                $newMessagesCount = Message::where([['user_id', '=', $card->id],['r_user_id', '=', $userId],['seen', '=', 0]])->get()->count();
+                $card['count'] = $newMessagesCount;
+            }
+        }else{
+            $cards = [];
+        }
+        
+        return response()->json(array('cards'=> $cards), 200);
     }
 }

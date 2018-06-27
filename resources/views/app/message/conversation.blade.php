@@ -1,9 +1,30 @@
 @extends('layouts.main')
 
 @section('content')
-<h1>Send Message</h1>
+<script>
+$(document).ready(function(){
+
+    setInterval(function(){
+        callUnseenMessages();
+    }, 3000);
+
+    function callUnseenMessages(){
+        $.ajax({
+            type:'GET',
+            url:'/message/getmessages/{{$receiver->id}}',
+            success:function(data){
+                //alert(data.newmessages);
+                $('#messages').append(data.newmessages);
+            }
+        });
+    }
+    
+});
+</script>
+<h1>Conversation: {{$receiver->name}}</h1>
 <br />
 <br />
+<div id="messages">
 @foreach($messages as $message)
     <div class="card">
     <div class="card-body {{ Auth::user()->id == $message->user->id ? 'bg-success text-right' : 'bg-info' }}">
@@ -11,8 +32,8 @@
     </div>
     </div>
     
-    
 @endforeach
+</div>
 {!! Form::open(['action' => 'MessagesController@store', 'method' => 'POST']) !!}
     {{Form::hidden('rid',$receiver->id)}}
     <div class="form-group">

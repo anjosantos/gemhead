@@ -141,7 +141,7 @@ class ListingsController extends Controller
         $listing->description = $request->input('description');
         $listing->views = 0;
         $listing->clicks = 0;
-        $listing->status = 'Inactive';
+        $listing->status = 'inactive';
         $listing->image = $fileNameToStore;
         $listing->save();
 
@@ -332,7 +332,7 @@ class ListingsController extends Controller
         $listing->description = $request->input('description');
         $listing->views = 0;
         $listing->clicks = 0;
-        $listing->status = 'Inactive';
+        $listing->status = 'inactive';
         if($request->hasFile('image')){
             if($listing->image != 'noimage.jpg'){
                 //Delete Image
