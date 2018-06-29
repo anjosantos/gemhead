@@ -7,8 +7,3 @@ Click the following link to verify your email: <a href="gem.test/verifyemail/{{$
 
 
 @endsection
-
-@section('sidebar')
-    @parent
-    <p>This is appended to sidebar</p>
-@endsection

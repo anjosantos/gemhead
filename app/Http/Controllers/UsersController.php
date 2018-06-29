@@ -3,8 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Jobs\SendVerificationEmail;
 use App\User;
 use Hash;
+use Auth;
+
 
 class UsersController extends Controller
 {
@@ -78,15 +81,42 @@ class UsersController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
-            'email' => 'required',
         ]);
 
         $user = User::find($id);
         $user->name = $request->input('name');
-        $user->email = $request->input('email');
         $user->save();
 
-        return redirect()->route('settings.index');
+        return redirect()->route('settings.index')->with('success', 'Name Updated');
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function updateEmail(Request $request, $id)
+    {
+        $this->validate($request, [
+            'email' => 'required|email'
+        ]);
+        
+        $user = User::find($id);
+        if($user->email != $request->input('email')){
+            $user->email = $request->input('email');
+            $user->verified = false;
+            $user->email_token = base64_encode($request->input('email'));
+            $user->save();
+
+            dispatch(new SendVerificationEmail($user));
+
+            Auth::logout();
+            return redirect('/login');
+        }else{
+            return redirect()->route('settings.index');
+        }
     }
 
     /**
