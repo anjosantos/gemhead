@@ -4,9 +4,11 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Category;
+use Laravel\Scout\Searchable;
 
 class Listing extends Model
 {
+    use Searchable;
     public function category(){
         return $this->belongsTo('App\Category');
     }

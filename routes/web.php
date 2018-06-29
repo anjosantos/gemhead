@@ -30,7 +30,6 @@ Route::resource('listing', 'ListingsController');
 Route::post('/listing/{country}/getprovinces','ListingsController@getProvinces');
 Route::post('/listing/{country}/{province}/getcities','ListingsController@getCities');
 Route::post('/listing/getcategories/{category}','ListingsController@getCategories');
-Route::get('/listing/getcategories/all','ListingsController@getAll');
 Route::get('/listing/{lid}/edit/removeimage','ListingsController@removeImage');
 
 Route::resource('message', 'MessagesController');

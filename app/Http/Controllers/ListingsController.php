@@ -9,7 +9,9 @@ use App\Category;
 use App\Location;
 use App\AttributeListing;
 use Auth;
+use Illuminate\Support\Facades\Input;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Pagination\Paginator;
 
 class ListingsController extends Controller
 {
@@ -35,29 +37,50 @@ class ListingsController extends Controller
         $locations = Location::pluck('city', 'id');
         $descOrAsc = '';
 
+        $page = Input::get('page', 1);
+		$paginate = 9;
+
         $listings = new Listing;
 
         $listings = $listings->where('status', 'active');
 
-        if(request()->has('category')){
+        if(request()->has('q')){
+            $que = request('q');
+            $queries = explode(' ', $que);
+            foreach($queries as $query){
+                //$templisting = new Listing;
+                //$temp = $templisting->where('title', 'like', '%'.$query.'%')->orWhere('description', 'like', '%'.$query.'%');
+                //$listings = $listings->union($temp);
+                //$listings = $listings->Where('title', 'like', '%'.$query.'%')->orWhere('description', 'like', '%'.$query.'%');
+            }
+            $listings = $listings->where('title', 'like', '%'.$que.'%')->orWhere('description', 'like', '%'.$que.'%');
+            
+        }
+
+        if(request()->has('category') && request('category') != ''){
             $listings = $listings->where('category_id', request('category'));
         }
 
-        if(request()->has('location')){
+        if(request()->has('location') && request('location') != ''){
             $listings = $listings->where('location_id', request('location'));
         }
 
-        if(request()->has('sort')){
+        if(request()->has('sort') && request('sort') != ''){
             $sortValue = request('sort');
             $sortValueSplit = explode('_', $sortValue);
             $descOrAsc = $sortValueSplit[1];
             $listings = $listings->orderBy($sortValueSplit[0], $descOrAsc);
         }
 
+        
+        //$slice = array_slice($listings->get()->toArray(), $paginate * ($page - 1), $paginate);
+        //$listings = new Paginator($slice , $paginate);
+
         $listings = $listings->paginate(9)->appends([
             'location' => request('location'),
             'category' => request('category'),
-            'sort' => request('sort')
+            'sort' => request('sort'),
+            'q' => request('q')
         ]);
 
         return view('app.home')

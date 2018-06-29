@@ -7,10 +7,10 @@ $(document).ready(function(){
     $('#sortdropdown').change(function(e){
         console.log(e);
         var selected = e.target.value;
-        if(selected == "no_sort"){
-            location.href = "<?php echo route('listing.all', ['category' => request('category'), 'location' => request('location')]); ?>";
+        if(selected == ""){
+            location.href = "<?php echo route('listing.all', ['q' => request('q'), 'category' => request('category'), 'location' => request('location')]); ?>";
         }else{
-            location.href = "<?php echo route('listing.all', ['category' => request('category'), 'location' => request('location'), 'sort' => '']); ?>"+selected;
+            location.href = "<?php echo route('listing.all', ['q' => request('q'), 'category' => request('category'), 'location' => request('location'), 'sort' => '']); ?>"+selected;
         }
     });
     let searchParams = new URLSearchParams(window.location.search);
@@ -22,9 +22,9 @@ $(document).ready(function(){
         console.log(e);
         var selected = e.target.value;
         if(selected == ""){
-            location.href = "<?php echo route('listing.all', ['sort' => request('sort'), 'location' => request('location')]); ?>";
+            location.href = "<?php echo route('listing.all', ['q' => request('q'), 'sort' => request('sort'), 'location' => request('location')]); ?>";
         }else{
-            location.href = "<?php echo route('listing.all', ['sort' => request('sort'), 'location' => request('location'), 'category' => '']); ?>"+selected;
+            location.href = "<?php echo route('listing.all', ['q' => request('q'), 'sort' => request('sort'), 'location' => request('location'), 'category' => '']); ?>"+selected;
         }
     });
     if(searchParams.has('category')){
@@ -35,9 +35,9 @@ $(document).ready(function(){
         console.log(e);
         var selected = e.target.value;
         if(selected == ""){
-            location.href = "<?php echo route('listing.all', ['category' => request('category'), 'sort' => request('sort')]); ?>";
+            location.href = "<?php echo route('listing.all', ['q' => request('q'), 'category' => request('category'), 'sort' => request('sort')]); ?>";
         }else{
-            location.href = "<?php echo route('listing.all', ['category' => request('category'), 'sort' => request('sort'), 'location' => '']); ?>"+selected;
+            location.href = "<?php echo route('listing.all', ['q' => request('q'), 'category' => request('category'), 'sort' => request('sort'), 'location' => '']); ?>"+selected;
         }
     });
     if(searchParams.has('location')){
@@ -50,9 +50,20 @@ $(document).ready(function(){
 <h1>All Gems</h1>
 <div class="container">
     @if(count($listings) > 0)
+        {!! Form::open(['action' => ['ListingsController@getAll'], 'method' => 'GET']) !!}
+            <div class="input-group">
+                {{Form::label('q', 'Search')}}
+                {{Form::text('q', '', ['class' => 'form-control', 'placeholder' => 'Looking for what to Sell'])}}
+                {{Form::hidden('sort', '',['id' => 'sorthidden'])}}
+                {{Form::hidden('category', '',['id' => 'categoryhidden'])}}
+                {{Form::hidden('location', '',['id' => 'locationhidden'])}}
+                {{Form::submit('Search', ['class' => 'btn btn-primary'])}}
+            </div>
+        {!! Form::close() !!}
+
         <div class="row">
             <select class="select" id="sortdropdown">
-                <option value="no_sort">Select Sort..</option>
+                <option value="">Select Sort..</option>
                 <option value="budget_asc">Budget ASC</option>
                 <option value="budget_desc">Budget DESC</option>
                 <option value="condition_asc">Condition ASC</option>
