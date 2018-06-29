@@ -81,10 +81,12 @@ class UsersController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
+            'number' => 'required',
         ]);
 
         $user = User::find($id);
         $user->name = $request->input('name');
+        $user->number = $request->input('number');
         $user->save();
 
         return redirect()->route('settings.index')->with('success', 'Name Updated');

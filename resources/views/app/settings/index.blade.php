@@ -11,9 +11,13 @@
         {{Form::label('name', 'Name')}}
         {{Form::text('name', $user->name, ['class' => 'form-control'])}}
     </div>
+    <div class="form-group">
+        {{Form::label('number', 'Number')}}
+        {{Form::text('number', $user->number, ['class' => 'form-control'])}}
+    </div>
     {{Form::hidden('_method','PUT')}}
     <div>
-        {{Form::submit('Update Name', ['class' => 'btn btn-primary'])}}
+        {{Form::submit('Update Account', ['class' => 'btn btn-primary'])}}
     </div>
 {!! Form::close() !!}
 {!! Form::open(['action' => ['UsersController@updateEmail', $user->id], 'method' => 'POST']) !!}

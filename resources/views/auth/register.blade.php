@@ -40,6 +40,13 @@
                         </div>
 
                         <div class="form-group row">
+                            {!! Form::label('number', 'Contact Number', ['class'=>'col-md-4 col-form-label text-md-right']) !!}
+                            <div class="col-md-6">
+                                {!! Form::text('number', null, ['class'=>'form-control']) !!}
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
                             <label for="password" class="col-md-4 col-form-label text-md-right">{{ __('Password') }}</label>
 
                             <div class="col-md-6">

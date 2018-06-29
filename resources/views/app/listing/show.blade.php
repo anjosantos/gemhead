@@ -55,6 +55,10 @@ $(document).ready(function(){
                 }
             });
     });
+    $('#shownumberbtn').click(function(e){
+            e.preventDefault();
+            $('#numbercard').show();
+    });
 });
 </script>
 <h1>Listing</h1>
@@ -63,6 +67,13 @@ $(document).ready(function(){
 @else
     @if(isset(Auth::user()->email))
         <a href="/message/sendmessage/{{$listing->user_id}}/{{$listing->id}}" class="btn btn-primary">Message</a>
+        <a href="#" id="shownumberbtn" class="btn btn-primary">Show Number</a>
+        <div id="numbercard" class="card" style="display:none;">
+            <div class="card-body">
+                <h4 class="card-title">User Contact Number:</h4>
+                <p class="card-text lead">{{$listing->user->number}}</p>
+            </div>
+        </div>
     @else
         <a href="/message/sendmessage/guest/{{$listing->user_id}}/{{$listing->id}}" class="btn btn-primary">Message</a>
     @endif
