@@ -17,10 +17,13 @@
     @else
         @include('inc.nav.navbar-landing')
     @endif
-    <div class="main container mt-4">
+    <header>
         @if(Request::is('/'))
             @include('inc.hero')    
         @endif
+    </header>
+    <div class="main container mt-4">
+        
         
         <div class="row">
             <div class="col-md-12 col-lg-12">

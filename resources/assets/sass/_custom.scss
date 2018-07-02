@@ -1,4 +1,31 @@
-// Custom scss here
+/*Custom scss here*/
+header {
+	/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#3023ae+0,c86dd7+100 */
+	background: #3023ae; /* Old browsers */
+	background: -moz-linear-gradient(-45deg, #3023ae 0%, #c86dd7 100%); /* FF3.6-15 */
+	background: -webkit-linear-gradient(-45deg, #3023ae 0%,#c86dd7 100%); /* Chrome10-25,Safari5.1-6 */
+	background: linear-gradient(135deg, #3023ae 0%,#c86dd7 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#3023ae', endColorstr='#c86dd7',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */
+	height: 560px;
+
+	.container {
+		padding-top: 120px;
+	}
+
+	h1,
+	.lead {
+		color: #fff;
+		text-align: center;
+	}
+
+}
+
+.navbar {
+	-webkit-transition: all ease .35s;
+    -moz-transition: all ease .35s;
+    transition: all ease .35s;
+}
+
 #footer{
     background: #e4e7e9;
 }
