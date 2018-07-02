@@ -175,7 +175,7 @@ class ListingsController extends Controller
             $attributelisting = new AttributeListing;
             $attributelisting->attribute_id = $attribute->id;
             $attributelisting->listing_id = $listing->id;
-            $attributelisting->choice = $request->input(strtolower($attribute->name));
+            $attributelisting->choice = $request->input(strtolower(str_replace(' ', '_', $attribute->name)));
             $attributelisting->save();
         }        
 
