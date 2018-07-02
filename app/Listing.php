@@ -8,7 +8,7 @@ use Laravel\Scout\Searchable;
 
 class Listing extends Model
 {
-    use Searchable;
+    //use Searchable;
     public function category(){
         return $this->belongsTo('App\Category');
     }
