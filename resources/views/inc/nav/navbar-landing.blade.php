@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-md navbar-dark bg-dark">
+<nav id="mainNav" class="navbar navbar-expand-md navbar-fixed-top navbar-dark bg-dark">
     @include('inc.branding')
 
     <div class="collapse navbar-collapse" id="navbarsExampleDefault">

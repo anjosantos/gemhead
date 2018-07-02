@@ -1,4 +1,4 @@
-@import url(https://fonts.googleapis.com/css?family=Raleway:300,400,600);/*!
+@import url(https://fonts.googleapis.com/css?family=Raleway:300,400,600);@import url(https://fonts.googleapis.com/css?family=IBM+Plex+Sans);/*!
  * Bootstrap v4.1.1 (https://getbootstrap.com/)
  * Copyright 2011-2018 The Bootstrap Authors
  * Copyright 2011-2018 Twitter, Inc.
@@ -10419,6 +10419,10 @@ a.text-dark:focus {
 
 /*Custom scss here*/
 
+body {
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
 header {
   /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#3023ae+0,c86dd7+100 */
   background: #3023ae;
@@ -10433,13 +10437,87 @@ header {
 }
 
 header .container {
-  padding-top: 120px;
+  padding-top: 160px;
 }
 
 header h1,
 header .lead {
   color: #fff;
   text-align: center;
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
+header h1 {
+  font-weight: bold;
+}
+
+.hero-search #hero-search-bar {
+  height: 60px;
+  width: 625px;
+  font-size: 16px;
+  border-color: #fff;
+  border-radius: 4px;
+  -webkit-transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease-in-out;
+  -webkit-box-shadow: 0px 10px 40px 0px rgba(36, 4, 74, 0.3);
+  box-shadow: 0px 10px 40px 0px rgba(36, 4, 74, 0.3);
+}
+
+.hero-search #hero-search-bar::-webkit-input-placeholder {
+  /* Chrome/Opera/Safari */
+  color: #B7ADCF;
+}
+
+.hero-search #hero-search-bar::-moz-placeholder {
+  /* Firefox 19+ */
+  color: #B7ADCF;
+}
+
+.hero-search #hero-search-bar:-ms-input-placeholder {
+  /* IE 10+ */
+  color: #B7ADCF;
+}
+
+.hero-search #hero-search-bar:-moz-placeholder {
+  /* Firefox 18- */
+  color: #B7ADCF;
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .hero-search #hero-search-bar {
+    -webkit-transition: none;
+    transition: none;
+  }
+}
+
+.hero-search .btn-primary {
+  background: #ff8239;
+  height: 60px;
+  font-size: 16px;
+  min-width: 170px;
+  border: none;
+  padding: 0 20px;
+  border-radius: 4px;
+  -webkit-transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease-in-out;
+  -webkit-box-shadow: 0px 10px 40px 0px rgba(36, 4, 74, 0.3);
+  box-shadow: 0px 10px 40px 0px rgba(36, 4, 74, 0.3);
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .hero-search .btn-primary {
+    -webkit-transition: none;
+    transition: none;
+  }
+}
+
+.hero-search .btn-primary:hover {
+  background: #f35e05;
+}
+
+.navbar {
+  -webkit-transition: all ease .35s;
+  transition: all ease .35s;
 }
 
 #footer {
