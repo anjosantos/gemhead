@@ -65,6 +65,10 @@ $(document).ready(function(){
 
 @if(isset(Auth::user()->email) && Auth::user()->id == $listing->user_id)
     <a href="/listing/{{$listing->id}}/edit" class="btn btn-primary">Update</a>
+    {!! Form::open(['action' => ['ListingsController@destroy', $listing->id], 'method' => 'POST']) !!}
+        {{Form::hidden('_method','DELETE')}}
+        {{Form::submit('Delete', ['class' => 'btn btn-danger'])}}
+    {!! Form::close() !!}
 @else
     @if(isset(Auth::user()->email))
         <a href="/message/sendmessage/{{$listing->user_id}}/{{$listing->id}}" class="btn btn-primary">Message</a>

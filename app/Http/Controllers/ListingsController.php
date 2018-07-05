@@ -547,4 +547,26 @@ class ListingsController extends Controller
 
         return redirect('/listing/'.$lid.'/edit')->with('success','Image Deleted');   
     }
+    public function activate(){
+        $lid = Route::input('lid');
+        $listing = Listing::find($lid);
+        if(Auth::id() != $listing->user_id){
+            return redirect('/listing/'.$lid.'/edit')->with('error','Unauthorized Page');   
+        }
+        $listing->status = 'active';
+        $listing->save();
+
+        return redirect('/listing')->with('success','Listing Activated');     
+    }
+    public function deactivate(){
+        $lid = Route::input('lid');
+        $listing = Listing::find($lid);
+        if(Auth::id() != $listing->user_id){
+            return redirect('/listing/'.$lid.'/edit')->with('error','Unauthorized Page');   
+        }
+        $listing->status = 'inactive';
+        $listing->save();
+
+        return redirect('/listing')->with('success','Listing Deactivated');   
+    }
 }

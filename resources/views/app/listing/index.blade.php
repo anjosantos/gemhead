@@ -30,6 +30,11 @@
                     {{Form::hidden('_method','DELETE')}}
                     {{Form::submit('Delete', ['class' => 'btn btn-danger'])}}
                 {!! Form::close() !!}
+                @if($listing->status == "inactive")
+                    <a href="/listing/activate/{{$listing->id}}" class="btn btn-primary">Activate</a>
+                @elseif($listing->status == "active")
+                    <a href="/listing/deactivate/{{$listing->id}}" class="btn btn-danger">Deactivate</a>
+                @endif
             </td>
             </tr>
         @endforeach

@@ -31,6 +31,8 @@ Route::post('/listing/{country}/getprovinces','ListingsController@getProvinces')
 Route::post('/listing/{country}/{province}/getcities','ListingsController@getCities');
 Route::post('/listing/getcategories/{category}','ListingsController@getCategories');
 Route::get('/listing/{lid}/edit/removeimage','ListingsController@removeImage');
+Route::get('/listing/activate/{lid}','ListingsController@activate');
+Route::get('/listing/deactivate/{lid}','ListingsController@deactivate');
 
 Route::resource('message', 'MessagesController');
 Route::get('/message/sendmessage/{rid}/{lid}','MessagesController@sendMessage');
