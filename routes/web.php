@@ -16,6 +16,7 @@ Route::get('/', 'PagesController@getLanding');
 Route::get('/home', 'ListingsController@getAll')->name('listing.all');
 Route::get('/login', 'PagesController@getLogin');
 Route::get('/register', 'PagesController@getRegister');
+Route::get('/error', 'PagesController@getError');
 
 Route::post('/register/submit', 'UsersController@create');
 Route::get('/verifyemail/{token}', 'Auth\RegisterController@verify');

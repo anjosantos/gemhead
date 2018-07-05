@@ -266,15 +266,19 @@ class ListingsController extends Controller
             $listing->views = $listingCurrentViews;
             $listing->save();
         }
-        
-
-        return view('app.listing.show')
+        if(($listing->status != "active") && ((isset(Auth::user()->email) && Auth::user()->id != $listing->user_id) || (!isset(Auth::user()->email)))  ){
+            return redirect('/error');
+        }else{
+            return view('app.listing.show')
             ->with('listing', $listing)
             ->with('categories', $categories)
             ->with('countries', $countries)
             ->with('provinces', $provinces)
             ->with('cities', $cities)
             ->with('attributeshtml', $attributeshtml);
+        }
+
+        
     }
 
     /**

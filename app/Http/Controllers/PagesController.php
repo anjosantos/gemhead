@@ -21,4 +21,7 @@ class PagesController extends Controller
     public function getLocation(){
         return view('app.location');
     }
+    public function getError(){
+        return view('errors.error');
+    }
 }
