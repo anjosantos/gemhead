@@ -16,7 +16,7 @@ class CreateAttributesTable extends Migration
         Schema::create('attributes', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name');
-            $table->boolean('isnumeric');
+            $table->tinyInteger('type');
             $table->timestamps();
         });
     }

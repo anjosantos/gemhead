@@ -9,6 +9,7 @@ use App\Category;
 use App\Location;
 use App\AttributeListing;
 use Auth;
+use Config;
 use Illuminate\Support\Facades\Input;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Pagination\Paginator;
@@ -123,13 +124,33 @@ class ListingsController extends Controller
      */
     public function store(Request $request)
     {
-        $this->validate($request, [
+        
+        $rules = [
             'title' => 'required',
             'condition' => 'required',
             'budget' => 'required',
-            'description' => 'required',
-            'image' => 'image|nullable|max:1999'
-        ]);
+            'category' => 'required',
+            'image' => 'image|nullable|max:1999',
+            'country' => 'required',
+            'province' => 'required',
+            'city' => 'required',
+        ];
+        if($request->input('category') != ""){
+            $category = Category::find($request->input('category'));
+            $attributesValidate = $category->attributes;
+            foreach ($attributesValidate as $attribute) {
+                $newAttName = strtolower(str_replace(' ', '_', $attribute->name));
+                if($request->input($newAttName) != null){
+                    if($attribute->type == Config::get('constants.attribute_types.NUMERIC')){
+                        $rules[$newAttName] = ['numeric'];
+                        
+                    }else if($attribute->type == Config::get('constants.attribute_types.TEXT')){
+                        $rules[$newAttName] = ['alpha_num'];
+                    }
+                }
+            } 
+        }
+        $this->validate($request, $rules);
         $location = Location::where([
                         ['country', '=', $request->input('country')],
                         ['province', '=', $request->input('province')],
@@ -169,17 +190,18 @@ class ListingsController extends Controller
         $listing->save();
 
         //Create new Attribute Listing
-        $category = Category::find($listing->category_id);
         $attributes = $category->attributes;
         foreach ($attributes as $attribute) {
             $attributelisting = new AttributeListing;
             $attributelisting->attribute_id = $attribute->id;
             $attributelisting->listing_id = $listing->id;
-            $attributelisting->choice = $request->input(strtolower(str_replace(' ', '_', $attribute->name)));
-            $attributelisting->save();
+            if($request->input(strtolower(str_replace(' ', '_', $attribute->name))) != null){
+                $attributelisting->choice = $request->input(strtolower(str_replace(' ', '_', $attribute->name)));
+                $attributelisting->save();
+            }
         }        
 
-        return redirect('/listing')->with('success','Listing Created');
+        return redirect('/listing/'.$listing->id)->with('success','Listing Created')->with('rules',$rules);
     }
 
     /**
@@ -208,28 +230,35 @@ class ListingsController extends Controller
         /*$citieshtml = '<option selected="selected" value="">Pick a City...</option>';*/
         $attributeshtml = '';
         foreach ($attributes as $attribute) {
-            $attributeshtml = $attributeshtml . '<div class="form-group">
-            <label for="'.strtolower($attribute->name).'">'.$attribute->name.'</label>
-            <select class="form-control" id="'.strtolower($attribute->name).'" disabled="disabled" name="'.strtolower($attribute->name).'">';
-            $values = $attribute->values;
-            foreach ($values as $value) {
-                
-
-                $attributelisting = AttributeListing::where([
-                    ['attribute_id', '=', $value->attribute_id],
-                    ['listing_id', '=', $listing->id]
-                    ])->get()->first();
-                if($attributelisting != ""){
-                    if($attributelisting->choice == $value->value){
-                        $attributeshtml = $attributeshtml . '<option value="'.$value->value.'" ';
-                        $attributeshtml = $attributeshtml . 'selected="selected" ';
-                        $attributeshtml = $attributeshtml .'>'.$value->value.'</option>';       
+            $attributelisting = AttributeListing::where([
+                ['attribute_id', '=', $attribute->id],
+                ['listing_id', '=', $listing->id]
+                ])->get()->first();
+            if($attributelisting != null){
+                $attributeshtml = $attributeshtml . '<div class="form-group">
+                <label for="'.strtolower(str_replace(' ', '_', $attribute->name)).'">'.$attribute->name.'</label>';
+                if($attribute->type == 0){
+                    $attributeshtml = $attributeshtml . '<select class="form-control" id="'.strtolower(str_replace(' ', '_', $attribute->name)).'" disabled="disabled" name="'.strtolower(str_replace(' ', '_', $attribute->name)).'">';
+                    $values = $attribute->values;
+                    foreach ($values as $value) {
+                        
+                        if($attributelisting != ""){
+                            if($attributelisting->choice == $value->value){
+                                $attributeshtml = $attributeshtml . '<option value="'.$value->value.'" ';
+                                $attributeshtml = $attributeshtml . 'selected="selected" ';
+                                $attributeshtml = $attributeshtml .'>'.$value->value.'</option>';       
+                            }
+                        }
+                        
+                        
                     }
-                }
-                   
+                    $attributeshtml = $attributeshtml . '</select>';
                 
+                }else{
+                    $attributeshtml = $attributeshtml . '<input class="form-control" name="'.strtolower(str_replace(' ', '_', $attribute->name)).'" disabled="disabled" type="text" value="'.$attributelisting->choice.'" id="'.strtolower(str_replace(' ', '_', $attribute->name)).'"></input>';               
+                }
+                $attributeshtml = $attributeshtml . '</div>';
             }
-            $attributeshtml = $attributeshtml . '</select></div>';
         }
         if(isset(Auth::user()->email) && Auth::user()->id != $listing->user_id){
             $listingCurrentViews = $listing->views;
@@ -270,27 +299,54 @@ class ListingsController extends Controller
         /*$citieshtml = '<option selected="selected" value="">Pick a City...</option>';*/
         $attributeshtml = '';
         foreach ($attributes as $attribute) {
+            $attributelisting = AttributeListing::where([
+                ['attribute_id', '=', $attribute->id],
+                ['listing_id', '=', $listing->id]
+                ])->get()->first();
             $attributeshtml = $attributeshtml . '<div class="form-group">
-            <label for="'.strtolower($attribute->name).'">'.$attribute->name.'</label>
-            <select class="form-control" id="'.strtolower($attribute->name).'" name="'.strtolower($attribute->name).'">';
-            $values = $attribute->values;
-            foreach ($values as $value) {
-                $attributeshtml = $attributeshtml . '<option value="'.$value->value.'" ';
+            <label for="'.strtolower(str_replace(' ', '_', $attribute->name)).'">'.$attribute->name.'</label>';
+            if($attribute->type == 0){
+                $attributeshtml = $attributeshtml . '<select class="form-control" id="'.strtolower(str_replace(' ', '_', $attribute->name)).'" name="'.strtolower(str_replace(' ', '_', $attribute->name)).'">';
+                $values = $attribute->values;
 
+                $attributeshtml = $attributeshtml . '<option value="" ';
+                if($attributelisting == ""){
+                    $attributeshtml = $attributeshtml . 'selected="selected" ';
+                }
+                $attributeshtml = $attributeshtml .'>Select Option</option>';     
+
+                foreach ($values as $value) {
+                    
+                    if($attributelisting != ""){
+                        if($attributelisting->choice == $value->value){
+                            $attributeshtml = $attributeshtml . '<option value="'.$value->value.'" ';
+                            $attributeshtml = $attributeshtml . 'selected="selected" ';
+                            $attributeshtml = $attributeshtml .'>'.$value->value.'</option>';       
+                        }else{
+                            $attributeshtml = $attributeshtml . '<option value="'.$value->value.'" ';
+                            $attributeshtml = $attributeshtml .'>'.$value->value.'</option>'; 
+                        }
+                    }else{
+                        $attributeshtml = $attributeshtml . '<option value="'.$value->value.'" ';
+                        $attributeshtml = $attributeshtml .'>'.$value->value.'</option>'; 
+                    }
+                    
+                    
+                }
+                $attributeshtml = $attributeshtml . '</select>';
+            
+            }else{
                 $attributelisting = AttributeListing::where([
-                    ['attribute_id', '=', $value->attribute_id],
+                    ['attribute_id', '=', $attribute->id],
                     ['listing_id', '=', $listing->id]
                     ])->get()->first();
-                if($attributelisting != ""){
-                    if($attributelisting->choice == $value->value){
-                        $attributeshtml = $attributeshtml . 'selected="selected" ';
-                                        
-                    }
+                if($attributelisting == null){
+                    $attributeshtml = $attributeshtml . '<input class="form-control" name="'.strtolower(str_replace(' ', '_', $attribute->name)).'" type="text"  id="'.strtolower(str_replace(' ', '_', $attribute->name)).'"></input>';               
+                }else{
+                    $attributeshtml = $attributeshtml . '<input class="form-control" name="'.strtolower(str_replace(' ', '_', $attribute->name)).'" type="text" value="'.$attributelisting->choice.'" id="'.strtolower(str_replace(' ', '_', $attribute->name)).'"></input>';               
                 }
-                   
-                $attributeshtml = $attributeshtml .'>'.$value->value.'</option>';
             }
-            $attributeshtml = $attributeshtml . '</select></div>';
+            $attributeshtml = $attributeshtml . '</div>';
         }
         
         
@@ -317,12 +373,32 @@ class ListingsController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $this->validate($request, [
+        $rules = [
             'title' => 'required',
             'condition' => 'required',
             'budget' => 'required',
-            'description' => 'required'
-        ]);
+            'category' => 'required',
+            'image' => 'image|nullable|max:1999',
+            'country' => 'required',
+            'province' => 'required',
+            'city' => 'required',
+        ];
+        if($request->input('category') != ""){
+            $category = Category::find($request->input('category'));
+            $attributesValidate = $category->attributes;
+            foreach ($attributesValidate as $attribute) {
+                $newAttName = strtolower(str_replace(' ', '_', $attribute->name));
+                if($request->input($newAttName) != null){
+                    if($attribute->type == Config::get('constants.attribute_types.NUMERIC')){
+                        $rules[$newAttName] = ['numeric'];
+                        
+                    }else if($attribute->type == Config::get('constants.attribute_types.TEXT')){
+                        $rules[$newAttName] = ['alpha_num'];
+                    }
+                }
+            } 
+        }
+        $this->validate($request, $rules);
 
         $location = Location::where([
             ['country', '=', $request->input('country')],
@@ -353,9 +429,6 @@ class ListingsController extends Controller
         $listing->condition = $request->input('condition');
         $listing->budget = $request->input('budget');
         $listing->description = $request->input('description');
-        $listing->views = 0;
-        $listing->clicks = 0;
-        $listing->status = 'inactive';
         if($request->hasFile('image')){
             if($listing->image != 'noimage.jpg'){
                 //Delete Image
@@ -366,7 +439,7 @@ class ListingsController extends Controller
         $listing->save();
         
 
-        //Create new Attribute Listing
+        //Update new Attribute Listing
         $attributelistings = AttributeListing::where([
             ['listing_id', '=', $listing->id]
             ]);
@@ -377,11 +450,15 @@ class ListingsController extends Controller
             $attributelisting = new AttributeListing;
             $attributelisting->attribute_id = $attribute->id;
             $attributelisting->listing_id = $listing->id;
-            $attributelisting->choice = $request->input(strtolower($attribute->name));
-            $attributelisting->save();
+            if($request->input(strtolower(str_replace(' ', '_', $attribute->name))) != null){
+                $attributelisting->choice = $request->input(strtolower(str_replace(' ', '_', $attribute->name)));
+                $attributelisting->save();
+            }
+            
+            
         }  
 
-        return redirect('/listing')->with('success','Listing Updated');
+        return redirect('/listing/'.$id)->with('success','Listing Updated');
     }
 
     /**
@@ -442,14 +519,19 @@ class ListingsController extends Controller
         $attributeshtml = '';
         foreach ($attributes as $attribute) {
             $attributeshtml = $attributeshtml . '<div class="form-group">
-            <label for="'.strtolower($attribute->name).'">'.$attribute->name.'</label>
-            <select class="form-control" id="'.strtolower($attribute->name).'" name="'.strtolower($attribute->name).'">
-            <option selected="selected" value="">Pick a '.$attribute->name.'...</option>';
-            $values = $attribute->values;
-            foreach ($values as $value) {
-                $attributeshtml = $attributeshtml . '<option value="'.$value->value.'">'.$value->value.'</option>';
+            <label for="'.strtolower(str_replace(' ', '_', $attribute->name)).'">'.$attribute->name.'</label>';
+            if($attribute->type == 0){
+                $attributeshtml = $attributeshtml . '<select class="form-control" id="'.strtolower(str_replace(' ', '_', $attribute->name)).'" name="'.strtolower(str_replace(' ', '_', $attribute->name)).'">
+                <option selected="selected" value="">Pick a '.$attribute->name.'...</option>';
+                $values = $attribute->values;
+                foreach ($values as $value) {
+                    $attributeshtml = $attributeshtml . '<option value="'.$value->value.'">'.$value->value.'</option>';
+                }
+                $attributeshtml = $attributeshtml . '</select>';
+            }else{
+                $attributeshtml = $attributeshtml . '<input class="form-control" name="'.strtolower(str_replace(' ', '_', $attribute->name)).'" type="text" id="'.strtolower(str_replace(' ', '_', $attribute->name)).'"></input>';               
             }
-            $attributeshtml = $attributeshtml . '</select></div>';
+            $attributeshtml = $attributeshtml . '</div>';
         }
         return response()->json(array('attributes'=> $attributeshtml), 200);
     }

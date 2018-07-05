@@ -4,6 +4,31 @@
 <script>
 $(document).ready(function(){
 
+    if($('#category').val() != ""){
+        var selected = $('#category').val();
+        $.ajax({
+            type:'POST',
+            url:'/listing/getcategories/'+selected,
+            data:'_token = <?php echo csrf_token() ?>',
+            success:function(data){
+                $("#attributes").html(data.attributes);
+                //alert(data.attributes);
+            }
+        });
+    }
+    if($('#country').val() != ""){
+        var selected = $('#country').val();
+        $.ajax({
+            type:'POST',
+            url:'/listing/'+selected+'/getprovinces',
+            data:'_token = <?php echo csrf_token() ?>',
+            success:function(data){
+                $("#province").html(data.provinces);
+            }
+        });
+
+    }
+
     $('#category').change(function(e){
         console.log(e);
         var selected = e.target.value;

@@ -51,13 +51,14 @@ class AttributesController extends Controller
     {
         $this->checkIfAdmin();
         $this->validate($request, [
-            'name' => 'required'
+            'name' => 'required',
+            'type' => 'required'
         ]);
 
         //Create new Attribute
         $attribute = new Attribute;
         $attribute->name = $request->input('name');
-        $attribute->isnumeric = false;
+        $attribute->type = $request->input('type');
         $attribute->save();
 
         return redirect('/attribute')->with('success','Attribute Created');
@@ -98,16 +99,17 @@ class AttributesController extends Controller
     {
         $this->checkIfAdmin();
         $this->validate($request, [
-            'name' => 'required'
+            'name' => 'required',
+            'type' => 'required'
         ]);
 
         //Update new Attribute
         $attribute = Attribute::find($id);
         $attribute->name = $request->input('name');
-        $attribute->isnumeric = false;
+        $attribute->type = $request->input('type');
         $attribute->save();
 
-        return redirect('/attribute')->with('success','Attribute Created');
+        return redirect('/attribute/'.$id)->with('success','Attribute Created');
     }
 
     /**

@@ -62,6 +62,7 @@ $(document).ready(function(){
 });
 </script>
 <h1>Listing</h1>
+
 @if(isset(Auth::user()->email) && Auth::user()->id == $listing->user_id)
     <a href="/listing/{{$listing->id}}/edit" class="btn btn-primary">Update</a>
 @else
