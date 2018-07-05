@@ -11,14 +11,8 @@
         </li>
     </ul>
     <ul class="navbar-nav ml-auto">
-        @if(Request::is('/'))
-            <li class="nav-item">
-                <a class="nav-link" href="/login">Login</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/register">Create Free Account</a>
-            </li>  
-        @elseif(Request::is('login'))
+        
+        @if(Request::is('login'))
             <li class="nav-item">
                 <span class="navbar-text">Don't have an account yet?</span>
             </li>  
@@ -32,6 +26,13 @@
             <li class="nav-item">
                 <a class="nav-link" href="/login">Login</a>
             </li> 
+        @else
+            <li class="nav-item">
+                <a class="nav-link" href="/login">Login</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/register">Create Free Account</a>
+            </li>  
         @endif
         
     </ul>
