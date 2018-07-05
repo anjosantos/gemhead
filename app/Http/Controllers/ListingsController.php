@@ -164,7 +164,7 @@ class ListingsController extends Controller
         $listing->description = $request->input('description');
         $listing->views = 0;
         $listing->clicks = 0;
-        $listing->status = 'inactive';
+        $listing->status = 'active';
         $listing->image = $fileNameToStore;
         $listing->save();
 
