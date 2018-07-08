@@ -6,6 +6,13 @@
 <br />
 {!! Form::open(['action' => 'MessagesController@store', 'method' => 'POST']) !!}
     {{Form::hidden('rid',$rid)}}
+
+    @if($isguest)
+        <div class="form-group">
+            {{Form::label('contactinfo', 'Email or Contact Number')}}
+            {{Form::text('contactinfo', '', ['class' => 'form-control', 'placeholder' => 'Enter Contact Info'])}}
+        </div>
+    @endif
     <div class="form-group">
         {{Form::label('message', 'Message')}}
         {{Form::textarea('message', '', ['class' => 'form-control', 'placeholder' => 'Enter Message'])}}

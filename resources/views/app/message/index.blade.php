@@ -51,6 +51,14 @@ $(document).ready(function(){
                 }
             }
         });
+
+        $.ajax({
+            type:'GET',
+            url:'/message/getmessagesguest/{{Auth::user()->id}}',
+            success:function(data){
+                $('#guestmessages').prepend(data.newmessages);
+            }
+        });
     }, 3000);
 
 });
@@ -67,16 +75,17 @@ $(document).ready(function(){
 </div>
 
 <h3>Guest Messages</h3>
-@foreach($messagesFromGuests as $message)
+    <div id="guestmessages">
+        @foreach($messagesFromGuests as $message)
 
-    <div class="card">
-    <div class="card-body">
-        <h4 class="card-title">Guest {{$messagesFromGuestsCount--}}</h4>
-        <p class="card-text lead">{{$message->message}}</p>
+            <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">{{$message->contact}}</h4>
+                <p class="card-text lead">{{$message->message}}</p>
+            </div>
+            </div>
+            
+            
+        @endforeach
     </div>
-    </div>
-    
-    
-@endforeach
-
 @endsection

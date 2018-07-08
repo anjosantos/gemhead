@@ -46,11 +46,13 @@ class MessagesController extends Controller
         }
         
         $messagesFromGuests = Message::where([['user_id','=',0],['r_user_id','=',Auth::user()->id]])->latest()->get();
-        $messagesFromGuestsCount = $messagesFromGuests->count();
+        foreach($messagesFromGuests as $message){
+            $message->seen = true;
+            $message->save();
+        }
 
         return view('app.message.index')
             ->with('messagesFromGuests', $messagesFromGuests)
-            ->with('messagesFromGuestsCount', $messagesFromGuestsCount)
             ->with('users', $users);
     }
 
@@ -80,11 +82,11 @@ class MessagesController extends Controller
         $message = new Message;
         if(isset(Auth::user()->email)){
             $message->user_id = Auth::user()->id;
-            $message->name = "";
+            $message->contact = "";
         }else{
             //Guest
             $message->user_id = 0;
-            $message->name = "";
+            $message->contact = $request->input('contactinfo');
         }
         $message->seen = false;
         $message->r_user_id = $request->input('rid');
@@ -156,7 +158,7 @@ class MessagesController extends Controller
         $listing->clicks = $listingCurrentClicks;
         $listing->save();
 
-        return view('app.message.create')->with('rid', $rid);
+        return view('app.message.create')->with('rid', $rid)->with('isguest', false);
     }
     public function sendMessageFromGuest(){
         $rid = Route::input('rid');
@@ -169,7 +171,12 @@ class MessagesController extends Controller
         $listing->clicks = $listingCurrentClicks;
         $listing->save();
 
-        return view('app.message.create')->with('rid', $rid);
+        $isguest = true;
+        if(isset(Auth::user()->email)){
+            $isguest = false;
+        }
+
+        return view('app.message.create')->with('rid', $rid)->with('isguest', $isguest);
     }
     public function conversation(){
         $userId = Auth::user()->id;
@@ -242,5 +249,28 @@ class MessagesController extends Controller
         }
         
         return response()->json(array('cards'=> $cards), 200);
+    }
+    public function getMessagesGuest(){
+        $userId = Auth::user()->id;
+        $messagesForYou = Message::where([['user_id', '=', 0],['r_user_id', '=', $userId],['seen', '=', 0]])->latest()->get();
+        $htmlNewMessages = "";
+        foreach($messagesForYou as $message){
+
+            //message html first bread
+            $htmlNewMessages = $htmlNewMessages.'<div class="card">';
+            $htmlNewMessages = $htmlNewMessages.'<div class="card-body">';
+            
+            //message html burger
+            $htmlNewMessages = $htmlNewMessages.'<h4 class="card-title">'.$message->contact.'</h4>';
+            $htmlNewMessages = $htmlNewMessages.'<p class="card-text lead">'.$message->message.'</p>';
+
+            //message html bottom bread
+            $htmlNewMessages = $htmlNewMessages.'</div></div>';            
+
+            $message->seen = true;
+            $message->save();
+        }
+        return response()->json(array('newmessages'=> $htmlNewMessages), 200);
+
     }
 }

@@ -42,6 +42,7 @@ Route::get('/message/conversation/{rid}','MessagesController@conversation');
 Route::get('/message/getmessages/{rid}','MessagesController@getMessages');
 Route::get('/message/getmessagescount/{uid}','MessagesController@getMessagesCount');
 Route::get('/message/getmessagescards/{uid}','MessagesController@getMessagesCards');
+Route::get('/message/getmessagesguest/{uid}','MessagesController@getMessagesGuest');
 
 Route::resource('/users', 'UsersController');
 Route::post('/users/updateemail/{user}','UsersController@updateEmail');

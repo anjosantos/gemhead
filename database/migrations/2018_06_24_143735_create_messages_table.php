@@ -17,7 +17,7 @@ class CreateMessagesTable extends Migration
             $table->increments('id');
             $table->integer('user_id');
             $table->integer('r_user_id');
-            $table->string('name');
+            $table->string('contact');
             $table->mediumText('message');
             $table->boolean('seen');
             $table->timestamps();
