@@ -57,3 +57,13 @@ body {
   -webkit-box-pack: center;
   justify-content: center;
 }
+
+/*footer {
+  position: absolute;
+}
+
+@media (max-width: 575px) {
+  footer {
+    position: relative;
+  }
+}*/
