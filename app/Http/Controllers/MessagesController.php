@@ -148,6 +148,7 @@ class MessagesController extends Controller
     }
 
     public function sendMessage(){
+        $userId = Auth::user()->id;
         $rid = Route::input('rid');
         $lid = Route::input('lid');
         $listing = Listing::find($lid);
@@ -157,6 +158,12 @@ class MessagesController extends Controller
         $listingCurrentClicks++;
         $listing->clicks = $listingCurrentClicks;
         $listing->save();
+
+        $messagesSent = Message::where([['user_id', '=', $userId],['r_user_id', '=', $rid]])->oldest()->get();
+        $messagesReceived = Message::where([['user_id', '=', $rid],['r_user_id', '=', $userId]])->oldest()->get()->union($messagesSent);
+        if($messagesReceived->count() > 0){
+            return redirect('/message/conversation/'.$rid);
+        }
 
         return view('app.message.create')->with('rid', $rid)->with('isguest', false);
     }
@@ -181,6 +188,10 @@ class MessagesController extends Controller
     public function conversation(){
         $userId = Auth::user()->id;
         $rid = Route::input('rid');
+        $userTest = User::find($rid);
+        if($rid == $userId || $userTest == null){
+            return redirect('/message')->with('error', 'Page Unauthorized');
+        }
         $messages = Message::where([['user_id', '=', $userId],['r_user_id', '=', $rid]])->orWhere([['user_id', '=', $rid],['r_user_id', '=', $userId]])->oldest()->get();
         $messagesForYou = Message::where([['user_id', '=', $rid],['r_user_id', '=', $userId],['seen', '=', 0]])->get();
         foreach($messagesForYou as $message){
