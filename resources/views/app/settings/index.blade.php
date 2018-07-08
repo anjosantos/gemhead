@@ -18,6 +18,7 @@
     {{Form::hidden('_method','PUT')}}
     <div>
         {{Form::submit('Update Account', ['class' => 'btn btn-primary'])}}
+        <a href="/settings/changepassword">Change Password</a>
     </div>
 {!! Form::close() !!}
 {!! Form::open(['action' => ['UsersController@updateEmail', $user->id], 'method' => 'POST']) !!}

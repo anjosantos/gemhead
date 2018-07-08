@@ -45,6 +45,8 @@ Route::get('/message/getmessagescards/{uid}','MessagesController@getMessagesCard
 
 Route::resource('/users', 'UsersController');
 Route::post('/users/updateemail/{user}','UsersController@updateEmail');
+Route::get('/settings/changepassword', 'SettingsController@getChangePassword');
+Route::post('/settings/changepassword/submit','SettingsController@updatePassword');
 Route::resource('settings', 'SettingsController');
 
 Route::post('/login/checklogin', 'LoginController@checkLogin');

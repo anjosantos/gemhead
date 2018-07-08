@@ -7,6 +7,15 @@ use Auth;
 
 class LoginController extends Controller
 {
+    /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
     function checkLogin(Request $request){
         $this->validate($request, [
             'email' => 'required|email',
