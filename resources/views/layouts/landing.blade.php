@@ -22,15 +22,8 @@
             @include('inc.hero')    
         @endif
     </header>
-    <div class="main container mt-4">
-        
-        
-        <div class="row">
-            <div class="col-md-12 col-lg-12">
-            
-                @yield('content')
-            </div>
-        </div>
+    <div class="main container mt-5 mb-5">
+        @yield('content')
     </div>
 
 @include('inc.footer')

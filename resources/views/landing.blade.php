@@ -1,6 +1,77 @@
 @extends('layouts.landing')
 
 @section('content')
-<h1>Landing Page</h1>
-<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores magnam, unde minima atque nulla itaque repellat voluptas labore dolore doloribus voluptatem quae molestiae quis cum, alias neque a deleniti perspiciatis?</p>
+
+<div class="row">            
+    <div class="col-sm-12">
+		<h2 class="mb-5">Checkout what other people are looking for</h2>
+	</div>        
+</div>
+
+<div class="row categories"> 
+	<div class="col-sm mb-3">
+		<div class="card">
+			<div class="card-img">
+				
+			</div>
+			<div class="card-body align-self-center">
+				<h5>Category 1</h5>
+			</div>
+		</div>
+	</div>
+	<div class="col-sm mb-3">
+		<div class="card">
+			<div class="card-img">
+				
+			</div>
+			<div class="card-body align-self-center">
+				<h5>Category 2</h5>
+			</div>
+		</div>
+	</div>
+	<div class="col-sm mb-3">
+		<div class="card">
+			<div class="card-img">
+				
+			</div>
+			<div class="card-body align-self-center">
+				<h5>Category 3</h5>
+			</div>
+		</div>
+	</div>
+
+	<div class="w-100"></div>
+
+	<div class="col-sm mb-3">
+		<div class="card">
+			<div class="card-img">
+				
+			</div>
+			<div class="card-body align-self-center">
+				<h5>Category 4</h5>
+			</div>
+		</div>
+	</div>
+	<div class="col-sm mb-3">
+		<div class="card">
+			<div class="card-img">
+				
+			</div>
+			<div class="card-body align-self-center">
+				<h5>Category 5</h5>
+			</div>
+		</div>
+	</div>
+	<div class="col-sm mb-3">
+		<div class="card">
+			<div class="card-img">
+				
+			</div>
+			<div class="card-body align-self-center">
+				<h5>Category 6</h5>
+			</div>
+		</div>
+	</div>
+</div>
+
 @endsection
