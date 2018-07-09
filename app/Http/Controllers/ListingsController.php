@@ -45,7 +45,7 @@ class ListingsController extends Controller
 
         $listings = $listings->where('status', 'active');
 
-        if(request()->has('q')){
+        if(request()->has('q') && request('q') != ''){
             $que = request('q');
             $queries = explode(' ', $que);
             foreach($queries as $query){
@@ -87,6 +87,88 @@ class ListingsController extends Controller
         return view('app.listing.all')
         ->with('locations', $locations)
         ->with('categories', $categories)
+        ->with('listings', $listings);
+    }
+/**
+     * Display all listings.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function getAllCategory()
+    {
+        $cid = Route::input('cid');
+        $category = Category::find($cid);
+        $userId = Auth::id();
+        $categories = Category::pluck('name', 'id');
+        $locations = Location::pluck('city', 'id');
+        $descOrAsc = '';
+        
+        $page = Input::get('page', 1);
+		$paginate = 9;
+        
+        $listings = new Listing;
+        
+        $requests = [
+            'location' => request('location'),
+            'category' => request('category'),
+            'sort' => request('sort'),
+            'q' => request('q')
+        ];
+        
+        //For Attribute Filters
+        $attributes = $category->attributes;
+        $attributeshtml = '';
+        foreach ($attributes as $attribute) {
+            if(request()->has(strtolower(str_replace(' ', '_', $attribute->name)))){
+                $choice = request(strtolower(str_replace(' ', '_', $attribute->name)));
+                $requests[strtolower(str_replace(' ', '_', $attribute->name))] = $choice;
+                $listings = $listings->whereHas('attributelistings', function ($query) use ($choice) {
+                    $query->where('choice', '=', $choice);
+                });
+            }
+        }
+        $listings = $listings->where([
+            ['status', '=','active'],
+            ['category_id', '=',$cid]
+            ]);
+            
+        if(request()->has('q') && request('q') != ''){
+            $que = request('q');
+            $queries = explode(' ', $que);
+            foreach($queries as $query){
+                //$templisting = new Listing;
+            //$temp = $templisting->where('title', 'like', '%'.$query.'%')->orWhere('description', 'like', '%'.$query.'%');
+            //$listings = $listings->union($temp);
+            //$listings = $listings->Where('title', 'like', '%'.$query.'%')->orWhere('description', 'like', '%'.$query.'%');
+            }
+            $listings = $listings->where('title', 'like', '%'.$que.'%')->orWhere('description', 'like', '%'.$que.'%');
+            
+        }
+
+        if(request()->has('location') && request('location') != ''){
+            $listings = $listings->where('location_id', request('location'));
+        }
+
+        if(request()->has('sort') && request('sort') != ''){
+            $sortValue = request('sort');
+            $sortValueSplit = explode('_', $sortValue);
+            $descOrAsc = $sortValueSplit[1];
+            $listings = $listings->orderBy($sortValueSplit[0], $descOrAsc);
+        }
+
+
+        
+        //$slice = array_slice($listings->get()->toArray(), $paginate * ($page - 1), $paginate);
+        //$listings = new Paginator($slice , $paginate);
+
+        
+
+        $listings = $listings->paginate(9)->appends($requests);
+
+        return view('app.listing.category')
+        ->with('cid', $cid)
+        ->with('category', $category)
+        ->with('locations', $locations)
         ->with('listings', $listings);
     }
 
