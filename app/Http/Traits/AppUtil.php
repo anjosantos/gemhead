@@ -8,7 +8,7 @@ use Auth;
 trait AppUtil{
     function checkIfAdmin(){
         if(Auth::user()->isadmin == 0){
-            return redirect("/home")->with("error", "Unauthorized Page")->send();
+            return redirect("/listing/all")->with("error", "Unauthorized Page")->send();
         }
     }
 }

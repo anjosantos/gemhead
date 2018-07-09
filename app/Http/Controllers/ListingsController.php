@@ -84,7 +84,7 @@ class ListingsController extends Controller
             'q' => request('q')
         ]);
 
-        return view('app.home')
+        return view('app.listing.all')
         ->with('locations', $locations)
         ->with('categories', $categories)
         ->with('listings', $listings);

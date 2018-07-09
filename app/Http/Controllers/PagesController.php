@@ -10,7 +10,7 @@ class PagesController extends Controller
         return view('landing');
     }
     public function getHome(){
-        return view('app.home');
+        return view('app.listing.all');
     }
     public function getLogin(){
         return view('login');
