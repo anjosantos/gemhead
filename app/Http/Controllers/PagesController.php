@@ -9,6 +9,9 @@ class PagesController extends Controller
     public function getLanding(){
         return view('landing');
     }
+    public function getAbout(){
+        return view('misc.about');
+    }
     public function getHome(){
         return view('app.listing.all');
     }

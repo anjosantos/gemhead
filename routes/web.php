@@ -12,6 +12,7 @@
 */
 
 Route::get('/', 'PagesController@getLanding');
+Route::get('/about', 'PagesController@getAbout');
 Route::get('/listing/all', 'ListingsController@getAll')->name('listing.all');
 Route::get('/listing/category/{cid}', 'ListingsController@getAllCategory')->name('listing.category');
 Route::get('/login', 'PagesController@getLogin');
