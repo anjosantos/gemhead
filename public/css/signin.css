@@ -11,7 +11,13 @@ body {
   -webkit-box-pack: center;
   justify-content: center;
   display: block;
-  background-color: #f5f5f5;
+  background: #F9F7FD;
+}
+
+.card:hover {
+  -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  -moz-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
 }
 
 .form-signin {
@@ -51,3 +57,13 @@ body {
   -webkit-box-pack: center;
   justify-content: center;
 }
+
+/*footer {
+  position: absolute;
+}
+
+@media (max-width: 575px) {
+  footer {
+    position: relative;
+  }
+}*/

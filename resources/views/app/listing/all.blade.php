@@ -47,31 +47,44 @@ $(document).ready(function(){
     
 });
 </script>
-<h1>All Gems</h1>
 <div class="container">
+    <div class="row">
+        <div class="col">
+            <h1>All Gems</h1>
+        </div>
+    </div>
     @if(count($listings) > 0)
-        {!! Form::open(['action' => ['ListingsController@getAll'], 'method' => 'GET']) !!}
-            <div class="input-group">
-                {{Form::label('q', 'Search')}}
-                {{Form::text('q', '', ['class' => 'form-control', 'placeholder' => 'Looking for what to Sell'])}}
-                {{Form::hidden('sort', '',['id' => 'sorthidden'])}}
-                {{Form::hidden('category', '',['id' => 'categoryhidden'])}}
-                {{Form::hidden('location', '',['id' => 'locationhidden'])}}
-                {{Form::submit('Search', ['class' => 'btn btn-primary'])}}
-            </div>
-        {!! Form::close() !!}
 
-        <div class="row">
-            <select class="select" id="sortdropdown">
-                <option value="">Select Sort..</option>
-                <option value="budget_asc">Budget ASC</option>
-                <option value="budget_desc">Budget DESC</option>
-                <option value="condition_asc">Condition ASC</option>
-                <option value="condition_desc">Condition DESC</option>
-            </select>
+        <div class="row mb-4">
+            <div class="col-sm-12 mb-3">
+                {!! Form::open(['action' => ['ListingsController@getAll'], 'method' => 'GET']) !!}
+                    <div class="input-group">
+                        {{Form::text('q', '', ['class' => 'form-control', 'placeholder' => 'Looking for what to Sell'])}}
+                        {{Form::hidden('sort', '',['id' => 'sorthidden'])}}
+                        {{Form::hidden('category', '',['id' => 'categoryhidden'])}}
+                        {{Form::hidden('location', '',['id' => 'locationhidden'])}}
+                        {{Form::submit('Search', ['class' => 'btn btn-primary'])}}
+                    </div>
+                {!! Form::close() !!}
+            </div>
+
+            <div class="col-sm-12">     
+                <select class="select" id="sortdropdown">
+                    <option value="">Sort by</option>
+                    <option value="budget_asc">Budget ASC</option>
+                    <option value="budget_desc">Budget DESC</option>
+                    <option value="condition_asc">Condition ASC</option>
+                    <option value="condition_desc">Condition DESC</option>
+                </select>
+
+                {{Form::select('filtercategorydropdown', $categories, null, ['id' => 'filtercategorydropdown','placeholder' => 'All Categories'])}}
+                {{Form::select('filterlocationdropdown', $locations, null, ['id' => 'filterlocationdropdown','placeholder' => 'All Location'])}}
+            </div>
             
-            {{Form::select('filtercategorydropdown', $categories, null, ['id' => 'filtercategorydropdown','placeholder' => 'All Categories'])}}
-            {{Form::select('filterlocationdropdown', $locations, null, ['id' => 'filterlocationdropdown','placeholder' => 'All Location'])}}
+            <div class="col-sm-12">
+                <hr>
+            </div>
+            
         </div>
         <div class="row">
             @foreach($listings as $listing)
