@@ -42,6 +42,7 @@ The following software needs to be installed on any dev machine:
     - Change Directory to Root Project Folder `cd xampp/htdocs/gem`
     - Execute to install Node.js modules: `npm install`
     - Update hosts and httpd-vhosts.conf (Check under additional notes for instructions)
+    - Link storage folder to public folder by executing this command in the project root: `php artisan storage:link`
 	- Run Xammp: Apache, MySQL(Optional)
     - Check in browser if Application is working (gem.test)
 
