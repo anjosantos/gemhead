@@ -14,15 +14,10 @@
         @include('inc.nav.navbar-landing')
     @endif
     
-    <div class="main container mt-4" style="margin-bottom: 100px;">        
-        <div class="row">
-            <div class="col-md-8 col-lg-8">
-                @include('inc.messages')
-                @yield('content')
-            </div>
-            <div class="col-md-4 col-lg-4">
-                @include('inc.sidebar')
-            </div>
+    <div class="main container mt-4 " style="margin-bottom: 100px;">        
+        <div class="row justify-content-center">
+            @include('inc.messages')
+            @yield('content')
         </div>
     </div>
 
