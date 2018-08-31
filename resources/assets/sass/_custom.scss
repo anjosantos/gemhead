@@ -58,8 +58,30 @@ h6, .h6 {
 	color: #fff;
 }
 
+.btn-outline-primary {
+	background: none; 
+	height: 50px;
+	min-width: 170px; 
+	font-size: 16px;
+	line-height: 50px;
+	border: 1px solid $purple;
+	color: $purple;
+	padding: 0 20px;
+    @include border-radius(0.25rem);
+    @include transition;
+
+	&:hover,
+	&:active {
+		background: $dark-purple !important;
+		border: 1px solid $dark-purple;
+	}
+}
+
 .btn-link {
 	color: $purple;
+	&:hover {
+		color: $purple;
+	}
 }
 
 
@@ -182,6 +204,14 @@ input[type="checkbox"] {
 	background: #fff;
 }
 
+.card-body {
+	padding: 16px;
+}
+
+.card-title {
+	font-size: 16px;
+}
+
 
 /*---------- NAVIGATION ----------*/
 .navbar-dark .navbar-nav .nav-link:hover, 
@@ -297,5 +327,65 @@ header {
 }
 
 /*div.main.container{
-    min-height: 629px;
+    min-h
+
+    eight: 629px;
 }*/
+
+
+.item {
+	text-decoration: none;
+	display: block;
+    margin-bottom: 16px;
+
+	&:hover {
+		text-decoration: none;
+	}
+
+	.card {
+		height: 275px;
+	}
+
+	.card-title {
+		height: 38px;
+	}
+
+	.item-thumbnail {
+		height: 170px;
+		overflow: hidden;
+	}
+
+	.lead {
+		font-size: 0.8rem;
+	    font-weight: 300;
+	    background: #efedf3;
+	    padding: 2px 6px;
+	    @include border-radius(4px);
+	    color: #867f90;
+	    display: inline;
+	}
+}
+
+.item-status {
+	padding: 2px 8px;
+	@include border-radius(4px);
+	position: absolute;
+    background: $green;
+    font-size: 0.8rem;
+    top: 8px;
+    left: 8px;
+    color: #fff;
+}
+
+
+.page-settings {
+	.btn {
+		display: block;
+		margin: 0 auto;
+	}
+	.card:hover {
+		-webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+		-moz-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+		box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+	}
+}

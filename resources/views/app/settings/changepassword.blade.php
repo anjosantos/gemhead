@@ -15,25 +15,49 @@ $(document).ready(function(){
     
 });
 </script>
-<h1>Change Password</h1>
-<a class="btn btn-primary" href="/settings">Go Back</a>
-<br />
-<br />
-{!! Form::open(['action' => 'SettingsController@updatePassword', 'method' => 'POST']) !!}
-    <div class="form-group">
-        {{Form::label('oldpassword', 'Old Password')}}
-        {{Form::password('oldpassword', ['class' => 'form-control', 'placeholder' => 'Enter Old Password'])}}
+
+<div class="container page-settings">
+    <div class="row justify-content-center">
+        <div class="col-sm-6">
+            <a class="btn btn-outline-primary mb-3" href="/settings">Back</a>
+        </div>
     </div>
-    <div class="form-group">
-        {{Form::label('newpassword', 'New Password')}}
-        {{Form::password('newpassword', ['class' => 'form-control', 'placeholder' => 'Enter New Password'])}}
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <h5 class="mt-2 mb-2">Change Password</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {!! Form::open(['action' => 'SettingsController@updatePassword', 'method' => 'POST']) !!}
+                        <div class="form-group row justify-content-center">
+                            <div class="col-md-8 mb-3">
+                                {{Form::label('oldpassword', 'Old Password', ['class'=>'col-form-label'])}}
+                                {{Form::password('oldpassword', ['class' => 'form-control', 'placeholder' => 'Enter Old Password'])}}
+                            </div>
+                            <div class="col-md-8 mb-3">
+                                {{Form::label('newpassword', 'New Password', ['class'=>'col-form-label'])}}
+                                {{Form::password('newpassword', ['class' => 'form-control', 'placeholder' => 'Enter New Password'])}}
+                            </div>
+                            <div class="col-md-8 mb-3">
+                                {{Form::label('confirmpassword', 'Confirm Password', ['class'=>'col-form-label'])}}
+                                {{Form::password('confirmpassword', ['class' => 'form-control', 'placeholder' => 'Confirm Password'])}}
+                            </div>
+                            <div class="col-md-8 text-center mt-4">
+                                {{Form::submit('Update Password', ['id' => 'updatepwbtn', 'class' => 'btn btn-primary'])}}
+                            </div>
+                        </div>
+                    {!! Form::close() !!}
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="form-group">
-        {{Form::label('confirmpassword', 'Confirm Password')}}
-        {{Form::password('confirmpassword', ['class' => 'form-control', 'placeholder' => 'Confirm Password'])}}
-    </div>
-    <div>
-        {{Form::submit('Update Password', ['id' => 'updatepwbtn', 'class' => 'btn btn-primary'])}}
-    </div>
-{!! Form::close() !!}
+</div>
+
+
 @endsection
