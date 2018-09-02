@@ -11,13 +11,14 @@ $(document).ready(function(){
         $('span.badge').each(function (index, value) { 
             var id = $(this).attr('id');
             var userid = id.split("_")[1];
+            var lid = id.split("_")[2];
                 $.ajax({
                     type:'GET',
-                    url:'/message/getmessagescount/'+userid,
+                    url:'/message/getmessagescount/'+userid+'/'+lid,
                     success:function(data){
-                        if(data.count>0 && $('#badge_'+userid).html() != data.count){
+                        if(data.count>0 && $('#badge_'+userid+'_'+lid).html() != data.count){
                             $('#'+id).html(data.count);
-                            $('#card_'+userid).remove().prependTo('#cards');
+                            $('#card_'+userid+'_'+lid).remove().prependTo('#cards');
                             //$('#card_'+userid).detach();
                             //$('#card_'+userid).prependTo('#cards');
                         }
@@ -33,20 +34,20 @@ $(document).ready(function(){
             url:'/message/getmessagescards/{{Auth::user()->id}}',
             success:function(data){
                 var cards = data.cards;
-                
                 for(x in cards){
                     //alert(globalcards.indexOf(cards[x].id) > -1);
                     var withinGlobal = false;
                     $('#cards div.card').each(function (index, value) { 
                         var id = $(this).attr('id');
                         var userid = id.split("_")[1];
+                        var lid = id.split("_")[2];
                         
-                        if(userid == cards[x].id){
+                        if(userid == cards[x].listener.id && lid == cards[x].listing_id){
                             withinGlobal = true;
                         }
                     });
                     if(withinGlobal == false){
-                        $('#cards').prepend('<div id="card_'+cards[x].id+'" class="card"><div class="card-body"><a href="/message/conversation/'+cards[x].id+'"><h4 class="card-title">'+cards[x].name+'<span id="badge_'+cards[x].id+'" class="badge badge-danger">'+cards[x].count+'</span></h4></a></div></div>');
+                        $('#cards').prepend('<div id="card_'+cards[x].listener.id+'_'+cards[x].listing_id+'" class="card"><div class="card-body"><a href="/message/conversation/'+cards[x].listener.id+'/'+cards[x].listing_id+'"><h4 class="card-title">'+cards[x].listener.name+' ('+cards[x].listing.title+')<span id="badge_'+cards[x].listener.id+'_'+cards[x].listing_id+'" class="badge badge-danger">'+cards[x].count+'</span></h4></a></div></div>');
                     }
                 }
             }
@@ -65,10 +66,10 @@ $(document).ready(function(){
 </script>
 <h1>Your Messages</h1>
 <div id="cards">
-@foreach($users as $user)
-    <div id="card_{{$user->id}}" class="card">
+@foreach($convos as $convo)
+    <div id="card_{{$convo->listener->id}}_{{$convo->listing_id}}" class="card">
         <div class="card-body">
-            <a href="/message/conversation/{{$user->id}}"><h4 class="card-title">{{$user->name}}<span id="badge_{{$user->id}}" class="badge badge-danger">@if($user->count>0){{$user->count}}@endif</span></h4></a>
+            <a href="/message/conversation/{{$convo->listener->id}}/{{ $convo->listing_id }}"><h4 class="card-title">{{$convo->listener->name}} ({{$convo->listing->title}})<span id="badge_{{$convo->listener->id}}_{{$convo->listing_id}}" class="badge badge-danger">@if($convo->count>0){{$convo->count}}@endif</span></h4></a>
         </div>
     </div>
 @endforeach

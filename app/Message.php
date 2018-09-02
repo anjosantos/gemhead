@@ -12,4 +12,7 @@ class Message extends Model
     public function receiver(){
         return $this->belongsTo('App\User', 'r_user_id');
     }
+    public function conversation(){
+        return $this->belongsTo('App\Conversation');
+    }
 }

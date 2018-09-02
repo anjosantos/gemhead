@@ -11,7 +11,7 @@ $(document).ready(function(){
     function callUnseenMessages(){
         $.ajax({
             type:'GET',
-            url:'/message/getmessages/{{$receiver->id}}',
+            url:'/message/getmessages/{{$receiver->id}}/{{$listing->id}}',
             success:function(data){
                 //alert(data.newmessages);
                 $('#messages').append(data.newmessages);
@@ -21,7 +21,7 @@ $(document).ready(function(){
     
 });
 </script>
-<h1>Conversation: {{$receiver->name}}</h1>
+<h1>Conversation: {{$receiver->name}} ({{$listing->title}})</h1>
 <br />
 <br />
 <div id="messages">
@@ -36,6 +36,7 @@ $(document).ready(function(){
 </div>
 {!! Form::open(['action' => 'MessagesController@store', 'method' => 'POST']) !!}
     {{Form::hidden('rid',$receiver->id)}}
+    {{Form::hidden('lid',$listing->id)}}
     <div class="form-group">
         {{Form::label('message', 'Message')}}
         {{Form::textarea('message', '', ['class' => 'form-control', 'placeholder' => 'Enter Message'])}}

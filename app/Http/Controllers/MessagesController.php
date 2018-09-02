@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Message;
+use App\Conversation;
 use App\User;
 use App\Listing;
 use Auth;
+use DB;
 
 class MessagesController extends Controller
 {
@@ -28,21 +30,41 @@ class MessagesController extends Controller
     public function index()
     {
         $userId = Auth::user()->id;
-        $messagesSent = Message::select('r_user_id as user_id', 'created_at')->groupBy('r_user_id', 'created_at')->where('user_id', '=', $userId)->oldest()->get();
-        $messagesReceived = Message::select('user_id as user_id', 'created_at')->groupBy('user_id', 'created_at' )->where('r_user_id', '=', $userId)->oldest()->get()->union($messagesSent)->sortByDesc('created_at')->pluck('user_id');
-        $placeholders = implode(',',array_fill(0, count($messagesReceived), '?'));
-        
-        if($messagesReceived->count() > 0){
-            $users = User::whereIn('id', $messagesReceived)
-                ->orderByRaw("field(id,{$placeholders})", $messagesReceived)->get();
+
+        // $conversations = Conversation::where([['user_id', '=', $userId],['r_user_id', '<>', 0]]);
+        // $conversations2 = Conversation::where([['user_id', '<>', 0],['r_user_id', '=', $userId]])->union($conversations)->orderBy('updated_at', 'desc')->get();
+
+        $messages = DB::table('messages')
+            ->select(DB::raw('conversation_id, ifnull((count(*)-sum(seen))/(count(*)-sum(seen)),0) as diff'))
+            ->where('r_user_id', '=', $userId)
+            ->groupBy('conversation_id');
+        $conversations = DB::table('conversations')->leftJoinSub($messages, 'messages', function($join){
+            $join->on('messages.conversation_id', '=', 'conversations.id');
+        })
+        ->where([['user_id', '=', $userId],['r_user_id', '<>', 0]])
+        ->orWhere([['user_id', '<>', 0],['r_user_id', '=', $userId]])
+        ->orderBy('diff', 'desc')
+        ->orderBy('updated_at','desc')
+        ->get();
+
+
+        if($conversations->count() > 0){
             
-            //Add users unseen count
-            foreach($users as $user){
-                $newMessagesCount = Message::where([['user_id', '=', $user->id],['r_user_id', '=', $userId],['seen', '=', 0]])->get()->count();
-                $user['count'] = $newMessagesCount;
+            
+            $convos = $conversations;
+            foreach($convos as $convo){
+                $newMessagesCount = Message::where([['r_user_id', '=', $userId],['conversation_id', '=', $convo->id],['seen', '=', 0]])->get()->count();
+                $convo->count = $newMessagesCount;
+                if($convo->user_id == $userId){
+                    $listener = User::find($convo->r_user_id);//$convo->user2;
+                }else{
+                    $listener = User::find($convo->user_id);//$convo->user;
+                }
+                $convo->listener = $listener;
+                $convo->listing = Listing::find($convo->listing_id);
             }
         }else{
-            $users = [];
+            $convos = [];
         }
         
         $messagesFromGuests = Message::where([['user_id','=',0],['r_user_id','=',Auth::user()->id]])->latest()->get();
@@ -53,7 +75,7 @@ class MessagesController extends Controller
 
         return view('app.message.index')
             ->with('messagesFromGuests', $messagesFromGuests)
-            ->with('users', $users);
+            ->with('convos', $convos);
     }
 
     /**
@@ -77,24 +99,47 @@ class MessagesController extends Controller
         $this->validate($request, [
             'message' => 'required'
         ]);
-
-        //Create new Category
+        $lid = $request->input('lid');
+        $rid = $request->input('rid');
+        
         $message = new Message;
         if(isset(Auth::user()->email)){
-            $message->user_id = Auth::user()->id;
+            $user_id = Auth::user()->id;
             $message->contact = "";
+            $conversations = Conversation::where([['listing_id', '=', $lid],['user_id', '=', $user_id],['r_user_id', '=', $rid]])->get();
+            $conversations2 = Conversation::where([['listing_id', '=', $lid],['user_id', '=', $rid],['r_user_id', '=', $user_id]])->get()->union($conversations);
+            if($conversations2->count() == 0){
+                $conversation = new Conversation;
+                $conversation->listing_id = $lid;
+                $conversation->user_id = $user_id;
+                $conversation->r_user_id = $rid;
+                $conversation->save();
+            }else{
+                $conversation = $conversations2->first();
+                $conversation->touch();
+            }
         }else{
-            //Guest
-            $message->user_id = 0;
+            $user_id = 0;
             $message->contact = $request->input('contactinfo');
+            
+            //Guest
+            $conversation = new Conversation;
+            $conversation->listing_id = $lid;
+            $conversation->user_id = $user_id;
+            $conversation->r_user_id = $rid;
+            $conversation->save();
+
         }
+        //Create new Message
+        $message->conversation_id = $conversation->id;
+        $message->user_id = $user_id;
         $message->seen = false;
-        $message->r_user_id = $request->input('rid');
+        $message->r_user_id = $rid;
         $message->message = $request->input('message');
         $message->save();
 
         if(isset(Auth::user()->email)){
-            return redirect('/message/conversation/'.$request->input('rid'));
+            return redirect('/message/conversation/'.$rid.'/'.$lid);
         }else{
             //Guest
             return redirect('/')->with('success', 'Message Sent');
@@ -159,13 +204,19 @@ class MessagesController extends Controller
         $listing->clicks = $listingCurrentClicks;
         $listing->save();
 
-        $messagesSent = Message::where([['user_id', '=', $userId],['r_user_id', '=', $rid]])->oldest()->get();
-        $messagesReceived = Message::where([['user_id', '=', $rid],['r_user_id', '=', $userId]])->oldest()->get()->union($messagesSent);
-        if($messagesReceived->count() > 0){
-            return redirect('/message/conversation/'.$rid);
+        $conversations = Conversation::where([['listing_id', '=', $lid],['user_id', '=', $userId],['r_user_id', '=', $rid]])->get();
+        $conversations2 = Conversation::where([['listing_id', '=', $lid],['user_id', '=', $rid],['r_user_id', '=', $userId]])->get()->union($conversations);
+        if($conversations2->count() > 0){
+            $conversation = $conversations2->first();
+            $messagesSent = Message::where([['user_id', '=', $userId],['r_user_id', '=', $rid],['conversation_id', '=', $conversation->id]])->oldest()->get();
+            $messagesReceived = Message::where([['user_id', '=', $rid],['r_user_id', '=', $userId],['conversation_id', '=', $conversation->id]])->oldest()->get()->union($messagesSent);
+            if($messagesReceived->count() > 0){
+                return redirect('/message/conversation/'.$rid.'/'.$lid);
+            }
         }
 
-        return view('app.message.create')->with('rid', $rid)->with('isguest', false);
+
+        return view('app.message.create')->with('rid', $rid)->with('lid', $lid)->with('isguest', false);
     }
     public function sendMessageFromGuest(){
         $rid = Route::input('rid');
@@ -183,32 +234,52 @@ class MessagesController extends Controller
             $isguest = false;
         }
 
-        return view('app.message.create')->with('rid', $rid)->with('isguest', $isguest);
+        return view('app.message.create')->with('rid', $rid)->with('lid', $lid)->with('isguest', $isguest);
     }
     public function conversation(){
         $userId = Auth::user()->id;
         $rid = Route::input('rid');
+        $lid = Route::input('lid');
         $userTest = User::find($rid);
         if($rid == $userId || $userTest == null){
             return redirect('/message')->with('error', 'Page Unauthorized');
         }
-        $messages = Message::where([['user_id', '=', $userId],['r_user_id', '=', $rid]])->orWhere([['user_id', '=', $rid],['r_user_id', '=', $userId]])->oldest()->get();
-        $messagesForYou = Message::where([['user_id', '=', $rid],['r_user_id', '=', $userId],['seen', '=', 0]])->get();
+        $conversations = Conversation::where([['listing_id', '=', $lid],['user_id', '=', $userId],['r_user_id', '=', $rid]])->get();
+        $conversations2 = Conversation::where([['listing_id', '=', $lid],['user_id', '=', $rid],['r_user_id', '=', $userId]])->get()->union($conversations);
+        if($conversations2->count() > 0){
+            $conversation = $conversations2->first();
+        }
+
+
+        $messages = Message::where([['user_id', '=', $userId],['r_user_id', '=', $rid],['conversation_id', '=', $conversation->id]])->orWhere([['user_id', '=', $rid],['r_user_id', '=', $userId],['conversation_id', '=', $conversation->id]])->oldest()->get();
+        $messagesForYou = Message::where([['user_id', '=', $rid],['r_user_id', '=', $userId],['conversation_id', '=', $conversation->id],['seen', '=', 0]])->get();
         foreach($messagesForYou as $message){
             $message->seen = true;
             $message->save();
         }
         $receiver = User::find($rid);
+        $listing = Listing::find($lid);
 
         return view('app.message.conversation')
             ->with('receiver', $receiver)
+            ->with('listing', $listing)
             ->with('messages', $messages);
     }
     public function getMessages(){
         $rid = Route::input('rid'); //This is your chatfriend
+        $lid = Route::input('lid'); 
         $receiver = User::find($rid);
         $userId = Auth::user()->id;
-        $messagesForYou = Message::where([['user_id', '=', $rid],['r_user_id', '=', $userId],['seen', '=', 0]])->get();
+
+
+        $conversations = Conversation::where([['listing_id', '=', $lid],['user_id', '=', $userId],['r_user_id', '=', $rid]])->get();
+        $conversations2 = Conversation::where([['listing_id', '=', $lid],['user_id', '=', $rid],['r_user_id', '=', $userId]])->get()->union($conversations);
+        if($conversations2->count() > 0){
+            $conversation = $conversations2->first();
+
+        }
+
+        $messagesForYou = Message::where([['r_user_id', '=', $userId],['conversation_id', '=', $conversation->id],['seen', '=', 0]])->get();
         $htmlNewMessages = "";
         foreach($messagesForYou as $message){
 
@@ -230,36 +301,70 @@ class MessagesController extends Controller
     }
     public function getMessagesCount(){
         $uid = Route::input('uid'); //This is your chatfriend
+        $lid = Route::input('lid'); 
         $userId = Auth::user()->id;
-        $newMessagesCount = Message::where([['user_id', '=', $uid],['r_user_id', '=', $userId],['seen', '=', 0]])->get()->count();
+
+        $conversations = Conversation::where([['listing_id', '=', $lid],['user_id', '=', $userId],['r_user_id', '=', $uid]])->get();
+        $conversations2 = Conversation::where([['listing_id', '=', $lid],['user_id', '=', $uid],['r_user_id', '=', $userId]])->get()->union($conversations);
+        if($conversations2->count() > 0){
+            $conversation = $conversations2->first();
+
+        }
+
+        $newMessagesCount = Message::where([['user_id', '=', $uid],['r_user_id', '=', $userId],['conversation_id', '=', $conversation->id],['seen', '=', 0]])->get()->count();
         
         return response()->json(array('count'=> $newMessagesCount), 200);
 
     }
     public function getMessagesCards(){
         $userId = Auth::user()->id;
-        $messagesReceived = Message::select('user_id as user_id', 'created_at')
-                        ->groupBy('user_id', 'created_at' )
-                        ->where([
-                            ['r_user_id', '=', $userId],
-                            ['seen', '=', 0]])->oldest()
-                        ->get()->sortByDesc('created_at')->pluck('user_id');
-        $placeholders = implode(',',array_fill(0, count($messagesReceived), '?'));
-        
+
+
+        // $messagesReceived = Message::select('user_id as user_id', 'created_at')
+        //                 ->groupBy('user_id', 'created_at' )
+        //                 ->where([
+        //                     ['r_user_id', '=', $userId],
+        //                     ['seen', '=', 0]])->oldest()
+        //                 ->get()->sortByDesc('created_at')->pluck('user_id');
+        // $placeholders = implode(',',array_fill(0, count($messagesReceived), '?'));
+
+        $newconversations = [];
+        $messagesReceived = Message::select('conversation_id')->groupBy('conversation_id')->where([['r_user_id', '=', $userId],['seen', '=', 0]])->get();
         if($messagesReceived->count() > 0){
-            $cards = User::whereIn('id', $messagesReceived)
-                ->orderByRaw("field(id,{$placeholders})", $messagesReceived)->get();
-            
-            //Add users unseen count
+            foreach($messagesReceived as $message){
+                array_push($newconversations, $message->conversation_id);
+            }
+        }
+
+        $conversations = Conversation::whereIn('id', $newconversations)->orderBy('updated_at', 'desc')->get();
+
+        // $conversations = Conversation::where([['user_id', '=', $userId],['r_user_id', '<>', 0]])->get();
+        // $conversations2 = Conversation::where([['user_id', '<>', 0],['r_user_id', '=', $userId]])->get()->union($conversations)->orderBy('updatedAt', 'desc');
+        if($conversations->count() > 0){
+            $cards = $conversations;
             foreach($cards as $card){
-                $newMessagesCount = Message::where([['user_id', '=', $card->id],['r_user_id', '=', $userId],['seen', '=', 0]])->get()->count();
-                $card['count'] = $newMessagesCount;
+                $newMessagesCount = Message::where([['r_user_id', '=', $userId],['conversation_id', '=', $card->id],['seen', '=', 0]])->get()->count();
+                if($newMessagesCount > 0){
+                    $card['count'] = $newMessagesCount;
+                    if($card->user_id == $userId){
+                        $listener = $card->user2;
+                    }else{
+                        $listener = $card->user;
+                    }
+                    $card['listener'] = $listener;
+                    $card['listing'] = Listing::find($card->listing_id);
+
+                }else{
+
+                }
             }
         }else{
             $cards = [];
         }
+
         
         return response()->json(array('cards'=> $cards), 200);
+        //return response()->json(array('cards'=> $messagesReceived), 200);
     }
     public function getMessagesGuest(){
         $userId = Auth::user()->id;

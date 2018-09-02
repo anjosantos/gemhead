@@ -6,6 +6,7 @@
 <br />
 {!! Form::open(['action' => 'MessagesController@store', 'method' => 'POST']) !!}
     {{Form::hidden('rid',$rid)}}
+    {{Form::hidden('lid',$lid)}}
 
     @if($isguest)
         <div class="form-group">
