@@ -191,7 +191,8 @@ class ListingsController extends Controller
      */
     public function create()
     {
-        $categories = Category::pluck('name', 'id');
+        // $categories = Category::pluck('name', 'id');
+        $categories = Category::get();
         $countries = Location::groupBy('country')->pluck('country','country');
         return view('app.listing.create')
             ->with('categories', $categories)

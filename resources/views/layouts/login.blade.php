@@ -19,6 +19,6 @@
             </div>
         </div>
     </div>
-
+    @include('inc.imports-end')
 </body>
 </html>

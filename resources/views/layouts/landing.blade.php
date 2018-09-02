@@ -27,5 +27,6 @@
     </div>
 
 @include('inc.footer')
+@include('inc.imports-end')
 </body>
 </html>

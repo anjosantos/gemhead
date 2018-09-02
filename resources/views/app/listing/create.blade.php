@@ -78,6 +78,10 @@ $(document).ready(function(){
             }
         });
     });
+    $('.categorynew').select2({
+        placeholder: "Pick a Category...",
+        allowClear: true
+    });
     
 });
 </script>
@@ -99,9 +103,22 @@ $(document).ready(function(){
         {{Form::text('budget', '', ['class' => 'form-control', 'placeholder' => 'Enter Budget'])}}
     </div>
     <div class="form-group">
+        <label for="category">Category</label>
+        <select class="form-control categorynew" id="category" name="category">
+            <option selected="selected" value="">Pick a Category...</option>
+            @foreach($categories as $category)
+                <option value="{{$category->id}}">{{$category->name}}</option>
+            @endforeach
+            <optgroup label="Group Testing">
+                <option>Testing</option>
+            </optgroup>
+        </select>
+    </div>
+    <!--
+    <div class="form-group">
         {{Form::label('category', 'Category')}}
         {{Form::select('category', $categories, null, ['class' => 'form-control', 'placeholder' => 'Pick a Category...'])}}
-    </div>
+    </div>-->
     <div id="attributes"></div>
     <div class="form-group">
         {{Form::label('country', 'Country')}}
@@ -126,8 +143,6 @@ $(document).ready(function(){
     <div>
         {{Form::submit('Create Listing', ['class' => 'btn btn-primary'])}}
     </div>
-    <div id = 'msg'>This message will be replaced using Ajax. 
-         Click the button to replace the message.</div>
 {!! Form::close() !!}
 
 @endsection
