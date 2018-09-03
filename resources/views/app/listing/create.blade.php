@@ -107,7 +107,7 @@ $(document).ready(function(){
         <select class="form-control categorynew" id="category" name="category">
             <option selected="selected" value="">Pick a Category...</option>
             @foreach($categories as $category)
-                <option value="{{$category->id}}">{{$category->name}}</option>
+                <option value="{{$category->id}}">{{$category->subname}}</option>
             @endforeach
             <optgroup label="Group Testing">
                 <option>Testing</option>

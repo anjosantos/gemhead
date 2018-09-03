@@ -11,6 +11,10 @@
         {{Form::text('name', $category->name, ['class' => 'form-control'])}}
         {{Form::hidden('_method','PUT')}}
     </div>
+    <div class="form-group">
+        {{Form::label('subname', 'Subcategory Name')}}
+        {{Form::text('subname', $category->subname, ['class' => 'form-control'])}}
+    </div>
     <div>
         {{Form::submit('Update Category', ['class' => 'btn btn-primary'])}}
     </div>

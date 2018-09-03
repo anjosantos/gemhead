@@ -23,12 +23,12 @@
                     <div class="card">
                         <div class="item-thumbnail">
                             <div class="item-status">{{$listing->status}}</div>
-                            <img style="width:100%" class="card-img-top" src="/storage/images/{{$listing->image}}" alt="{{$listing->category->name}}">
+                            <img style="width:100%" class="card-img-top" src="/storage/images/{{$listing->image}}" alt="{{$listing->category->subname}}">
                         </div>
                         
                         <div class="card-body">
                             <h4 class="card-title">{{$listing->title}}</h4>
-                            <p class="card-text lead">{{$listing->category->name}}</p>
+                            <p class="card-text lead">{{$listing->category->subname}}</p>
                         </div>
                     </div>
                 </a>

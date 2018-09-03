@@ -373,7 +373,7 @@ class ListingsController extends Controller
     public function edit($id)
     {
         $listing = Listing::find($id);
-        $categories = Category::pluck('name', 'id');
+        $categories = Category::pluck('subname', 'id');
         $countries = Location::groupBy('country')->pluck('country','country');
         $provinces = Location::groupBy('province')->where('country', '=', $listing->location->country)->pluck('province','province');
         $cities = Location::groupBy('city')->where([

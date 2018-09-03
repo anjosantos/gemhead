@@ -53,12 +53,14 @@ class CategoriesController extends Controller
     {
         $this->checkIfAdmin();
         $this->validate($request, [
-            'name' => 'required'
+            'name' => 'required',
+            'subname' => 'required'
         ]);
 
         //Create new Category
         $category = new Category;
         $category->name = $request->input('name');
+        $category->subname = $request->input('subname');
         $category->save();
 
         return redirect('/category')->with('success','Category Created');
@@ -103,12 +105,14 @@ class CategoriesController extends Controller
     {
         $this->checkIfAdmin();
         $this->validate($request, [
-            'name' => 'required'
+            'name' => 'required',
+            'subname' => 'required'
         ]);
 
         //Update new Category
         $category = Category::find($id);
         $category->name = $request->input('name');
+        $category->subname = $request->input('subname');
         $category->save();
 
         return redirect('/category')->with('success','Category Updated');

@@ -10,6 +10,7 @@
             <tr>
             <th scope="col">#</th>
             <th scope="col">Name</th>
+            <th scope="col">Subname</th>
             </tr>
         </thead>
         <tbody> 
@@ -17,6 +18,7 @@
             <tr>
             <th scope="row"><a href="/category/{{$category->id}}">{{$category->id}}</a></th>
             <td>{{$category->name}}</td>
+            <td>{{$category->subname}}</td>
             </tr>
         @endforeach
         </tbody>
@@ -31,6 +33,10 @@
     <div class="form-group">
         {{Form::label('name', 'Category Name')}}
         {{Form::text('name', '', ['class' => 'form-control', 'placeholder' => 'Enter Category Name'])}}
+    </div>
+    <div class="form-group">
+        {{Form::label('subname', 'Sub Category Name')}}
+        {{Form::text('subname', '', ['class' => 'form-control', 'placeholder' => 'Enter Subcategory Name'])}}
     </div>
     <div>
         {{Form::submit('Create Category', ['class' => 'btn btn-primary'])}}
