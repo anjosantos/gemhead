@@ -78,7 +78,7 @@ $(document).ready(function(){
             }
         });
     });
-    $('.categorynew').select2({
+    $('.category').select2({
         placeholder: "Pick a Category...",
         allowClear: true
     });
@@ -104,7 +104,7 @@ $(document).ready(function(){
     </div>
     <div class="form-group">
         <label for="category">Category</label>
-        <select class="form-control categorynew" id="category" name="category">
+        <select class="form-control category" id="category" name="category">
             <option selected="selected" value="">Pick a Category...</option>
             @foreach($categories as $category)
                 <option value="{{$category->id}}">{{$category->subname}}</option>

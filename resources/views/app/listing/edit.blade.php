@@ -55,6 +55,10 @@ $(document).ready(function(){
                 }
             });
     });
+    $('.category').select2({
+        placeholder: "Pick a Category...",
+        allowClear: true
+    });
 });
 </script>
 <h1>Listing</h1>
@@ -84,8 +88,13 @@ $(document).ready(function(){
         {{Form::text('budget', $listing->budget, ['class' => 'form-control'])}}
     </div>
     <div class="form-group">
-        {{Form::label('category', 'Category')}}
-        {{Form::select('category', $categories, $listing->category->id, ['class' => 'form-control'])}}
+        <label for="category">Category</label>
+        <select class="form-control category" id="category" name="category">
+            <option value="">Pick a Category...</option>
+            @foreach($categories as $category)
+                <option {{$listing->category_id == $category->id ? 'selected="selected"' : ''}} value="{{$category->id}}">{{$category->subname}}</option>
+            @endforeach
+        </select>
     </div>
     <div id="attributes">{!!$attributeshtml!!}</div>
     <div class="form-group">
