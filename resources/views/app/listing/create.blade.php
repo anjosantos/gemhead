@@ -19,11 +19,10 @@ $(document).ready(function(){
     if($('#country').val() != ""){
         var selected = $('#country').val();
         $.ajax({
-            type:'POST',
-            url:'/listing/'+selected+'/getprovinces',
-            data:'_token = <?php echo csrf_token() ?>',
+            type:'GET',
+            url:'/listing/'+selected+'/getprovincescities',
             success:function(data){
-                $("#province").html(data.provinces);
+                $("#city").html(data.provincescities);
             }
         });
 
@@ -51,19 +50,21 @@ $(document).ready(function(){
         console.log(e);
         var selected = e.target.value;
 
-        $("#province").html(defaultoptionProvince);
+        //$("#province").html(defaultoptionProvince);
         $("#city").html(defaultoptionCity);
 
         $.ajax({
-            type:'POST',
-            url:'/listing/'+selected+'/getprovinces',
-            data:'_token = <?php echo csrf_token() ?>',
+            //type:'POST',
+            //url:'/listing/'+selected+'/getprovinces',
+            type:'GET',
+            url:'/listing/'+selected+'/getprovincescities',
             success:function(data){
-                $("#province").html(data.provinces);
+                //$("#province").html(data.provinces);
+                $("#city").html(data.provincescities);
             }
         });
     });
-
+    /**
     $('#province').change(function(e){
         console.log(e);
         var selected = e.target.value;
@@ -72,14 +73,19 @@ $(document).ready(function(){
         $.ajax({
             type:'POST',
             url:'/listing/'+$("#country").val()+'/'+selected+'/getcities',
-            data:'_token = <?php echo csrf_token() ?>',
+            data:'_token = <php echo csrf_token() ?>',
             success:function(data){
                 $("#city").html(data.cities);
             }
         });
     });
+     */
     $('.category').select2({
         placeholder: "Pick a Category...",
+        allowClear: true
+    });
+    $('.city').select2({
+        placeholder: "Pick a City...",
         allowClear: true
     });
     
@@ -122,8 +128,14 @@ $(document).ready(function(){
     <div id="attributes"></div>
     <div class="form-group">
         {{Form::label('country', 'Country')}}
-        {{Form::select('country', $countries, null, ['class' => 'form-control', 'placeholder' => 'Pick a Country...'])}}
+        {{Form::select('country', $countries, $default, ['class' => 'form-control', 'placeholder' => 'Pick a Country...'])}}
     </div>
+    <div class="form-group">
+        <label for="category">City</label>
+        <select class="form-control city" id="city" name="city">
+        </select>
+    </div>
+    <!--
     <div class="form-group">
         {{Form::label('province', 'Province')}}
         {{Form::select('province', [''=>'Pick a Province...'], null, ['class' => 'form-control'])}}
@@ -132,6 +144,7 @@ $(document).ready(function(){
         {{Form::label('city', 'City')}}
         {{Form::select('city', [''=>'Pick a City...'], null, ['class' => 'form-control'])}}
     </div>
+    -->
     <div class="form-group">
         {{Form::label('description', 'Description')}}
         {{Form::textarea('description', '', ['class' => 'form-control', 'placeholder' => 'Enter Description'])}}

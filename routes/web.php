@@ -29,6 +29,7 @@ Route::get('/category/removeattribute/{cid}/{aid}','CategoriesController@removeA
 Route::resource('attribute', 'AttributesController');
 Route::resource('attributevalue', 'AttributeValuesController');
 Route::resource('listing', 'ListingsController');
+Route::get('/listing/{country}/getprovincescities','ListingsController@getProvincesCities');
 Route::post('/listing/{country}/getprovinces','ListingsController@getProvinces');
 Route::post('/listing/{country}/{province}/getcities','ListingsController@getCities');
 Route::post('/listing/getcategories/{category}','ListingsController@getCategories');

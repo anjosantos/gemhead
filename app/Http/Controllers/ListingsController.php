@@ -194,8 +194,15 @@ class ListingsController extends Controller
         // $categories = Category::pluck('name', 'id');
         $categories = Category::get();
         $countries = Location::groupBy('country')->pluck('country','country');
+        $locations = Location::orderBy('country', 'ASC')->
+            orderBy('province', 'ASC')->
+            orderBy('city', 'ASC')->
+            get();
+        $default = "Philippines";
         return view('app.listing.create')
+            ->with('default', $default)
             ->with('categories', $categories)
+            ->with('locations', $locations)
             ->with('countries', $countries);
     }
 
@@ -215,7 +222,6 @@ class ListingsController extends Controller
             'category' => 'required',
             'image' => 'image|nullable|max:1999',
             'country' => 'required',
-            'province' => 'required',
             'city' => 'required',
         ];
         if($request->input('category') != ""){
@@ -234,11 +240,6 @@ class ListingsController extends Controller
             } 
         }
         $this->validate($request, $rules);
-        $location = Location::where([
-                        ['country', '=', $request->input('country')],
-                        ['province', '=', $request->input('province')],
-                        ['city', '=', $request->input('city')]
-                        ])->first();
 
         //Handle File Upload
         if($request->hasFile('image')){
@@ -261,7 +262,7 @@ class ListingsController extends Controller
         $listing = new Listing;
         $listing->user_id = Auth::user()->id;
         $listing->category_id = $request->input('category');
-        $listing->location_id = $location->id;
+        $listing->location_id = $request->input('city');
         $listing->title = $request->input('title');
         $listing->condition = $request->input('condition');
         $listing->budget = $request->input('budget');
@@ -380,6 +381,32 @@ class ListingsController extends Controller
             ['country', '=', $listing->location->country],
             ['province', '=', $listing->location->province]
             ])->pluck('city','city');
+
+        $locations = Location::where('country', '=', $listing->location->country)->
+        orderBy('country', 'ASC')->
+        orderBy('province', 'ASC')->
+        orderBy('city', 'ASC')->
+        get();
+        //$provinceshtml =  '';
+        $provinceshtml = '<option value="">Pick a City...</option>';
+        $province = ""; 
+        $isProvEnd = false;
+        $selected = '';
+        foreach ($locations as $location) {
+            if($province != $location->province){
+                if($isProvEnd == true){
+                    $provinceshtml = $provinceshtml . '</optgroup>';
+                }
+                $provinceshtml = $provinceshtml . '<optgroup label="'.$location->province.'">';
+                $isProvEnd = true; 
+                $province = $location->province; 
+            }
+            if($location->id == $listing->location_id){
+                $selected = 'selected="selected"';
+            }
+            $provinceshtml = $provinceshtml . '<option value="'.$location->id.'" '.$selected.'>'.$location->city.'</option>';
+            $selected = '';
+        }
         
         $category = Category::find($listing->category_id);
         $attributes = $category->attributes;
@@ -438,7 +465,7 @@ class ListingsController extends Controller
         
         
         
-            if(auth()->user()->id !==$listing->user_id){
+        if(auth()->user()->id !==$listing->user_id){
             return redirect('/listing')->with('error','Unauthorized Page');
         }
 
@@ -447,6 +474,7 @@ class ListingsController extends Controller
             ->with('categories', $categories)
             ->with('countries', $countries)
             ->with('provinces', $provinces)
+            ->with('provinceshtml', $provinceshtml)
             ->with('cities', $cities)
             ->with('attributeshtml', $attributeshtml);
     }
@@ -467,7 +495,6 @@ class ListingsController extends Controller
             'category' => 'required',
             'image' => 'image|nullable|max:1999',
             'country' => 'required',
-            'province' => 'required',
             'city' => 'required',
         ];
         if($request->input('category') != ""){
@@ -487,12 +514,12 @@ class ListingsController extends Controller
         }
         $this->validate($request, $rules);
 
-        $location = Location::where([
-            ['country', '=', $request->input('country')],
-            ['province', '=', $request->input('province')],
-            ['city', '=', $request->input('city')]
-            ])->first();
-
+        // $location = Location::where([
+        //     ['country', '=', $request->input('country')],
+        //     ['city', '=', $request->input('city')]
+        //     ])->first();
+        $location = Location::find($request->input('city'));
+        
         //Handle File Upload
         if($request->hasFile('image')){
             //Get FileName
@@ -592,11 +619,34 @@ class ListingsController extends Controller
             ['country', '=', $country],
             ['province', '=', $province]
             ])->pluck('city','city');
-        $citieshtml = '<option selected="selected" value="">Pick a City...</option>';
-        foreach ($cities as $city) {
-            $citieshtml = $citieshtml . '<option value="'.$city.'">'.$city.'</option>';
+            $citieshtml = '<option selected="selected" value="">Pick a City...</option>';
+            foreach ($cities as $city) {
+                $citieshtml = $citieshtml . '<option value="'.$city.'">'.$city.'</option>';
+            }
+            return response()->json(array('cities'=> $citieshtml), 200);
         }
-        return response()->json(array('cities'=> $citieshtml), 200);
+    public function getProvincesCities(){
+        $country = Route::input('country');
+        $locations = Location::where('country', '=', $country)->
+            orderBy('province', 'ASC')->
+            orderBy('city', 'ASC')->
+            get();
+        $provinceshtml = '<option selected="selected" value="">Pick a Province...</option>';
+        //$provinceshtml =  '';
+        $province = ""; 
+        $isProvEnd = false;
+        foreach ($locations as $location) {
+            if($province != $location->province){
+                if($isProvEnd == true){
+                    $provinceshtml = $provinceshtml . '</optgroup>';
+                }
+                $provinceshtml = $provinceshtml . '<optgroup label="'.$location->province.'">';
+                $isProvEnd = true; 
+                $province = $location->province; 
+            }
+            $provinceshtml = $provinceshtml . '<option value="'.$location->id.'">'.$location->city.'</option>';
+        }
+        return response()->json(array('provincescities'=> $provinceshtml), 200);
     }
     public function getCategories(){
         $categoryID = Route::input('category');
