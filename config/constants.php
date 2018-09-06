@@ -5,5 +5,9 @@ return [
         'OPTIONS' => 0,
         'NUMERIC' => 1,
         'TEXT' => 2,
+    ],
+    'activity_status' => [
+        'ACTIVE' => 'active',
+        'INACTIVE' => 'inactive'
     ]
 ];

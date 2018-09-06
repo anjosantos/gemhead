@@ -4,10 +4,10 @@
 
         <div class="collapse navbar-collapse" id="navbarsExampleDefault">
             <ul class="navbar-nav mr-auto">
-                <li class="{{Request::is('about') ? 'active ' : ''}}nav-item">
+                <li class="{{Request::is('about') ? Config::get('constants.activity_status.ACTIVE') : ''}} nav-item">
                 <a class="nav-link" href="/about">About</a>
                 </li>
-                <li class="{{Request::is('contact') ? 'active ' : ''}}nav-item">
+                <li class="{{Request::is('contact') ? Config::get('constants.activity_status.ACTIVE') : ''}} nav-item">
                 <a class="nav-link" href="/contact">Contact</a>
                 </li>
             </ul>

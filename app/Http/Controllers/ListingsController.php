@@ -43,7 +43,7 @@ class ListingsController extends Controller
 
         $listings = new Listing;
 
-        $listings = $listings->where('status', 'active');
+        $listings = $listings->where('status', Config::get('constants.activity_status.ACTIVE'));
 
         if(request()->has('q') && request('q') != ''){
             $que = request('q');
@@ -128,7 +128,7 @@ class ListingsController extends Controller
             }
         }
         $listings = $listings->where([
-            ['status', '=','active'],
+            ['status', '=',Config::get('constants.activity_status.ACTIVE')],
             ['category_id', '=',$cid]
             ]);
             
@@ -269,7 +269,7 @@ class ListingsController extends Controller
         $listing->description = $request->input('description');
         $listing->views = 0;
         $listing->clicks = 0;
-        $listing->status = 'active';
+        $listing->status = Config::get('constants.activity_status.ACTIVE');
         $listing->image = $fileNameToStore;
         $listing->save();
 
@@ -350,7 +350,7 @@ class ListingsController extends Controller
             $listing->views = $listingCurrentViews;
             $listing->save();
         }
-        if(($listing->status != "active") && ((isset(Auth::user()->email) && Auth::user()->id != $listing->user_id) || (!isset(Auth::user()->email)))  ){
+        if(($listing->status != Config::get('constants.activity_status.ACTIVE')) && ((isset(Auth::user()->email) && Auth::user()->id != $listing->user_id) || (!isset(Auth::user()->email)))  ){
             return redirect('/error');
         }else{
             return view('app.listing.show')
@@ -690,7 +690,7 @@ class ListingsController extends Controller
         if(Auth::id() != $listing->user_id){
             return redirect('/listing/'.$lid.'/edit')->with('error','Unauthorized Page');   
         }
-        $listing->status = 'active';
+        $listing->status = '';
         $listing->save();
 
         return redirect('/listing')->with('success','Listing Activated');     
@@ -701,7 +701,7 @@ class ListingsController extends Controller
         if(Auth::id() != $listing->user_id){
             return redirect('/listing/'.$lid.'/edit')->with('error','Unauthorized Page');   
         }
-        $listing->status = 'inactive';
+        $listing->status = Config::get('constants.activity_status.INACTIVE');
         $listing->save();
 
         return redirect('/listing')->with('success','Listing Deactivated');   
