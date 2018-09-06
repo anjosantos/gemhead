@@ -115,9 +115,6 @@ $(document).ready(function(){
             @foreach($categories as $category)
                 <option value="{{$category->id}}">{{$category->subname}}</option>
             @endforeach
-            <optgroup label="Group Testing">
-                <option>Testing</option>
-            </optgroup>
         </select>
     </div>
     <!--
