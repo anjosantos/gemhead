@@ -26,6 +26,7 @@ class CreateListingsTable extends Migration
             $table->integer('views');
             $table->integer('clicks');
             $table->string('status');
+            $table->timestamp('expired_on');
             $table->timestamps();
         });
     }

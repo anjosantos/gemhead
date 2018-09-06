@@ -271,6 +271,9 @@ class ListingsController extends Controller
         $listing->clicks = 0;
         $listing->status = Config::get('constants.activity_status.ACTIVE');
         $listing->image = $fileNameToStore;
+        $datenow = date("Y-m-d");
+        $listing->expired_on = date('Y-m-d H:i:s', strtotime(Config::get('constants.expirations.INITIAL'), strtotime($datenow)));
+        
         $listing->save();
 
         //Create new Attribute Listing

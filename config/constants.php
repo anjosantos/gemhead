@@ -9,5 +9,8 @@ return [
     'activity_status' => [
         'ACTIVE' => 'active',
         'INACTIVE' => 'inactive'
+    ],
+    'expirations' => [
+        'INITIAL' => '+6 months'
     ]
 ];
