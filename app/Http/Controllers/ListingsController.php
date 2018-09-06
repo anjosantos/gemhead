@@ -693,7 +693,7 @@ class ListingsController extends Controller
         if(Auth::id() != $listing->user_id){
             return redirect('/listing/'.$lid.'/edit')->with('error','Unauthorized Page');   
         }
-        $listing->status = '';
+        $listing->status = Config::get('constants.activity_status.ACTIVE');
         $listing->save();
 
         return redirect('/listing')->with('success','Listing Activated');     
