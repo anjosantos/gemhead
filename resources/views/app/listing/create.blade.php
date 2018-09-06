@@ -91,71 +91,79 @@ $(document).ready(function(){
     
 });
 </script>
-<h1>Create New Listing</h1>
 
-<br />
-<br />
-{!! Form::open(['action' => 'ListingsController@store', 'method' => 'POST', 'enctype' => 'multipart/form-data']) !!}
-    <div class="form-group">
-        {{Form::label('title', 'Title')}}
-        {{Form::text('title', '', ['class' => 'form-control', 'placeholder' => 'Enter Title'])}}
-    </div>
-    <div class="form-group">
-        {{Form::label('condition', 'Condition')}}
-        {{Form::text('condition', '', ['class' => 'form-control', 'placeholder' => 'Enter Condition'])}}
-    </div>
-    <div class="form-group">
-        {{Form::label('budget', 'Budget')}}
-        {{Form::text('budget', '', ['class' => 'form-control', 'placeholder' => 'Enter Budget'])}}
-    </div>
-    <div class="form-group">
-        <label for="category">Category</label>
-        <select class="form-control category" id="category" name="category">
-            <option selected="selected" value="">Pick a Category...</option>
-            @foreach($categories as $category)
-                <option value="{{$category->id}}">{{$category->subname}}</option>
-            @endforeach
-            <optgroup label="Group Testing">
-                <option>Testing</option>
-            </optgroup>
-        </select>
-    </div>
-    <!--
-    <div class="form-group">
-        {{Form::label('category', 'Category')}}
-        {{Form::select('category', $categories, null, ['class' => 'form-control', 'placeholder' => 'Pick a Category...'])}}
-    </div>-->
-    <div id="attributes"></div>
-    <div class="form-group">
-        {{Form::label('country', 'Country')}}
-        {{Form::select('country', $countries, $default, ['class' => 'form-control', 'placeholder' => 'Pick a Country...'])}}
-    </div>
-    <div class="form-group">
-        <label for="category">City</label>
-        <select class="form-control city" id="city" name="city">
-        </select>
-    </div>
-    <!--
-    <div class="form-group">
-        {{Form::label('province', 'Province')}}
-        {{Form::select('province', [''=>'Pick a Province...'], null, ['class' => 'form-control'])}}
-    </div>
-    <div class="form-group">
-        {{Form::label('city', 'City')}}
-        {{Form::select('city', [''=>'Pick a City...'], null, ['class' => 'form-control'])}}
-    </div>
-    -->
-    <div class="form-group">
-        {{Form::label('description', 'Description')}}
-        {{Form::textarea('description', '', ['class' => 'form-control', 'placeholder' => 'Enter Description'])}}
-    </div>
-    <div class="form-group">
-        {{Form::file('image')}}
+<div class="container page-settings">
+    <div class="row justify-content-center">
+        <div class="col-sm-6">
+            <h2>Create New Listing</h2>
+        </div>
+        <div class="w-100"></div>
+        <div class="col-sm-6">
+            <hr>
+        </div>
     </div>
 
-    <div>
-        {{Form::submit('Create Listing', ['class' => 'btn btn-primary'])}}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    {!! Form::open(['action' => 'ListingsController@store', 'method' => 'POST', 'enctype' => 'multipart/form-data']) !!}
+                        <div class="form-group row justify-content-center">
+                            <div class="col-sm-12 mb-3">
+                                {{Form::label('title', 'Title', ['class'=>'col-form-label'])}}
+                                {{Form::text('title', '', ['class' => 'form-control', 'placeholder' => 'Looking for...'])}}
+                            </div>
+                            <div class="col-sm-12 mb-3">
+                                <label for="category" class="col-form-label">Category</label>
+                                <select class="form-control category" id="category" name="category">
+                                    <option selected="selected" value="">Pick a Category...</option>
+                                    @foreach($categories as $category)
+                                        <option value="{{$category->id}}">{{$category->subname}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div id="attributes" class="col-sm-12"></div>
+
+                            <div class="col-sm-6 mb-3">
+                                {{Form::label('condition', 'Condition', ['class'=>'col-form-label'])}}
+                                {{Form::text('condition', '', ['class' => 'form-control', 'placeholder' => 'Enter Condition'])}}
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                {{Form::label('budget', 'Budget', ['class'=>'col-form-label'])}}
+                                {{Form::text('budget', '', ['class' => 'form-control', 'placeholder' => 'Enter Budget'])}}
+                            </div>
+
+                            <div class="col-sm-6 mb-3">
+                                {{Form::label('country', 'Country', ['class'=>'col-form-label'])}}
+                                {{Form::select('country', $countries, $default, ['class' => 'form-control', 'placeholder' => 'Pick a Country...'])}}
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <label for="category" class="col-form-label">City</label>
+                                <select class="form-control city" id="city" name="city">
+                                </select>
+                            </div>
+
+                            <div class="col-sm-12 mb-3">
+                                {{Form::label('description', 'Description', ['class'=>'col-form-label'])}}
+                                {{Form::textarea('description', '', ['class' => 'form-control', 'placeholder' => 'Tell us more about what you\'re looking for...'])}}
+                            </div>
+
+                            <div class="col-sm-12 mb-3">
+                                {{Form::file('image')}}
+                            </div>
+                            <div class="col-md-12 text-center mb-3">
+                                {{Form::submit('Create Listing', ['class' => 'btn btn-primary'])}}
+                            </div>
+                        </div>
+                    {!! Form::close() !!}
+                </div>
+            </div>
+        </div>
     </div>
-{!! Form::close() !!}
+
+</div>
+
+
+
 
 @endsection

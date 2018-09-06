@@ -320,7 +320,7 @@ class ListingsController extends Controller
                 ])->get()->first();
             if($attributelisting != null){
                 $attributeshtml = $attributeshtml . '<div class="form-group">
-                <label for="'.strtolower(str_replace(' ', '_', $attribute->name)).'">'.$attribute->name.'</label>';
+                <label for="'.strtolower(str_replace(' ', '_', $attribute->name)).'" class="col-form-label">'.$attribute->name.'</label>';
                 if($attribute->type == 0){
                     $attributeshtml = $attributeshtml . '<select class="form-control" id="'.strtolower(str_replace(' ', '_', $attribute->name)).'" disabled="disabled" name="'.strtolower(str_replace(' ', '_', $attribute->name)).'">';
                     $values = $attribute->values;
@@ -418,7 +418,7 @@ class ListingsController extends Controller
                 ['listing_id', '=', $listing->id]
                 ])->get()->first();
             $attributeshtml = $attributeshtml . '<div class="form-group">
-            <label for="'.strtolower(str_replace(' ', '_', $attribute->name)).'">'.$attribute->name.'</label>';
+            <label for="'.strtolower(str_replace(' ', '_', $attribute->name)).'" class="col-form-label">'.$attribute->name.'</label>';
             if($attribute->type == 0){
                 $attributeshtml = $attributeshtml . '<select class="form-control" id="'.strtolower(str_replace(' ', '_', $attribute->name)).'" name="'.strtolower(str_replace(' ', '_', $attribute->name)).'">';
                 $values = $attribute->values;
@@ -656,7 +656,7 @@ class ListingsController extends Controller
         $attributeshtml = '';
         foreach ($attributes as $attribute) {
             $attributeshtml = $attributeshtml . '<div class="form-group">
-            <label for="'.strtolower(str_replace(' ', '_', $attribute->name)).'">'.$attribute->name.'</label>';
+            <label for="'.strtolower(str_replace(' ', '_', $attribute->name)).'" class="col-form-label">'.$attribute->name.'</label>';
             if($attribute->type == 0){
                 $attributeshtml = $attributeshtml . '<select class="form-control" id="'.strtolower(str_replace(' ', '_', $attribute->name)).'" name="'.strtolower(str_replace(' ', '_', $attribute->name)).'">
                 <option selected="selected" value="">Pick a '.$attribute->name.'...</option>';
