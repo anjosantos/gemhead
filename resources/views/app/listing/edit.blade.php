@@ -69,72 +69,88 @@ $(document).ready(function(){
     });
 });
 </script>
-<h1>Listing</h1>
 
-<br />
-<br />
-{!! Form::open(['action' => ['ListingsController@update', $listing->id], 'method' => 'POST', 'enctype' => 'multipart/form-data']) !!}
-    
-    @if($listing->image != 'noimage.jpg')
-        <div class="form-group">
-            <img style="width:100%" src="/storage/images/{{$listing->image}}">
+<div class="container page-settings">
+    <div class="row justify-content-center">
+        <div class="col-sm-6">
+            <h2>Listing</h2>
         </div>
-        <div class="form-group">
-            <a href="/listing/{{$listing->id}}/edit/removeimage" class="btn btn-primary">Remove Current Image</a>
+        <div class="w-100"></div>
+        <div class="col-sm-6">
+            <hr>
         </div>
-    @endif
-    <div class="form-group">
-        {{Form::label('title', 'Title')}}
-        {{Form::text('title', $listing->title, ['class' => 'form-control'])}}
     </div>
-    <div class="form-group">
-        {{Form::label('condition', 'Condition')}}
-        {{Form::text('condition', $listing->condition, ['class' => 'form-control'])}}
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    {!! Form::open(['action' => ['ListingsController@update', $listing->id], 'method' => 'POST', 'enctype' => 'multipart/form-data']) !!}
+                        <div class="form-group row justify-content-center">
+                            @if($listing->image != 'noimage.jpg')
+                                <div class="col-sm-12">
+                                    <img style="width:100%" src="/storage/images/{{$listing->image}}">
+                                </div>
+                                <div class="col-sm-12">
+                                    <a href="/listing/{{$listing->id}}/edit/removeimage" class="btn btn-primary">Remove Current Image</a>
+                                </div>
+                            @endif
+
+                            <div class="col-sm-12 mb-3">
+                                {{Form::label('title', 'Title', ['class'=>'col-form-label'])}}
+                                {{Form::text('title', $listing->title, ['class' => 'form-control'])}}
+                            </div>
+                            <div class="col-sm-12 mb-3">
+                                <label for="category" class="col-form-label">Category</label>
+                                <select class="form-control category" id="category" name="category">
+                                    <option value="">Pick a Category...</option>
+                                    @foreach($categories as $category)
+                                        <option {{$listing->category_id == $category->id ? 'selected="selected"' : ''}} value="{{$category->id}}">{{$category->subname}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div id="attributes" class="col-sm-12">{!!$attributeshtml!!}</div>
+
+                            <div class="col-sm-6 mb-3">
+                                {{Form::label('condition', 'Condition', ['class'=>'col-form-label'])}}
+                                {{Form::text('condition', $listing->condition, ['class' => 'form-control'])}}
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                {{Form::label('budget', 'Budget', ['class'=>'col-form-label'])}}
+                                {{Form::text('budget', $listing->budget, ['class' => 'form-control'])}}
+                            </div>
+
+                            <div class="col-sm-6 mb-3">
+                                {{Form::label('country', 'Country', ['class'=>'col-form-label'])}}
+                                {{Form::select('country', $countries, $listing->location->country, ['class' => 'form-control'])}}
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <label for="category" class="col-form-label">City</label>
+                                <select class="form-control city" id="city" name="city">
+                                {!!$provinceshtml!!}
+                                </select>
+                            </div>
+
+                            <div class="col-sm-12 mb-3">
+                                {{Form::label('description', 'Description', ['class'=>'col-form-label'])}}
+                                {{Form::textarea('description', $listing->description, ['class' => 'form-control'])}}
+                            </div>
+
+                            <div class="col-sm-12 mb-3">
+                                {{Form::file('image')}}
+                            </div>
+                            <div class="col-md-12 text-center mb-3">
+                                {{Form::hidden('_method','PUT')}}
+                                {{Form::submit('Update Listing', ['class' => 'btn btn-primary'])}}
+                            </div>
+                        </div>
+                    {!! Form::close() !!}
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="form-group">
-        {{Form::label('budget', 'Budget')}}
-        {{Form::text('budget', $listing->budget, ['class' => 'form-control'])}}
-    </div>
-    <div class="form-group">
-        <label for="category">Category</label>
-        <select class="form-control category" id="category" name="category">
-            <option value="">Pick a Category...</option>
-            @foreach($categories as $category)
-                <option {{$listing->category_id == $category->id ? 'selected="selected"' : ''}} value="{{$category->id}}">{{$category->subname}}</option>
-            @endforeach
-        </select>
-    </div>
-    <div id="attributes">{!!$attributeshtml!!}</div>
-    <div class="form-group">
-        {{Form::label('country', 'Country')}}
-        {{Form::select('country', $countries, $listing->location->country, ['class' => 'form-control'])}}
-    </div>
-    <div class="form-group">
-        <label for="category">City</label>
-        <select class="form-control city" id="city" name="city">
-        {!!$provinceshtml!!}
-        </select>
-    </div>
-    <!--
-    <div class="form-group">
-        {{Form::label('province', 'Province')}}
-        {{Form::select('province', $provinces, $listing->location->province, ['class' => 'form-control'])}}
-    </div>
-    <div class="form-group">
-        {{Form::label('city', 'City')}}
-        {{Form::select('city', $cities, $listing->location->city, ['class' => 'form-control'])}}
-    </div>-->
-    <div class="form-group">
-        {{Form::label('description', 'Description')}}
-        {{Form::textarea('description', $listing->description, ['class' => 'form-control'])}}
-    </div>
-    <div class="form-group">
-        {{Form::file('image')}}
-    </div>
-    {{Form::hidden('_method','PUT')}}
-    <div>
-        {{Form::submit('Update Listing', ['class' => 'btn btn-primary'])}}
-    </div>
-{!! Form::close() !!}
+
+</div>
 
 @endsection
