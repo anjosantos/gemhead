@@ -160,9 +160,6 @@ $(document).ready(function(){
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 mb-3">
-                                {{Form::file('image')}}
-                            </div>
                             <div class="col-md-12 text-center mb-3">
                                 {{Form::submit('Create Listing', ['class' => 'btn btn-primary'])}}
                             </div>
