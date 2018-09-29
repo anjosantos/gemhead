@@ -32,9 +32,9 @@
     <ul class="navbar-nav ml-auto">
         <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              <strong class="mr-sm-2">{{Auth::user()->name}}</strong>
+              <strong class="mr-sm-2">{{Auth::user()->initials}}</strong>
             </a>
-            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
               <strong class="dropdown-item" href="javascript:void(0);">{{Auth::user()->name}}</strong>
               <div class="dropdown-divider"></div>
               <a class="dropdown-item" href="/settings">Settings</a>

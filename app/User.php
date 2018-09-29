@@ -26,4 +26,13 @@ class User extends Authenticatable
     protected $hidden = [
         'password', 'remember_token',
     ];
+
+    public function getInitialsAttribute(){
+        $fullname = $this->name;
+        $names = explode(" ", $fullname);
+        $first = $names[0];
+        $last = end($names);
+
+        return strtoupper(substr($first, 0, 1).substr($last, 0, 1));
+    }
 }
