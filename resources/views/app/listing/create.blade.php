@@ -88,6 +88,11 @@ $(document).ready(function(){
         placeholder: "Pick a City...",
         allowClear: true
     });
+
+    $('.custom-file-input').on('change', function() {
+        let fileName = $(this).val().split('\\').pop();
+        $(this).siblings('.custom-file-label').addClass("selected").html(fileName);
+    });
     
 });
 </script>
@@ -146,6 +151,13 @@ $(document).ready(function(){
                             <div class="col-sm-12 mb-3">
                                 {{Form::label('description', 'Description', ['class'=>'col-form-label'])}}
                                 {{Form::textarea('description', '', ['class' => 'form-control', 'placeholder' => 'Tell us more about what you\'re looking for...'])}}
+                            </div>
+
+                            <div class="col-sm-12 mb-3 custom-file">
+                                <div class="position-relative">
+                                    <input type="file" name="image" class="custom-file-input form-control" id="customFile">
+                                    <label class="custom-file-label form-control" for="customFile">Choose file</label>
+                                </div>
                             </div>
 
                             <div class="col-sm-12 mb-3">

@@ -176,14 +176,22 @@ select.form-control {
 	color: #d0c9e0 !important;
 }
 
-
-
 .form-control {
 	&:focus {
 		-webkit-box-shadow: 0 0 0 0.2rem rgba(183, 173, 207, .5);
 		-moz-box-shadow: 0 0 0 0.2rem rgba(183, 173, 207, .5);
 		box-shadow: 0 0 0 0.2rem rgba(183, 173, 207, .5);
 		border-color: #B7ADCF;
+	}
+}
+.custom-file-input {
+	&:focus {
+		~ .custom-file-label{
+			-webkit-box-shadow: 0 0 0 0.2rem rgba(183, 173, 207, .5);
+			-moz-box-shadow: 0 0 0 0.2rem rgba(183, 173, 207, .5);
+			box-shadow: 0 0 0 0.2rem rgba(183, 173, 207, .5);
+			border-color: #B7ADCF;
+		}
 	}
 }
 
