@@ -12,9 +12,6 @@
         <li class="{{Request::is('message') ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
             <a class="nav-link" href="/message">Messages</a>
         </li>
-        <li class="{{Request::is('settings') ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
-            <a class="nav-link" href="/settings">Settings</a>
-        </li>
         @if(Auth::user()->isadmin == 1)
             <li class="{{Request::is('location') ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
                 <a class="nav-link" href="/location">Locations</a>
@@ -38,8 +35,9 @@
               <strong class="mr-sm-2">{{Auth::user()->name}}</strong>
             </a>
             <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-              <a class="dropdown-item" href="#">Action</a>
-              <a class="dropdown-item" href="#">Another action</a>
+              <strong class="dropdown-item" href="javascript:void(0);">{{Auth::user()->name}}</strong>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" href="/settings">Settings</a>
               <a class="dropdown-item" href="#" onclick="window.location = '/logout'">Logout</a>
             </div>
           </li>
