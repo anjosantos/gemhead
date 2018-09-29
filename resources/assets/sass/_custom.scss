@@ -87,6 +87,21 @@ h6, .h6 {
 		background: #f35e05 !important;
 	}
 }
+.btn-default {
+	background: "buttonface"; 
+	height: 50px;
+	min-width: 170px; 
+	font-size: 16px;
+	line-height: 50px;
+	border: none;
+	padding: 0 20px;
+    @include border-radius(0.25rem);
+
+	&:hover,
+	&:active {
+		background: "buttonface" !important;
+	}
+}
 
 .btn-white {
 	background: #fff; 
