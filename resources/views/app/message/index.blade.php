@@ -111,7 +111,7 @@
 
                 <div role="tabpanel" class="tab-pane fade" id="conversations">
                     @foreach($convos as $convo)
-                        <div id="card_{{$convo->listener->id}}_{{$convo->listing_id}}" class="card convos">
+                        <div id="card_{{$convo->listener->id}}_{{$convo->listing_id}}" class="card convos mb-3">
                             <a href="/message/conversation/{{$convo->listener->id}}/{{ $convo->listing_id }}">
                                 <div class="row m-0">
                                     <div class="col-3 no-padding">
