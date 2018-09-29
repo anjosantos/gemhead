@@ -2,7 +2,7 @@
     <div class="container">
         @include('inc.branding')
 
-        <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+        <div class="collapse navbar-collapse" id="navbarMenu">
             <ul class="navbar-nav mr-auto">
                 <li class="{{Request::is('about') ? Config::get('constants.activity_status.ACTIVE') : ''}} nav-item">
                 <a class="nav-link" href="/about">About</a>
