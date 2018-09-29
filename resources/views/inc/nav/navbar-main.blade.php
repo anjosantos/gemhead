@@ -14,6 +14,9 @@
         <button class="btn btn-outline-success my-2 my-sm-0 mr-sm-2" type="submit">Search</button>  
     </form> -->
     <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+                <a href="/listing/create" class="btn btn-primary">Create New Listing</a>
+            </li>
             <li class="{{Request::is('listing') ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
                 <a class="nav-link" href="/listing"><i class="material-icons">dashboard</i> <span class="d-md-none" style="vertical-align: super;">Listings</span></a>
             </li>
