@@ -322,27 +322,15 @@ class ListingsController extends Controller
                 ['listing_id', '=', $listing->id]
                 ])->get()->first();
             if($attributelisting != null){
-                $attributeshtml = $attributeshtml . '<div class="form-group">
-                <label for="'.strtolower(str_replace(' ', '_', $attribute->name)).'" class="col-form-label">'.$attribute->name.'</label>';
+                $attributeshtml = $attributeshtml . '<div class="col mb-3">
+                <h6>'.$attribute->name.'</h6>';
                 if($attribute->type == 0){
-                    $attributeshtml = $attributeshtml . '<select class="form-control" id="'.strtolower(str_replace(' ', '_', $attribute->name)).'" disabled="disabled" name="'.strtolower(str_replace(' ', '_', $attribute->name)).'">';
-                    $values = $attribute->values;
-                    foreach ($values as $value) {
-                        
-                        if($attributelisting != ""){
-                            if($attributelisting->choice == $value->value){
-                                $attributeshtml = $attributeshtml . '<option value="'.$value->value.'" ';
-                                $attributeshtml = $attributeshtml . 'selected="selected" ';
-                                $attributeshtml = $attributeshtml .'>'.$value->value.'</option>';       
-                            }
-                        }
-                        
-                        
-                    }
+                    $attributeshtml = $attributeshtml . '<p class="card-text">'.$attribute->name.'</p>';
+                    
                     $attributeshtml = $attributeshtml . '</select>';
                 
                 }else{
-                    $attributeshtml = $attributeshtml . '<input class="form-control" name="'.strtolower(str_replace(' ', '_', $attribute->name)).'" disabled="disabled" type="text" value="'.$attributelisting->choice.'" id="'.strtolower(str_replace(' ', '_', $attribute->name)).'"></input>';               
+                    $attributeshtml = $attributeshtml . '<p class="card-text">'.$attribute->name.'</p>';               
                 }
                 $attributeshtml = $attributeshtml . '</div>';
             }
