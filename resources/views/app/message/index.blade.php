@@ -67,12 +67,12 @@
 
 <div class="container ">
     <div class="row justify-content-center">
-        <div class="col-sm-9">
+        <div class="col-sm-6">
             <h2>Messages</h2>
         </div>
         <div class="w-100"></div>
 
-        <div class="col-sm-9">
+        <div class="col-sm-6">
             <ul class="nav nav-tabs" role="tablist">
                 <li class="nav-item">
                     <a class="nav-link active" href="#guests" role="tab" data-toggle="tab">Guests</a>
@@ -88,10 +88,19 @@
                     <div id="guestmessages">
                         @foreach($messagesFromGuests as $message)
 
-                            <div class="card mb-3">
+                            <div class="card convos mb-3">
                                 <div class="card-body">
-                                    <h4 class="card-title">{{$message->contact}}</h4>
-                                    <p class="card-text lead">{{$message->message}}</p>
+                                    <div class="row">
+                                        <div class="col">
+                                            <h4>{{$message->contact}}</h4> 
+                                            <!-- PUT CONVO/MESSAGE -->
+                                        </div>
+                                        <div class="date">
+                                            <span>{{$message->created_at}}</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <p>{{$message->message}}</p>
                                 </div>
                             </div>
                             
@@ -102,10 +111,35 @@
 
                 <div role="tabpanel" class="tab-pane fade" id="conversations">
                     @foreach($convos as $convo)
-                        <div id="card_{{$convo->listener->id}}_{{$convo->listing_id}}" class="card">
-                            <div class="card-body">
-                                <a href="/message/conversation/{{$convo->listener->id}}/{{ $convo->listing_id }}"><h4 class="card-title">{{$convo->listener->name}} ({{$convo->listing->title}})<span id="badge_{{$convo->listener->id}}_{{$convo->listing_id}}" class="badge badge-danger">@if($convo->count>0){{$convo->count}}@endif</span></h4></a>
-                            </div>
+                        <div id="card_{{$convo->listener->id}}_{{$convo->listing_id}}" class="card convos">
+                            <a href="/message/conversation/{{$convo->listener->id}}/{{ $convo->listing_id }}">
+                                <div class="row m-0">
+                                    <div class="col-3 no-padding">
+                                        <img class="img-fluid" src="/storage/images/{{$convo->listing->image}}" alt="{{$convo->listing->title}}">
+                                    </div>
+                                    <div class="col-9 card-body">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <h5>{{$convo->listing->title}}
+                                                    @if($convo->count>0)
+                                                        <span id="badge_{{$convo->listener->id}}_{{$convo->listing_id}}" class="badge badge-danger">
+                                                            {{$convo->count}}
+                                                        </span>
+                                                    @endif
+                                                </h5>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <p>{{$convo->listener->name}}</p>
+                                            </div>
+                                            <div class="date">
+                                                <p>{{$convo->listener->updated_at}}</p>
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                            </a>
+
                         </div>
                     @endforeach
                 </div>

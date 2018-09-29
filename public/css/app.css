@@ -10877,14 +10877,34 @@ select.form-control {
   padding: 0 10px;
 }
 
-.categories .card {
+.nav-tabs {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(183, 173, 207, 0.2);
+}
+
+.nav-tabs .nav-link {
+  border-radius: 0;
+  color: #24044A;
+}
+
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-link:hover {
+  border-color: rgba(0, 0, 0, 0);
+  background-color: transparent;
+  border-bottom: 2px solid #5839b8;
+  color: #5839b8;
+}
+
+.categories .card,
+.convos .card {
   -webkit-box-orient: horizontal;
   -webkit-box-direction: normal;
       -ms-flex-direction: row;
           flex-direction: row;
 }
 
-.categories .card-img {
+.categories .card-img,
+.convos .card-img {
   border-radius: 0px;
 }
 
@@ -11164,6 +11184,74 @@ header .btn-primary {
   border-radius: 4px;
   color: #867f90;
   display: inline;
+}
+
+.convos {
+  height: 100px !important;
+}
+
+.convos .card-body {
+  height: 100px;
+}
+
+.convos .card-img {
+  float: left;
+  border-radius: 0;
+}
+
+.convos a {
+  color: #24044A;
+}
+
+.convos a:hover {
+  text-decoration: none;
+}
+
+.convos .date {
+  color: #B7ADCF;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 0.7rem;
+}
+
+.convo-message {
+  height: 600px;
+  overflow-y: auto;
+}
+
+.convo-message #messages {
+  padding: 15px;
+  overflow-y: scroll;
+  height: 370px;
+}
+
+.convo-message #messages .date {
+  font-size: 0.7rem;
+  color: #B7ADCF;
+}
+
+.convo-message #messages .card {
+  width: 60%;
+  max-width: 90%;
+}
+
+.convo-message .bg-recipient {
+  background: rgba(183, 173, 207, 0.2);
+}
+
+.convo-message .bg-sender {
+  background: #5839b8;
+  color: #fff;
+}
+
+.convo-message-field {
+  position: fixed;
+  background-color: #fff;
+  bottom: 0;
+  width: 100%;
+  border-top: 1px solid rgba(183, 173, 207, 0.2);
+  padding: 15px;
 }
 
 .page-settings .btn {

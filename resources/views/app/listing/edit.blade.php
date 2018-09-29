@@ -142,14 +142,20 @@ $(document).ready(function(){
                                 {{Form::textarea('description', $listing->description, ['class' => 'form-control'])}}
                             </div>
 
-                            <div class="col-sm-12 mb-3 custom-file">
+                            <div class="col-sm-12 mb-5 custom-file">
                                 <div class="position-relative">
                                     <input type="file" name="image" class="custom-file-input form-control" id="customFile">
                                     <label class="custom-file-label form-control" for="customFile">Choose file</label>
                                 </div>
                             </div>
                             
-                            <div class="col-md-12 text-center mb-3">
+                            <div class="col-sm-6 text-left mb-3">
+                                {!! Form::open(['action' => ['ListingsController@destroy', $listing->id], 'method' => 'POST']) !!}
+                                    {{Form::hidden('_method','DELETE')}}
+                                    {{Form::submit('Delete Listing', ['class' => 'btn btn-white'])}}
+                                {!! Form::close() !!}
+                            </div>
+                            <div class="col-sm-6 text-right mb-3">
                                 {{Form::hidden('_method','PUT')}}
                                 {{Form::submit('Update Listing', ['class' => 'btn btn-primary'])}}
                             </div>
