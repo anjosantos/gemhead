@@ -29,26 +29,18 @@ $(document).ready(function(){
     // Code for the Validator
     var $validator = $('.wizard-card form').validate({
 		  rules: {
-		    firstname: {
-		      required: true,
-		      minlength: 3
-		    },
-		    lastname: {
-		      required: true,
-		      minlength: 3
-		    },
-		    email: {
-		      required: true,
-		      minlength: 3,
-            },
             title: {
                 required: true,
-                minlength: 3,
+                // minlength: 3,
+            },
+            category: {
+                required: true,
             }
         },
 
         errorPlacement: function(error, element) {
             $(element).parent('div').addClass('has-error');
+            $(element).parent().parent('.category-parent').find('span.select2-selection').addClass('has-error-input');
          }
 	});
 
