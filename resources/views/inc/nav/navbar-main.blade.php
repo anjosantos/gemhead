@@ -40,10 +40,9 @@
             <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
               <a class="dropdown-item" href="#">Action</a>
               <a class="dropdown-item" href="#">Another action</a>
-              <a class="dropdown-item" href="#">Something else here</a>
+              <a class="dropdown-item" href="#" onclick="window.location = '/logout'">Logout</a>
             </div>
           </li>
     </ul>
-        <button class="btn btn-outline-danger my-2 my-sm-0" type="button" onclick="window.location = '/logout'">Logout</button>
     </div>
 </nav>
