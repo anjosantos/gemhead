@@ -20,7 +20,7 @@
             <li class="{{Request::is('listing') ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
                 <a class="nav-link" href="/listing"><i class="material-icons">dashboard</i> <span class="d-md-none" style="vertical-align: super;">Listings</span></a>
             </li>
-            <li class="{{Request::is('message') ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
+            <li class="{{Request::is('message') || strpos(Request::path(), 'message/conversation') === 0 ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
                 <a class="nav-link" href="/message"><i class="material-icons">forum</i> <span class="d-md-none" style="vertical-align: super;">Messages</span></a>
             </li>
         @if(Auth::user()->isadmin == 1)
