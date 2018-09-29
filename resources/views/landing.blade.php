@@ -10,7 +10,7 @@
 
 <div class="row categories"> 
 	<div class="col-sm mb-3">
-		<div class="card">
+		<div class="card no-padding">
 			<div class="card-img">
 				
 			</div>
@@ -20,7 +20,7 @@
 		</div>
 	</div>
 	<div class="col-sm mb-3">
-		<div class="card">
+		<div class="card no-padding">
 			<div class="card-img">
 				
 			</div>
@@ -30,7 +30,7 @@
 		</div>
 	</div>
 	<div class="col-sm mb-3">
-		<div class="card">
+		<div class="card no-padding">
 			<div class="card-img">
 				
 			</div>
@@ -43,7 +43,7 @@
 	<div class="w-100"></div>
 
 	<div class="col-sm mb-3">
-		<div class="card">
+		<div class="card no-padding">
 			<div class="card-img">
 				
 			</div>
@@ -53,7 +53,7 @@
 		</div>
 	</div>
 	<div class="col-sm mb-3">
-		<div class="card">
+		<div class="card no-padding">
 			<div class="card-img">
 				
 			</div>
@@ -63,7 +63,7 @@
 		</div>
 	</div>
 	<div class="col-sm mb-3">
-		<div class="card">
+		<div class="card no-padding">
 			<div class="card-img">
 				
 			</div>

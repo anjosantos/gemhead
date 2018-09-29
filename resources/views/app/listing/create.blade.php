@@ -116,11 +116,11 @@ $(document).ready(function(){
                         <div class="form-group row justify-content-center">
                             <div class="col-sm-12 mb-3">
                                 {{Form::label('title', 'Title', ['class'=>'col-form-label'])}}
-                                {{Form::text('title', '', ['class' => 'form-control', 'placeholder' => 'Looking for...'])}}
+                                {{Form::text('title', '', ['class' => 'form-control', 'placeholder' => 'Looking for...', 'required' => true])}}
                             </div>
                             <div class="col-sm-12 mb-3">
                                 <label for="category" class="col-form-label">Category</label>
-                                <select class="form-control category" id="category" name="category">
+                                <select class="form-control category" id="category" name="category" required="true">
                                     <option selected="selected" value="">Pick a Category...</option>
                                     @foreach($categories as $category)
                                         <option value="{{$category->id}}">{{$category->subname}}</option>
@@ -131,16 +131,16 @@ $(document).ready(function(){
 
                             <div class="col-sm-6 mb-3">
                                 {{Form::label('condition', 'Condition', ['class'=>'col-form-label'])}}
-                                {{Form::text('condition', '', ['class' => 'form-control', 'placeholder' => 'Enter Condition'])}}
+                                {{Form::text('condition', '', ['class' => 'form-control', 'placeholder' => 'Enter Condition', 'required' => true])}}
                             </div>
                             <div class="col-sm-6 mb-3">
                                 {{Form::label('budget', 'Budget', ['class'=>'col-form-label'])}}
-                                {{Form::text('budget', '', ['class' => 'form-control', 'placeholder' => 'Enter Budget'])}}
+                                {{Form::text('budget', '', ['class' => 'form-control', 'placeholder' => 'Enter Budget', 'required' => true])}}
                             </div>
 
                             <div class="col-sm-6 mb-3">
                                 {{Form::label('country', 'Country', ['class'=>'col-form-label'])}}
-                                {{Form::select('country', $countries, $default, ['class' => 'form-control', 'placeholder' => 'Pick a Country...'])}}
+                                {{Form::select('country', $countries, $default, ['class' => 'form-control', 'placeholder' => 'Pick a Country...', 'required' => true])}}
                             </div>
                             <div class="col-sm-6 mb-3">
                                 <label for="category" class="col-form-label">City</label>

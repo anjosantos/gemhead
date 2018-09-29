@@ -8,6 +8,8 @@ use App\Message;
 use App\Conversation;
 use App\User;
 use App\Listing;
+use App\Category;
+use App\AttributeListing;
 use Auth;
 use DB;
 
@@ -215,8 +217,32 @@ class MessagesController extends Controller
             }
         }
 
+        $category = Category::find($listing->category_id);
+        $attributes = $category->attributes;
+        $attributeshtml = '';
+        foreach ($attributes as $attribute) {
+            $attributelisting = AttributeListing::where([
+                ['attribute_id', '=', $attribute->id],
+                ['listing_id', '=', $listing->id]
+                ])->get()->first();
+            if($attributelisting != null){
+                $attributeshtml = $attributeshtml . '<div class="col mb-3">
+                <h6>'.$attribute->name.'</h6>';
+                if($attribute->type == 0){
+                    $attributeshtml = $attributeshtml . '<p class="card-text">'.$attribute->name.'</p>';
+                    
+                    $attributeshtml = $attributeshtml . '</select>';
+                
+                }else{
+                    $attributeshtml = $attributeshtml . '<p class="card-text">'.$attribute->name.'</p>';               
+                }
+                $attributeshtml = $attributeshtml . '</div>';
+            }
+        }
 
-        return view('app.message.create')->with('rid', $rid)->with('lid', $lid)->with('isguest', false);
+
+        return view('app.message.create')->with('rid', $rid)->with('lid', $lid)->with('isguest', false)->with('listing', $listing)
+            ->with('categories', $category)->with('attributeshtml', $attributeshtml);
     }
     public function sendMessageFromGuest(){
         $rid = Route::input('rid');
@@ -234,7 +260,30 @@ class MessagesController extends Controller
             $isguest = false;
         }
 
-        return view('app.message.create')->with('rid', $rid)->with('lid', $lid)->with('isguest', $isguest);
+        $category = Category::find($listing->category_id);
+        $attributes = $category->attributes;
+        $attributeshtml = '';
+        foreach ($attributes as $attribute) {
+            $attributelisting = AttributeListing::where([
+                ['attribute_id', '=', $attribute->id],
+                ['listing_id', '=', $listing->id]
+                ])->get()->first();
+            if($attributelisting != null){
+                $attributeshtml = $attributeshtml . '<div class="col mb-3">
+                <h6>'.$attribute->name.'</h6>';
+                if($attribute->type == 0){
+                    $attributeshtml = $attributeshtml . '<p class="card-text">'.$attribute->name.'</p>';
+                    
+                    $attributeshtml = $attributeshtml . '</select>';
+                
+                }else{
+                    $attributeshtml = $attributeshtml . '<p class="card-text">'.$attribute->name.'</p>';               
+                }
+                $attributeshtml = $attributeshtml . '</div>';
+            }
+        }
+
+        return view('app.message.create')->with('rid', $rid)->with('lid', $lid)->with('isguest', $isguest)->with('listing', $listing)->with('categories', $category)->with('attributeshtml', $attributeshtml);
     }
     public function conversation(){
         $userId = Auth::user()->id;

@@ -363,15 +363,21 @@ header {
 	.container {
 		padding-top: 160px;
 	}
-
-	h1,
-	.lead {
+	
+	h1 {
+		font-weight: bold;
 		color: #fff;
 		text-align: center;
 		font-family: $ibm-plex-sans;
 	}
-	h1 {
-		font-weight: bold;
+	.lead {
+		color: #fff;
+		text-align: center;
+		font-family: $ibm-plex-sans;
+		display: block;
+		background-color: transparent;
+		font-size: 1.125rem;
+		font-weight: 300;
 	}
 
 	.btn-primary {
@@ -560,20 +566,18 @@ header {
 	}
 }
 
-.lead {
-	font-size: 0.8rem;
-    font-weight: 300;
-    background: #efedf3;
-    padding: 2px 6px;
-    @include border-radius(4px);
-    color: #867f90;
-    display: inline;
+.item, 
+.item-show {
+	.lead {
+		font-size: 0.8rem;
+	    font-weight: 300;
+	    background: #efedf3;
+	    padding: 2px 6px;
+	    @include border-radius(4px);
+	    color: #867f90;
+	    display: inline;
+	}
 }
-
-
-
-
-
 
 
 
@@ -588,3 +592,4 @@ header {
 		box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
 	}
 }
+

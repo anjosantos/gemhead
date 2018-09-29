@@ -63,16 +63,6 @@
 </script>
 
 <div class="container ">
-    <!-- <div class="row justify-content-center">
-        <div class="col-sm-9">
-            <h2>Your Listings</h2>
-        </div>
-        <div class="w-100"></div>
-        <div class="col-sm-9">
-            <hr>
-        </div>
-    </div> -->
-
     <div class="row justify-content-center">
         <div class="col-sm-4">
             <div class=" card card-body card-nohover">
