@@ -448,8 +448,7 @@ label.control-label {
 
 select.form-control {
   border: 0;
-  box-shadow: none;
-  border-radius: 0; }
+  box-shadow: none; }
   .form-group.is-focused select.form-control {
     box-shadow: none;
     border-color: #D2D2D2; }

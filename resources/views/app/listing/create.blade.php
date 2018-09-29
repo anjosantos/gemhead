@@ -158,7 +158,7 @@ $(document).ready(function(){
                                             </div>
                                             <div class="col-sm-6 mb-3">
                                                 {{Form::label('budget', 'Budget', ['class'=>'col-form-label'])}}
-                                                {{Form::text('budget', '', ['class' => 'form-control', 'placeholder' => 'Enter Budget'])}}
+                                                {{Form::text('budget', '', ['class' => 'form-control', 'placeholder' => 'No Budget'])}}
                                             </div>
 
                                             <div class="col-sm-6 mb-3">
