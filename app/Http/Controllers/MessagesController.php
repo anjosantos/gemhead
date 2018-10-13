@@ -148,7 +148,7 @@ class MessagesController extends Controller
             return redirect('/message/conversation/'.$rid.'/'.$lid);
         }else{
             //Guest
-            return redirect('/')->with('success', 'Message Sent');
+            return redirect('/listing/'.$lid)->with('success', 'Message Sent');
         }
         
     }
