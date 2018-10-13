@@ -17,7 +17,9 @@ $(document).ready(function(){
                 $('#messages').append(data.newmessages);
             }
         });
+    
     }
+    $('#messages').scrollTop($('#messages')[0].scrollHeight);
     
 });
 </script>
