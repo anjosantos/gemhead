@@ -25,7 +25,18 @@ class SettingsController extends Controller
     public function index()
     {
         $user = Auth::user();
-        return view('app.settings.index')->with('user', $user);
+        
+        $modals = [];
+        $modalUpdateEmail["id"] = "modalUpdateEmail";
+        $modalUpdateEmail["form"] = "modalUpdateEmailForm";
+        $modalUpdateEmail["primaryBtnId"] = "modalUpdateEmailBtn";
+        $modalUpdateEmail["title"] = "Update Email";
+        $modalUpdateEmail["body"] = "Are you sure you want to update your email? Updating this would not let your existing email to be used when logging in. Then you will need to confirm your account with the new email.";
+        $modalUpdateEmail["primaryBtn"] = "Confirm";
+        $modalUpdateEmail["closeBtn"] = "Cancel";
+        array_push($modals, $modalUpdateEmail);
+
+        return view('app.settings.index')->with('user', $user)->with('modals', $modals);;
     }
 
     /**

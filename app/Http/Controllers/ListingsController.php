@@ -189,7 +189,7 @@ class ListingsController extends Controller
         $modalActivate["title"] = "Activate Listing";
         $modalActivate["body"] = "Do you wish to Activate this Listing?";
         $modalActivate["primaryBtn"] = "Activate";
-        $modalActivate["closeBtn"] = "Close";
+        $modalActivate["closeBtn"] = "Cancel";
         array_push($modals, $modalActivate);
         
         $modalDeactivate["id"] = "modalDeactivateListing";
@@ -198,7 +198,7 @@ class ListingsController extends Controller
         $modalDeactivate["title"] = "Deactivate Listing";
         $modalDeactivate["body"] = "Do you wish to Deactivate this Listing?";
         $modalDeactivate["primaryBtn"] = "Deactivate";
-        $modalDeactivate["closeBtn"] = "Close";
+        $modalDeactivate["closeBtn"] = "Cancel";
         array_push($modals, $modalDeactivate);
 
         $modalDelete["id"] = "modalDeleteListing";
@@ -207,7 +207,7 @@ class ListingsController extends Controller
         $modalDelete["title"] = "Delete Listing";
         $modalDelete["body"] = "Do you wish to Delete this Listing?";
         $modalDelete["primaryBtn"] = "Delete";
-        $modalDelete["closeBtn"] = "Close";
+        $modalDelete["closeBtn"] = "Cancel";
         array_push($modals, $modalDelete);
 
         return view('app.listing.index')

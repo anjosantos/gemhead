@@ -59,14 +59,14 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    {!! Form::open(['action' => ['UsersController@updateEmail', $user->id], 'method' => 'POST']) !!}
+                    {!! Form::open(['action' => ['UsersController@updateEmail', $user->id], 'method' => 'POST', 'id' => 'formUpdateEmail']) !!}
                         <div class="form-group row justify-content-center">
                             <div class="col-md-8 mb-3">
                                 {{Form::label('email', 'Email', ['class'=>'col-form-label'])}}
                                 {{Form::text('email', $user->email, ['class' => 'form-control'])}}
                             </div>
                             <div class="col-md-8 text-center mt-4">
-                                {{Form::submit('Update Email', ['class' => 'btn btn-primary'])}}
+                                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modalUpdateEmail" onclick="document.getElementById('modalUpdateEmailForm').value = 'formUpdateEmail'">Update Email</button>
                             </div>
                         </div>
                     {!! Form::close() !!}
