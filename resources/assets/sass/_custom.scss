@@ -28,6 +28,11 @@ hr {
 /*---------- TEXTS ----------*/
 a {
 	@include transition;
+	color: $dark-purple;
+	&:hover {
+		color: $purple;
+		text-decoration: none;
+	}
 }
 
 h1, .h1,
@@ -307,7 +312,8 @@ select.form-control {
     }
 }
 
-.card-nohover {
+.card-nohover,
+.wizard-card {
 	&:hover {
 		-webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1) !important;
 		-moz-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1) !important;
@@ -353,6 +359,35 @@ select.form-control {
 	@include transition;
 }
 
+.navbar-nav {
+	.btn-primary {
+		height: 40px;
+		line-height: 40px;
+		margin-top: 3px;
+	}
+
+	.divider {
+		background: #443b4e;
+	    width: 1px;
+	    margin: 0 20px 0 30px;
+	}
+
+	.nav-link {
+		@media (max-width: 767px) {
+			padding: 1rem;
+		}
+
+		.material-icons {
+			position: relative;
+    		top: 2px;
+		}
+	}
+}
+
+.navbar-dark .navbar-toggler {
+	border: none;
+}
+
 .nav-item {
 	padding: 0 10px;
 }
@@ -362,6 +397,7 @@ select.form-control {
 	border-bottom: 1px solid rgba(183,173,207,0.2);
 
 	.nav-link {
+		font-weight: bold;
 		@include border-radius(0);
 		color: $dark-purple;
 
@@ -619,10 +655,10 @@ header {
 
 
 .convos {
-	height: 100px !important;
+	height: 110px !important;
 
 	.card-body {
-		height: 100px;
+		height: 110px;
 
 	}
 	.card-img {
@@ -640,9 +676,12 @@ header {
 	.date {
 		color: $light-purple;
 		position: absolute;
-	    top: 15px;
+	    bottom: 0;
 	    right: 15px;
 	    font-size: 0.7rem;
+	    p {
+	    	margin-bottom: 0.8rem;
+	    }
 	}
 }
 
@@ -660,8 +699,11 @@ header {
 			color: $light-purple;
 		}
 		.card {
-			width: 60%;
+			width: 80%;
 			max-width: 90%;
+			@media (min-width: 768px) {
+				width: 60%;
+			}
 		}
 	}
 	.bg-recipient {
@@ -680,6 +722,53 @@ header {
     border-top: 1px solid rgba(183,173,207,0.2);
     padding: 15px;
 }
+.convo-item {
+	h5 a {
+		color: $dark-purple;
+	}
+	.material-icons {
+		font-size: 18px;
+	    position: relative;
+	    top: 2px;
+	}
+
+	.card-img {
+		width: 100%;
+		height: auto;
+		justify-content: center;
+		margin-bottom: 20px;
+		@media (max-width: 767px) {
+			width: 80px;
+			float: left;
+			margin: 0;
+		}
+		img {
+			width: 100%;
+			justify-content: center;
+		}
+	}
+
+	.card-text {
+		@media (max-width: 767px) {
+			float: left;
+			padding-left: 15px;
+			width: 70%;
+		}
+	}
+
+	@media (max-width: 767px) {
+		#backBtn {
+			display: none;
+		}
+	}
+}
+
+
+#guestmessages {
+	.date {
+		bottom: 13px;
+	}
+}
 
 
 .page-settings {
@@ -692,5 +781,15 @@ header {
 		-moz-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
 		box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
 	}
+}
+
+.nav-item {
+	.user-avatar {
+		padding: 10px;
+		@include border-radius(50%);
+		background: $purple;
+		background: $purple;	
+	}
+	
 }
 

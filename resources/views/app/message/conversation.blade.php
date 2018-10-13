@@ -24,24 +24,33 @@ $(document).ready(function(){
 });
 </script>
 
-<a href="{{ URL::previous() }}">Go Back</a>
+
 
 <div class="container ">
     <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card card-nohover">
+        <div class="col-sm-4">
+            <div class=" card card-nohover convo-item">
                 <div class="card-body">
-                    <div class="row m-0">
-                        <div class="col-3 card-img">
-                            <img class="img-fluid" src="/storage/images/{{$listing->image}}" alt="{{$listing->title}}">
-                        </div>
-                        <div class="col-9 card-body">
-                            <h5>{{$listing->title}}</h5>
-                            <p>{{$receiver->name}}</p>
-                        </div>
+                    <div class="card-img">
+                        <img class="img-fluid mb-3" src="/storage/images/{{$listing->image}}">
+                    </div>
+                    <div class="card-text">
+                        <h5><a href="/listing/{{$listing->id}}" target="_blank">{{$listing->title}} <i class="material-icons">open_in_new</i></a></h5>
+                        <p>{{$receiver->name}}</p>
                     </div>
                 </div>
-                <div><hr class="m-0"></div>
+                <hr class="m-0">
+                <div class="row">
+                    <div class="col text-center" id="backBtn">
+                        <a href="{{ URL::previous() }}" class="btn-white"><i class="material-icons">arrow_back</i> Back</a>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+        <div class="col-md-6">
+            <div class="card card-nohover">
                 <div class="convo-message">
                     <div id="messages">
                         @foreach($messages as $message)

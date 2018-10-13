@@ -19,7 +19,7 @@
                 @foreach($listings as $listing)
                     <div class="col-md-4">
                         <div class="card item">
-                            <div class="item-thumbnail">
+                            <div class="item-thumbnail" style="background: url(/storage/images/{{$listing->image}}) center center; background-size: cover;">
                                 <div class="item-image">
                                     <div class="wrapper">
                                         <div class="item-buttons">
@@ -41,12 +41,11 @@
                                         </div>
                                         <a href="/listing/{{$listing->id}}" class="item-view">View Listing</a>
                                     </div>
-                                    <img style="width:100%" class="card-img-top" src="/storage/images/{{$listing->image}}" alt="{{$listing->category->subname}}">
                                 </div>
                             </div>
                             
                             <div class="card-body">
-                                <h4 class="card-title">{{$listing->title}}</h4>
+                                <h4 class="card-title"><a href="/listing/{{$listing->id}}">{{$listing->title}}</a></h4>
                                 <p class="card-text lead">{{$listing->category->name}}</p>
                             </div>
                         </div>
