@@ -180,7 +180,7 @@ class ListingsController extends Controller
     public function index()
     {
         $userId = Auth::id();
-        $listings = Listing::where('user_id', '=', $userId)->paginate(5);
+        $listings = Listing::where([['user_id', '=', $userId],['status', '!=', Config::get('constants.activity_status.DELETED')]])->paginate(5);
         $modals = [];
 
         $modalActivate["id"] = "modalActivateListing";
@@ -332,7 +332,10 @@ class ListingsController extends Controller
      */
     public function show($id)
     {
-        $listing = Listing::find($id);
+        $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($id);
+        if(empty($listing) == 1){
+            return redirect('/listing')->with('error','No Listing Found.');   
+        }
         $categories = Category::pluck('name', 'id');
         $countries = Location::groupBy('country')->where('id', '=', $listing->location->id)->pluck('country','country');
         $provinces = Location::groupBy('province')->where([
@@ -397,7 +400,10 @@ class ListingsController extends Controller
      */
     public function edit($id)
     {
-        $listing = Listing::find($id);
+        $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($id);
+        if(empty($listing) == 1){
+            return redirect('/listing')->with('error','No Listing Found.');   
+        }
         $categories = Category::get();
         $countries = Location::groupBy('country')->pluck('country','country');
         $provinces = Location::groupBy('province')->where('country', '=', $listing->location->country)->pluck('province','province');
@@ -562,7 +568,10 @@ class ListingsController extends Controller
         }
 
         //Update new Listing
-        $listing = Listing::find($id);
+        $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($id);
+        if(empty($listing) == 1){
+            return redirect('/listing')->with('error','No Listing Found.');   
+        }
         $listing->user_id = Auth::user()->id;
         $listing->category_id = $request->input('category');
         $listing->location_id = $location->id;
@@ -713,9 +722,12 @@ class ListingsController extends Controller
     }
     public function activate(){
         $lid = Route::input('lid');
-        $listing = Listing::find($lid);
+        $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
+        if(empty($listing) == 1){
+            return redirect('/listing')->with('error','No Listing Found.');   
+        }
         if(Auth::id() != $listing->user_id){
-            return redirect('/listing/'.$lid.'/edit')->with('error','Unauthorized Page');   
+            return redirect('/listing')->with('error','Unauthorized Page');   
         }
         $listing->status = Config::get('constants.activity_status.ACTIVE');
         $listing->save();
@@ -724,13 +736,30 @@ class ListingsController extends Controller
     }
     public function deactivate(){
         $lid = Route::input('lid');
-        $listing = Listing::find($lid);
+        $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
+        if(empty($listing) == 1){
+            return redirect('/listing')->with('error','No Listing Found.');   
+        }
         if(Auth::id() != $listing->user_id){
-            return redirect('/listing/'.$lid.'/edit')->with('error','Unauthorized Page');   
+            return redirect('/listing')->with('error','Unauthorized Page');   
         }
         $listing->status = Config::get('constants.activity_status.INACTIVE');
         $listing->save();
 
         return redirect('/listing')->with('success','Listing Deactivated');   
+    }
+    public function delete(){
+        $lid = Route::input('lid');
+        $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
+        if(empty($listing) == 1){
+            return redirect('/listing')->with('error','No Listing Found.');   
+        }
+        if(Auth::id() != $listing->user_id){
+            return redirect('/listing')->with('error','Unauthorized Page');   
+        }
+        $listing->status = Config::get('constants.activity_status.DELETED');
+        $listing->save();
+
+        return redirect('/listing')->with('success','Listing Deleted');   
     }
 }

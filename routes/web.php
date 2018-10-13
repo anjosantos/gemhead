@@ -36,6 +36,7 @@ Route::post('/listing/getcategories/{category}','ListingsController@getCategorie
 Route::get('/listing/{lid}/edit/removeimage','ListingsController@removeImage');
 Route::get('/listing/activate/{lid}','ListingsController@activate');
 Route::get('/listing/deactivate/{lid}','ListingsController@deactivate');
+Route::get('/listing/delete/{lid}','ListingsController@delete');
 
 Route::resource('message', 'MessagesController');
 Route::get('/message/sendmessage/{rid}/{lid}','MessagesController@sendMessage');

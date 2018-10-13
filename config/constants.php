@@ -8,7 +8,8 @@ return [
     ],
     'activity_status' => [
         'ACTIVE' => 'active',
-        'INACTIVE' => 'inactive'
+        'INACTIVE' => 'inactive',
+        'DELETED' => 'deleted',
     ],
     'expirations' => [
         'INITIAL' => '+6 months'

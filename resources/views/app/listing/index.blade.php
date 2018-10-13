@@ -35,11 +35,8 @@
                                                 {!! Form::close() !!}
 
                                             @endif
-
-                                            {!! Form::open(['action' => ['ListingsController@destroy', $listing->id], 'method' => 'POST', 'id' => 'formDeleteListing'.$listing->id]) !!}
-                                                {{Form::hidden('_method','DELETE')}}
+                                            {!! Form::open(['url' => '/listing/delete/'.$listing->id, 'method' => 'GET', 'id' => 'formDeleteListing'.$listing->id]) !!}
                                                 <button type="button" class="btn-delete" data-toggle="modal" data-target="#modalDeleteListing" onclick="document.getElementById('modalDeleteListingForm').value = 'formDeleteListing{{$listing->id}}'"><i class="material-icons">delete</i></button>
-
                                             {!! Form::close() !!}
                                         </div>
                                         <a href="/listing/{{$listing->id}}" class="item-view">View Listing</a>
