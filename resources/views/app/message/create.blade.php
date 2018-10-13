@@ -15,7 +15,7 @@
                     <div class="row">
                         <div class="col mb-3">
                             <h6>Condition:</h6>
-                            <p class="card-text">{{$listing->condition}}</p>
+                            <p class="card-text">{{Config::get('constants.conditions.'.($listing->condition))}}</p>
                         </div>
                         <div class="col mb-3">
                             <h6>Budget:</h6>
