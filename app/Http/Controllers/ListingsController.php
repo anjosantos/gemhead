@@ -199,10 +199,12 @@ class ListingsController extends Controller
             orderBy('city', 'ASC')->
             get();
         $default = "Philippines";
+        $conditions = Config::get('constants.conditions');
         return view('app.listing.create')
             ->with('default', $default)
             ->with('categories', $categories)
             ->with('locations', $locations)
+            ->with('conditions', $conditions)
             ->with('countries', $countries);
     }
 

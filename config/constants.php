@@ -12,5 +12,10 @@ return [
     ],
     'expirations' => [
         'INITIAL' => '+6 months'
+    ],
+    'conditions' => [
+        '0' => 'Any',
+        '3' => 'Used',
+        '2' => 'Brandnew'
     ]
 ];

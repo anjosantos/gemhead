@@ -154,19 +154,20 @@ $(document).ready(function(){
 		                                <div class="row">
                                             <div class="col-sm-6 mb-3">
                                                 {{Form::label('condition', 'Condition', ['class'=>'col-form-label'])}}
-                                                {{Form::text('condition', '', ['class' => 'form-control', 'placeholder' => 'Enter Condition'])}}
+                                                {{Form::select('condition', $conditions, "0", ['class' => 'form-control'])}}
                                             </div>
                                             <div class="col-sm-6 mb-3">
                                                 {{Form::label('budget', 'Budget', ['class'=>'col-form-label'])}}
                                                 {{Form::text('budget', '', ['class' => 'form-control', 'placeholder' => 'No Budget'])}}
                                             </div>
 
-                                            <div class="col-sm-6 mb-3">
+                                            <!-- <div class="col-sm-6 mb-3">
                                                 {{Form::label('country', 'Country', ['class'=>'col-form-label'])}}
                                                 {{Form::select('country', $countries, $default, ['class' => 'form-control', 'placeholder' => 'Pick a Country...'])}}
-                                            </div>
-                                            <div class="col-sm-6 mb-3">
-                                                <label for="category" class="col-form-label">City</label>
+                                            </div> -->
+                                            {{Form::hidden('country', $default)}}
+                                            <div class="col-sm-12 mb-3">
+                                                <label for="category" class="col-form-label">City (Preferred Meetup)</label>
                                                 <select class="form-control city" id="city" name="city">
                                                 </select>
                                             </div>
@@ -176,8 +177,11 @@ $(document).ready(function(){
                                                 {{Form::textarea('description', '', ['class' => 'form-control', 'placeholder' => 'Tell us more about what you\'re looking for...'])}}
                                             </div>
 
+                                            <div class="col-sm-12">
+                                                <label class="col-form-label">Image</label>
+                                            </div>
                                             <div class="col-sm-12 mb-3 custom-file">
-                                                <div class="position-relative">
+                                                <div class="position-relative" id="imageForm">
                                                     <input type="file" name="image" class="custom-file-input form-control" id="customFile">
                                                     <label class="custom-file-label form-control" for="customFile">Choose file</label>
                                                 </div>
