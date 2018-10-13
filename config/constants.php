@@ -15,7 +15,7 @@ return [
     ],
     'conditions' => [
         '0' => 'Any',
-        '3' => 'Used',
+        '1' => 'Used',
         '2' => 'Brandnew'
     ]
 ];

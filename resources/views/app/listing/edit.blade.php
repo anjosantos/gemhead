@@ -119,7 +119,7 @@ $(document).ready(function(){
 
                             <div class="col-sm-6 mb-3">
                                 {{Form::label('condition', 'Condition', ['class'=>'col-form-label'])}}
-                                {{Form::text('condition', $listing->condition, ['class' => 'form-control'])}}
+                                {{Form::select('condition', $conditions, $listing->condition, ['class' => 'form-control'])}}
                             </div>
                             <div class="col-sm-6 mb-3">
                                 {{Form::label('budget', 'Budget', ['class'=>'col-form-label'])}}

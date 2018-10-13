@@ -455,6 +455,8 @@ class ListingsController extends Controller
             }
             $attributeshtml = $attributeshtml . '</div>';
         }
+
+        $conditions = Config::get('constants.conditions');
         
         
         
@@ -469,7 +471,8 @@ class ListingsController extends Controller
             ->with('provinces', $provinces)
             ->with('provinceshtml', $provinceshtml)
             ->with('cities', $cities)
-            ->with('attributeshtml', $attributeshtml);
+            ->with('attributeshtml', $attributeshtml)
+            ->with('conditions', $conditions);
     }
 
     /**
