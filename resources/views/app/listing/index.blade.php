@@ -26,15 +26,19 @@
                                             <button onclick="location.href='/listing/{{$listing->id}}/edit';" class="btn-edit"><i class="material-icons">edit</i></button>
 
                                             @if($listing->status == "inactive")
-                                                <button onclick="location.href='/listing/activate/{{$listing->id}}';" class="btn-archive"><i class="material-icons">unarchive</i></button>
+                                                {!! Form::open(['url' => '/listing/activate/'.$listing->id, 'method' => 'GET', 'id' => 'formActivateListing'.$listing->id]) !!}
+                                                    <button type="button" class="btn-archive" data-toggle="modal" data-target="#modalActivateListing" onclick="document.getElementById('modalActivateListingForm').value = 'formActivateListing{{$listing->id}}'"><i class="material-icons">unarchive</i></button>
+                                                {!! Form::close() !!}
                                             @elseif($listing->status == "active")
-                                                <button onclick="location.href='/listing/deactivate/{{$listing->id}}';" class="btn-archive"><i class="material-icons">archive</i></button>
+                                                {!! Form::open(['url' => '/listing/deactivate/'.$listing->id, 'method' => 'GET', 'id' => 'formDeactivateListing'.$listing->id]) !!}
+                                                    <button type="button" class="btn-archive" data-toggle="modal" data-target="#modalDeactivateListing" onclick="document.getElementById('modalDeactivateListingForm').value = 'formDeactivateListing{{$listing->id}}'"><i class="material-icons">archive</i></button>
+                                                {!! Form::close() !!}
 
                                             @endif
 
-                                            {!! Form::open(['action' => ['ListingsController@destroy', $listing->id], 'method' => 'POST']) !!}
+                                            {!! Form::open(['action' => ['ListingsController@destroy', $listing->id], 'method' => 'POST', 'id' => 'formDeleteListing'.$listing->id]) !!}
                                                 {{Form::hidden('_method','DELETE')}}
-                                                <button type="submit" class="btn-delete"><i class="material-icons">delete</i></button>
+                                                <button type="button" class="btn-delete" data-toggle="modal" data-target="#modalDeleteListing" onclick="document.getElementById('modalDeleteListingForm').value = 'formDeleteListing{{$listing->id}}'"><i class="material-icons">delete</i></button>
 
                                             {!! Form::close() !!}
                                         </div>

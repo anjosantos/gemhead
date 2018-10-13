@@ -181,7 +181,38 @@ class ListingsController extends Controller
     {
         $userId = Auth::id();
         $listings = Listing::where('user_id', '=', $userId)->paginate(5);
-        return view('app.listing.index')->with('listings', $listings);
+        $modals = [];
+
+        $modalActivate["id"] = "modalActivateListing";
+        $modalActivate["form"] = "modalActivateListingForm";
+        $modalActivate["primaryBtnId"] = "modalActivateListingBtn";
+        $modalActivate["title"] = "Activate Listing";
+        $modalActivate["body"] = "Do you wish to Activate this Listing?";
+        $modalActivate["primaryBtn"] = "Activate";
+        $modalActivate["closeBtn"] = "Close";
+        array_push($modals, $modalActivate);
+        
+        $modalDeactivate["id"] = "modalDeactivateListing";
+        $modalDeactivate["form"] = "modalDeactivateListingForm";
+        $modalDeactivate["primaryBtnId"] = "modalDeactivateListingBtn";
+        $modalDeactivate["title"] = "Deactivate Listing";
+        $modalDeactivate["body"] = "Do you wish to Deactivate this Listing?";
+        $modalDeactivate["primaryBtn"] = "Deactivate";
+        $modalDeactivate["closeBtn"] = "Close";
+        array_push($modals, $modalDeactivate);
+
+        $modalDelete["id"] = "modalDeleteListing";
+        $modalDelete["form"] = "modalDeleteListingForm";
+        $modalDelete["primaryBtnId"] = "modalDeleteListingBtn";
+        $modalDelete["title"] = "Delete Listing";
+        $modalDelete["body"] = "Do you wish to Delete this Listing?";
+        $modalDelete["primaryBtn"] = "Delete";
+        $modalDelete["closeBtn"] = "Close";
+        array_push($modals, $modalDelete);
+
+        return view('app.listing.index')
+            ->with('listings', $listings)
+            ->with('modals', $modals);
     }
 
     /**

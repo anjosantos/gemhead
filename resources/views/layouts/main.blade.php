@@ -14,6 +14,7 @@
         @include('inc.nav.navbar-landing')
     @endif
     
+    @include('inc.modal')
     <div class="main container mt-4 " style="margin-bottom: 100px;">        
         <div class="row justify-content-center">
             @include('inc.messages')

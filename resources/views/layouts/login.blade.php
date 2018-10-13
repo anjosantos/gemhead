@@ -10,6 +10,8 @@
 </head>
 <body>
     @include('inc.nav.navbar-landing')
+    
+    @include('inc.modal')
     <div class="main container mt-4">
         <div class="row">
         

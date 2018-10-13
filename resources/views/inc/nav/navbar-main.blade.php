@@ -17,7 +17,7 @@
             <li class="nav-item">
                 <a href="/listing/create" class="btn btn-primary">Create New Listing</a>
             </li>
-            <li class="{{strpos(Request::path(), 'listing') === 0 ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
+            <li class="{{(strpos(Request::path(), 'listing') === 0 && strpos(Request::path(), 'listing/create') !== 0 && strpos(Request::path(), 'listing/all') !== 0) ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
                 <a class="nav-link" href="/listing"><i class="material-icons">dashboard</i> <span class="d-md-none" style="vertical-align: super;">Listings</span></a>
             </li>
             <li class="{{strpos(Request::path(), 'message') === 0 ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
