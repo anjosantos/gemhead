@@ -74,9 +74,9 @@ class MessagesController extends Controller
             $convo = Conversation::find($message->conversation_id);
             $message->seen = true;
             $message->save();
-            $message["convo"] = $convo;
+            // $message["convo"] = $convo;
             
-            //$message["listing"] = Listing::find($convo->listing_id);
+            $message["listing"] = Listing::find($convo->listing_id);
         }
 
         return view('app.message.index')

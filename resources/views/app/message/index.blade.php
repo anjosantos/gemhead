@@ -89,18 +89,23 @@
                         @foreach($messagesFromGuests as $message)
 
                             <div class="card convos mb-3">
-                                <div class="card-body">
-                                    <div class="row">
-                                        <div class="col">
-                                            <h4>{{$message->contact}}</h4> 
-                                            <!-- PUT CONVO/MESSAGE -->
-                                        </div>
-                                        <div class="date">
-                                            <span>{{$message->created_at}}</span>
-                                        </div>
+                                <div class="row m-0">
+                                    <div class="col-3 no-padding">
+                                        <img class="img-fluid" src="/storage/images/{{$message->listing->image}}" alt="{{$message->listing->title}}">
                                     </div>
-                                    
-                                    <p>{{$message->message}}</p>
+                                    <div class="card-body col-9">
+                                        <div class="row">
+                                            <div class="col">
+                                                <h4>{{$message->listing->title}} ({{$message->contact}})</h4> 
+                                                <!-- PUT CONVO/MESSAGE -->
+                                            </div>
+                                            <div class="date">
+                                                <span>{{$message->created_at}}</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <p>{{$message->message}}</p>z
+                                    </div>
                                 </div>
                             </div>
                             
