@@ -90,17 +90,11 @@
 
                             <div class="card convos mb-3">
                                 <div class="card-body">
-                                    <div class="row">
-                                        <div class="col">
-                                            <h4>{{$message->contact}}</h4> 
-                                            <!-- PUT CONVO/MESSAGE -->
-                                        </div>
-                                        <div class="date">
-                                            <span>{{$message->created_at}}</span>
-                                        </div>
-                                    </div>
-                                    
+                                    <h5>{{$message->contact}}</h5> 
                                     <p>{{$message->message}}</p>
+                                    <div class="date">
+                                        <span>{{$message->created_at}}</span>
+                                    </div>
                                 </div>
                             </div>
                             
@@ -118,22 +112,16 @@
                                         <img class="img-fluid" src="/storage/images/{{$convo->listing->image}}" alt="{{$convo->listing->title}}">
                                     </div>
                                     <div class="col-9 card-body">
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <h5>{{$convo->listing->title}}
-                                                    @if($convo->count>0)
-                                                        <span id="badge_{{$convo->listener->id}}_{{$convo->listing_id}}" class="badge badge-danger">
-                                                            {{$convo->count}}
-                                                        </span>
-                                                    @endif
-                                                </h5>
-                                            </div>
-                                            <div class="col-sm-6">
-                                                <p>{{$convo->listener->name}}</p>
-                                            </div>
-                                            <div class="date">
-                                                <p>{{$convo->listener->updated_at}}</p>
-                                            </div>
+                                        <h5>{{$convo->listing->title}}
+                                            @if($convo->count>0)
+                                                <span id="badge_{{$convo->listener->id}}_{{$convo->listing_id}}" class="badge badge-danger">
+                                                    {{$convo->count}}
+                                                </span>
+                                            @endif
+                                        </h5>
+                                        <p>{{$convo->listener->name}}</p>
+                                        <div class="date">
+                                            <p>{{$convo->listener->updated_at}}</p>
                                         </div>
                                         
                                     </div>

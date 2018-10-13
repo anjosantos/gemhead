@@ -10451,6 +10451,7 @@ hr {
 a {
   -webkit-transition: all 0.2s ease-in-out;
   transition: all 0.2s ease-in-out;
+  color: #24044A;
 }
 
 @media screen and (prefers-reduced-motion: reduce) {
@@ -10458,6 +10459,11 @@ a {
     -webkit-transition: none;
     transition: none;
   }
+}
+
+a:hover {
+  color: #5839b8;
+  text-decoration: none;
 }
 
 h1,
@@ -10839,7 +10845,8 @@ select.form-control {
   background: #B7ADCF;
 }
 
-.card-nohover:hover {
+.card-nohover:hover,
+.wizard-card:hover {
   -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1) !important;
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1) !important;
 }
@@ -10889,6 +10896,33 @@ select.form-control {
   }
 }
 
+.navbar-nav .btn-primary {
+  height: 40px;
+  line-height: 40px;
+  margin-top: 3px;
+}
+
+.navbar-nav .divider {
+  background: #443b4e;
+  width: 1px;
+  margin: 0 20px 0 30px;
+}
+
+@media (max-width: 767px) {
+  .navbar-nav .nav-link {
+    padding: 1rem;
+  }
+}
+
+.navbar-nav .nav-link .material-icons {
+  position: relative;
+  top: 2px;
+}
+
+.navbar-dark .navbar-toggler {
+  border: none;
+}
+
 .nav-item {
   padding: 0 10px;
 }
@@ -10899,6 +10933,7 @@ select.form-control {
 }
 
 .nav-tabs .nav-link {
+  font-weight: bold;
   border-radius: 0;
   color: #24044A;
 }
@@ -11203,11 +11238,11 @@ header .btn-primary {
 }
 
 .convos {
-  height: 100px !important;
+  height: 110px !important;
 }
 
 .convos .card-body {
-  height: 100px;
+  height: 110px;
 }
 
 .convos .card-img {
@@ -11226,9 +11261,13 @@ header .btn-primary {
 .convos .date {
   color: #B7ADCF;
   position: absolute;
-  top: 15px;
+  bottom: 0;
   right: 15px;
   font-size: 0.7rem;
+}
+
+.convos .date p {
+  margin-bottom: 0.8rem;
 }
 
 .convo-message {
@@ -11248,8 +11287,14 @@ header .btn-primary {
 }
 
 .convo-message #messages .card {
-  width: 60%;
+  width: 80%;
   max-width: 90%;
+}
+
+@media (min-width: 768px) {
+  .convo-message #messages .card {
+    width: 60%;
+  }
 }
 
 .convo-message .bg-recipient {
@@ -11270,6 +11315,58 @@ header .btn-primary {
   padding: 15px;
 }
 
+.convo-item h5 a {
+  color: #24044A;
+}
+
+.convo-item .material-icons {
+  font-size: 18px;
+  position: relative;
+  top: 2px;
+}
+
+.convo-item .card-img {
+  width: 100%;
+  height: auto;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 767px) {
+  .convo-item .card-img {
+    width: 80px;
+    float: left;
+    margin: 0;
+  }
+}
+
+.convo-item .card-img img {
+  width: 100%;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+
+@media (max-width: 767px) {
+  .convo-item .card-text {
+    float: left;
+    padding-left: 15px;
+    width: 70%;
+  }
+}
+
+@media (max-width: 767px) {
+  .convo-item #backBtn {
+    display: none;
+  }
+}
+
+#guestmessages .date {
+  bottom: 13px;
+}
+
 .page-settings .btn {
   display: block;
   margin: 0 auto;
@@ -11278,5 +11375,12 @@ header .btn-primary {
 .page-settings .card:hover {
   -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.nav-item .user-avatar {
+  padding: 10px;
+  border-radius: 50%;
+  background: #5839b8;
+  background: #5839b8;
 }
 

@@ -92,8 +92,7 @@ $(document).ready(function(){
                     <div class="col-md-4">
                         <a href="/listing/{{$listing->id}}" class="item">
                             <div class="card">
-                                <div class="item-thumbnail">
-                                    <img style="width:100%" class="card-img-top" src="/storage/images/{{$listing->image}}" alt="{{$listing->category->subname}}">
+                                <div class="item-thumbnail" style="background: url(/storage/images/{{$listing->image}}) center center; background-size: cover;">
                                 </div>
                                 
                                 <div class="card-body">
