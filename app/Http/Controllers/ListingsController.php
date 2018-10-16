@@ -34,7 +34,8 @@ class ListingsController extends Controller
     public function getAll()
     {
         $userId = Auth::id();
-        $categories = Category::pluck('name', 'id');
+        //$categories = Category::pluck('subname', 'id');
+        $categories = Category::get();
         $locations = Location::pluck('city', 'id');
         $descOrAsc = '';
 
