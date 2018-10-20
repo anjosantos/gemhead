@@ -34,9 +34,13 @@ class ListingsController extends Controller
     public function getAll()
     {
         $userId = Auth::id();
-        //$categories = Category::pluck('subname', 'id');
+        $categories = Category::pluck('subname', 'id');
         $categories = Category::get();
         $locations = Location::pluck('city', 'id');
+        $alllocations = Location::orderBy('country', 'ASC')->
+            orderBy('province', 'ASC')->
+            orderBy('city', 'ASC')->
+            get();
         $descOrAsc = '';
 
         $page = Input::get('page', 1);
@@ -88,6 +92,7 @@ class ListingsController extends Controller
 
         return view('app.listing.all')
         ->with('locations', $locations)
+        ->with('alllocations', $alllocations)
         ->with('categories', $categories)
         ->with('listings', $listings)
         ->with('mobilesort', $mobilesort);
@@ -103,7 +108,7 @@ class ListingsController extends Controller
         $category = Category::find($cid);
         $userId = Auth::id();
         $categories = Category::pluck('subname', 'id');
-        $locations = Location::orderBy('country', 'ASC')->
+        $alllocations = Location::orderBy('country', 'ASC')->
             orderBy('province', 'ASC')->
             orderBy('city', 'ASC')->
             get();
@@ -113,6 +118,7 @@ class ListingsController extends Controller
 		$paginate = 9;
         
         $listings = new Listing;
+        $mobilesort = true;
         
         $requests = [
             'location' => request('location'),
@@ -171,12 +177,13 @@ class ListingsController extends Controller
 
         $listings = $listings->paginate(9)->appends($requests);
 
-        return view('app.listing.category')
+        return view('app.listing.all')
         ->with('cid', $cid)
         ->with('categories', $categories)
         ->with('category', $category)
-        ->with('locations', $locations)
-        ->with('listings', $listings);
+        ->with('alllocations', $alllocations)
+        ->with('listings', $listings)
+        ->with('mobilesort', $mobilesort);
     }
 
     /**
