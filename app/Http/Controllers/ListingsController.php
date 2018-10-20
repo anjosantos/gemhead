@@ -133,6 +133,7 @@ class ListingsController extends Controller
         
         $listings = new Listing;
         $mobilesort = true;
+        $conditions = Config::get('constants.conditions');
         
         $requests = [
             'location' => request('location'),
@@ -172,7 +173,10 @@ class ListingsController extends Controller
         }
 
         if(request()->has('location') && request('location') != ''){
-            $listings = $listings->where('location_id', request('location'));
+            // $listings = $listings->where('location_id', request('location'));
+            $locationValue = request('location');
+            $locationValueSplit = explode(',', $locationValue);
+            $listings = $listings->whereIn('location_id', $locationValueSplit);
         }
 
         if(request()->has('sort') && request('sort') != ''){
@@ -180,6 +184,14 @@ class ListingsController extends Controller
             $sortValueSplit = explode('_', $sortValue);
             $descOrAsc = $sortValueSplit[1];
             $listings = $listings->orderBy($sortValueSplit[0], $descOrAsc);
+        }
+
+        if(request()->has('condition') && request('condition') != ''){
+            $conditionValue = request('condition');
+            if($conditionValue != "0"){
+                $conditionValueSplit = explode(',', $conditionValue);
+                $listings = $listings->whereIn('condition', $conditionValueSplit);
+            }
         }
 
 
@@ -198,6 +210,7 @@ class ListingsController extends Controller
         ->with('alllocations', $alllocations)
         ->with('listings', $listings)
         ->with('count', $count)
+        ->with('conditions', $conditions)
         ->with('mobilesort', $mobilesort);
     }
 

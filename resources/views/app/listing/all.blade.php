@@ -190,27 +190,22 @@ $(document).ready(function(){
 
             @if(empty($category) == 0)
                 <div class="card card-body card-nohover mb-3">
-                    <h6 class="mb-3">Shoe Color</h6>
-                    <ul class="list-unstyled">
-                        <li>
-                            <label class="checkContainer">Brand New
-                                <input type="checkbox" checked="checked">
-                                <span class="checkmark"></span>
-                            </label>
-                        </li>
-                        <li>
-                            <label class="checkContainer">Used Item
-                                <input type="checkbox">
-                                <span class="checkmark"></span>
-                            </label>
-                        </li>
-                        <li>
-                            <label class="checkContainer">Any
-                                <input type="checkbox">
-                                <span class="checkmark"></span>
-                            </label>
-                        </li>
-                    </ul>
+                    @foreach($category->attributes as $attribute)
+                        @if($attribute->type == Config::get('constants.attribute_types.OPTIONS'))
+                            <h6 class="mb-3">{{$attribute->name}}</h6>
+                            <ul class="list-unstyled">
+                                @foreach($attribute->values as $value)
+                                    <li>
+                                        <label class="checkContainer">{{$value->value}}
+                                            <input type="checkbox" id="{{strtolower(str_replace(' ', '_', $attribute->name))}}">
+                                            <span class="checkmark"></span>
+                                        </label>
+                                    </li>
+                                @endforeach
+                            </ul>
+                            <hr>
+                        @endif
+                    @endforeach
                 </div>
             @endif
         </div>
