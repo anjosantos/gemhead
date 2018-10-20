@@ -12,16 +12,16 @@
         $(document).ready(function(){
             $("#mobilesortopenbtn").click(function(){
                 $("#mobilesortsidenav").css("width", "280px");
-                $("#bgoverlay").show();
+                $("#bgoverlay").fadeIn();
             });
             $("#mobilesortclosebtn").click(function(){
                 $("#mobilesortsidenav").css("width", "0px");
-                $("#bgoverlay").hide();
+                $("#bgoverlay").fadeOut();
             });
             $("#bgoverlay").click(function(){
                 $("#mobilesortsidenav").css("width", "0px");
                 $("#main").css("margin-right", "0px");
-                $("#bgoverlay").hide();
+                $("#bgoverlay").fadeOut();
             });
         });
     </script>
