@@ -88,7 +88,52 @@ $(document).ready(function(){
         }
     });
     
-    
+    //CONDITION LOGIC
+    if(searchParams.has('condition')){
+        if("{{request('condition')}}"==""){
+            $("#chk_0").prop('checked', true);
+        }else{
+            $("#conditionhidden").val("{{request('condition')}}");
+            var conditionValueSplit = "{{request('condition')}}".split(",");
+            for(x = 0; x < conditionValueSplit.length; x++){
+                $("#chk_"+conditionValueSplit[x]).prop('checked', true);
+            }
+        }
+    }else{
+        $("#chk_0").prop('checked', true);
+    }
+    $('.condition_chkbox').change(function(e){
+        var chkArray = [];
+        if(e.target.value != 0){
+            $("#chk_0").prop('checked', false);
+        }else{
+            $('.condition_chkbox').prop('checked', false);
+            $("#chk_0").prop('checked', true);
+        }
+	
+        /* look for all checkboes that have a class 'chk' attached to it and check if it was checked */
+        $(".condition_chkbox:checked").each(function() {
+            chkArray.push($(this).val());
+        });
+        
+        /* we join the array separated by the comma */
+        var selected;
+        selected = chkArray.join(',') ; 
+        if(selected.length > 0){
+            @if(empty($category) == 0)
+                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'sort' => request('sort'), 'condition' => '']); ?>"+selected;
+            @else
+                location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => request('sort'), 'condition' => '']); ?>"+selected;
+            @endif    
+        }else{
+            @if(empty($category) == 0)
+                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'sort' => request('sort')]); ?>";
+            @else
+                location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => request('sort')]); ?>";
+            @endif    
+        }
+
+    });
 });
 </script>
 
@@ -96,20 +141,34 @@ $(document).ready(function(){
 
 <div class="container ">
     <div class="row">
-        @if(count($listings) > 0)
-            <div class="col-sm-3 searchFilters-desktop d-none d-md-block">
+        <div class="col-sm-3 searchFilters-desktop d-none d-md-block">
+            <div class="card card-body card-nohover mb-3">
+                <h6 class="mb-3">Categories</h6>
+                {{Form::select('filtercategoriesdropdwn', $categories, empty($category) == 0 ? $category->id : null, ['id' => 'selectCategory','placeholder' => 'All Categories'])}}
+                <hr>
+                <h6 class="mb-3">Meetup Locations</h6>
+                    <select name="cities[]" class="form-control city" id="city" name="city" multiple="multiple">
+                        @foreach($alllocations as $location)
+                            <option value="{{$location->id}}">{{$location->city}}</option>
+                        @endforeach
+                    </select>
+                <hr>
+                <h6 class="mb-3">Condition</h6>
+                <ul class="list-unstyled">
+                    @foreach($conditions as $key=>$condition)
+                        <li>
+                            <label class="checkContainer">{{$condition}}
+                                <input type="checkbox" class="condition_chkbox" value="{{$key}}" name="chk_{{strtolower(str_replace(' ', '', $condition))}}" id="chk_{{$key}}">
+                                <span class="checkmark"></span>
+                            </label>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+
+            @if(empty($category) == 0)
                 <div class="card card-body card-nohover mb-3">
-                    <h6 class="mb-3">Categories</h6>
-                    {{Form::select('filtercategoriesdropdwn', $categories, empty($category) == 0 ? $category->id : null, ['id' => 'selectCategory','placeholder' => 'All Categories'])}}
-                    <hr>
-                    <h6 class="mb-3">Meetup Locations</h6>
-                        <select name="cities[]" class="form-control city" id="city" name="city" multiple="multiple">
-                            @foreach($alllocations as $location)
-                                <option value="{{$location->id}}">{{$location->city}}</option>
-                            @endforeach
-                        </select>
-                    <hr>
-                    <h6 class="mb-3">Condition</h6>
+                    <h6 class="mb-3">Shoe Color</h6>
                     <ul class="list-unstyled">
                         <li>
                             <label class="checkContainer">Brand New
@@ -131,77 +190,54 @@ $(document).ready(function(){
                         </li>
                     </ul>
                 </div>
+            @endif
+        </div>
 
-                @if(empty($category) == 0)
-                    <div class="card card-body card-nohover mb-3">
-                        <h6 class="mb-3">Shoe Color</h6>
-                        <ul class="list-unstyled">
-                            <li>
-                                <label class="checkContainer">Brand New
-                                    <input type="checkbox" checked="checked">
-                                    <span class="checkmark"></span>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="checkContainer">Used Item
-                                    <input type="checkbox">
-                                    <span class="checkmark"></span>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="checkContainer">Any
-                                    <input type="checkbox">
-                                    <span class="checkmark"></span>
-                                </label>
-                            </li>
-                        </ul>
-                    </div>
-                @endif
-            </div>
-
-            <div class="col-sm-9 mb-3">
-                <div class="row">
-                    <div class="col mb-3"> 
-                        {!! Form::open(['action' => empty($category) == 0 ?['ListingsController@getAllCategory', $cid]:['ListingsController@getAll'], 'method' => 'GET']) !!}
-                            <div class="input-group">
-                                {{Form::text('q', '', ['class' => 'form-control', 'placeholder' => 'Looking for what to Sell'])}}
-                                {{Form::hidden('sort', '',['id' => 'sorthidden'])}}
-                                {{Form::hidden('category', '',['id' => 'categoryhidden'])}}
-                                {{Form::hidden('location', '',['id' => 'locationhidden'])}}
-                                {{Form::submit('Search', ['class' => 'btn btn-primary'])}}
-                            </div>
-                        {!! Form::close() !!}
-                    </div>
+        <div class="col-sm-9 mb-3">
+            <div class="row">
+                <div class="col mb-3"> 
+                    {!! Form::open(['action' => empty($category) == 0 ?['ListingsController@getAllCategory', $cid]:['ListingsController@getAll'], 'method' => 'GET']) !!}
+                        <div class="input-group">
+                            {{Form::text('q', '', ['class' => 'form-control', 'placeholder' => 'Looking for what to Sell'])}}
+                            {{Form::hidden('sort', '',['id' => 'sorthidden'])}}
+                            {{Form::hidden('category', '',['id' => 'categoryhidden'])}}
+                            {{Form::hidden('location', '',['id' => 'locationhidden'])}}
+                            {{Form::hidden('condition', '',['id' => 'conditionhidden'])}}
+                            {{Form::submit('Search', ['class' => 'btn btn-primary'])}}
+                        </div>
+                    {!! Form::close() !!}
                 </div>
-                
+            </div>
+            
 
-                <div class="row searchSort-desktop d-none d-md-block">
-                    <div class="col mb-3">
-                        <div class="card card-nohover card-light">
-                            <div class="row">
-                                <div class="col">
-                                    <div class="card-title">
-                                        <p><strong>{{$count}} results</strong>@if(empty(request('q')) == 0) for "{{request('q')}}"@endif</p>
-                                    </div>
+            <div class="row searchSort-desktop d-none d-md-block">
+                <div class="col mb-3">
+                    <div class="card card-nohover card-light">
+                        <div class="row">
+                            <div class="col">
+                                <div class="card-title">
+                                    <p><strong>{{$count}} results</strong>@if(empty(request('q')) == 0) for "{{request('q')}}"@endif</p>
                                 </div>
-                                <div class="col sort-btn-group">
-                                    <div class="card-title sort-btn-group">
-                                        <h6>Sort by: </h6>
-                                        <button type="button" class="btn btn-default" id="latest_desc">Latest</button>
-                                        <button type="button" class="btn btn-default" id="budget_desc">Budget</button>
-                                    </div>
-                                    
+                            </div>
+                            <div class="col sort-btn-group">
+                                <div class="card-title sort-btn-group">
+                                    <h6>Sort by: </h6>
+                                    <button type="button" class="btn btn-default" id="latest_desc">Latest</button>
+                                    <button type="button" class="btn btn-default" id="budget_desc">Budget</button>
                                 </div>
+                                
                             </div>
                         </div>
                     </div>
                 </div>
-                <span id="mobilesortopenbtn" style="font-size:30px;cursor:pointer">Sort & Filters</span>
-                <div class="row">
-                    <div class="col mb-3">
-                       <hr> 
-                    </div>
+            </div>
+            <span id="mobilesortopenbtn" style="font-size:30px;cursor:pointer">Sort & Filters</span>
+            <div class="row">
+                <div class="col mb-3">
+                    <hr> 
                 </div>
+            </div>
+            @if(count($listings) > 0)
                 <div class="row">
                     @foreach($listings as $listing)
                         <div class="col-md-4">
@@ -223,9 +259,8 @@ $(document).ready(function(){
                 <div class="row">
                     {{$listings-> links()}}
                 </div>
-            </div>
-        
-        @endif
+            @endif
+        </div>
     </div>
 </div>
 

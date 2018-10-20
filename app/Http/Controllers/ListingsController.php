@@ -49,6 +49,7 @@ class ListingsController extends Controller
 
         $listings = $listings->where('status', Config::get('constants.activity_status.ACTIVE'));
         $mobilesort = true;
+        $conditions = Config::get('constants.conditions');
 
         if(request()->has('q') && request('q') != ''){
             $que = request('q');
@@ -78,6 +79,13 @@ class ListingsController extends Controller
             $listings = $listings->orderBy($sortValueSplit[0], $descOrAsc);
         }
 
+        if(request()->has('condition') && request('condition') != ''){
+            $conditionValue = request('condition');
+            $conditionValueSplit = explode(',', $conditionValue);
+            $listings = $listings->whereIn('condition', $conditionValueSplit);
+
+        }
+
         
         //$slice = array_slice($listings->get()->toArray(), $paginate * ($page - 1), $paginate);
         //$listings = new Paginator($slice , $paginate);
@@ -96,6 +104,7 @@ class ListingsController extends Controller
         ->with('categories', $categories)
         ->with('listings', $listings)
         ->with('count', $count)
+        ->with('conditions', $conditions)
         ->with('mobilesort', $mobilesort);
     }
 /**
