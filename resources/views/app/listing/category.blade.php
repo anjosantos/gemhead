@@ -73,7 +73,7 @@ $(document).ready(function(){
 <div class="container ">
     <div class="row">
         @if(count($listings) > 0)
-            <div class="col-sm-3 searchFilters-desktop">
+            <div class="col-sm-3 searchFilters-desktop d-none d-md-block">
                 <div class="card card-body card-nohover mb-3">
                     <h6 class="mb-3">Categories</h6>
                     {{Form::select('filterlocationdropdown', $locations, null, ['id' => 'selectCategory','placeholder' => 'All Categories'])}}
@@ -145,14 +145,24 @@ $(document).ready(function(){
                 </div>
                 
 
-                <div class="row">
+                <div class="row searchSort-desktop d-none d-md-block">
                     <div class="col mb-3">
                         <div class="card card-nohover card-light">
-                            <h5 class="d-inline-block mr-2">Sort by</h5>  
-                            <div class="d-inline-block sort-btn-group">
-                                <button type="button" class="btn btn-default" id="latest_desc">Latest</button>
-                                <button type="button" class="btn btn-default" id="budget_desc">Budget</button>
-                            </div> 
+                            <div class="row">
+                                <div class="col">
+                                    <div class="card-title">
+                                        <p><strong>48 results</strong> for "search_keyword"</p>
+                                    </div>
+                                </div>
+                                <div class="col sort-btn-group">
+                                    <div class="card-title">
+                                        <h6>Sort by: </h6>
+                                        <button type="button" class="btn btn-default" id="latest_desc">Latest</button>
+                                        <button type="button" class="btn btn-default" id="budget_desc">Budget</button>
+                                    </div>
+                                    
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

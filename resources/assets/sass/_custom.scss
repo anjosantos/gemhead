@@ -292,24 +292,12 @@ select.form-control {
 .input-group-addon {
     border: none;
 }
-/*select#filterlocationdropdown::after {
-    content: "\e313";
-    font-family: 'Material Icons';
-    font-style: normal;
-    font-weight: 400;
-    text-decoration: inherit;
-    position: absolute;
-    font-size: 20px;
-    color: #989898;
-    top: 25%;
-    left: 5%;
-    z-index: 1;
-}*/
-select#selectCategory {
+
+/*select#selectCategory {
 	width: 100%;
 	border: 2px solid #e7e1f5 !important;
 	height: 52px;
-}
+}*/
 
 .col-form-label {
 	font-size: 13px;
@@ -387,6 +375,38 @@ select#selectCategory {
 		}
 		li:last-child {
 			border-bottom: none;
+		}
+	}
+
+	/*@media (max-width: 767px) {
+		display: none;
+	}*/
+}
+
+.searchSort-desktop {
+	.card-title {
+		padding: 0.75rem;
+	    margin: 0;
+	    line-height: 1rem;
+
+	    p {
+	    	margin: 0.70rem 0;
+	    }
+	}
+
+	.sort-btn-group {
+		text-align: right;
+
+		h6, 
+		.btn-default {
+			display: inline-block;
+		}
+
+		.btn-default {
+			height: 36px;
+		    min-width: 120px;
+		    font-size: 14px;
+		    line-height: 40px;
 		}
 	}
 }
