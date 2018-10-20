@@ -97,6 +97,7 @@ $(document).ready(function(){
                     <button type="button" class="btn btn-default" id="condition_desc">Condition</button>
                     <button type="button" class="btn btn-default" id="budget_desc">Budget</button>
                 </div>   
+                <span id="mobilesortopenbtn" style="font-size:30px;cursor:pointer">Sort & Filters</span>
             </div>
             <div class="col-sm-9">
                 <select class="select" id="sortdropdown">

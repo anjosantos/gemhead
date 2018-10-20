@@ -8,19 +8,22 @@
     @include('inc.imports')
 </head>
 <body>
-    @if(isset(Auth::user()->email))
-        @include('inc.nav.navbar-main')
-    @else
-        @include('inc.nav.navbar-landing')
-    @endif
-    
-    @include('inc.modal')
-    <div class="main container mt-4 " style="margin-bottom: 100px;">        
-        <div class="row justify-content-center">
-            @include('inc.messages')
-            @yield('content')
+    @include('inc.mobilesort')
+    <main id="main">
+        @if(isset(Auth::user()->email))
+            @include('inc.nav.navbar-main')
+        @else
+            @include('inc.nav.navbar-landing')
+        @endif
+        
+        @include('inc.modal')
+        <div class="main container mt-4 " style="margin-bottom: 100px;">        
+            <div class="row justify-content-center">
+                @include('inc.messages')
+                @yield('content')
+            </div>
         </div>
-    </div>
+    </main>
 
     @include('inc.imports-end')
 </body>

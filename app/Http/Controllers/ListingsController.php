@@ -45,6 +45,7 @@ class ListingsController extends Controller
         $listings = new Listing;
 
         $listings = $listings->where('status', Config::get('constants.activity_status.ACTIVE'));
+        $mobilesort = true;
 
         if(request()->has('q') && request('q') != ''){
             $que = request('q');
@@ -88,7 +89,8 @@ class ListingsController extends Controller
         return view('app.listing.all')
         ->with('locations', $locations)
         ->with('categories', $categories)
-        ->with('listings', $listings);
+        ->with('listings', $listings)
+        ->with('mobilesort', $mobilesort);
     }
 /**
      * Display all listings.
