@@ -69,7 +69,10 @@ class ListingsController extends Controller
         }
 
         if(request()->has('location') && request('location') != ''){
-            $listings = $listings->where('location_id', request('location'));
+            // $listings = $listings->where('location_id', request('location'));
+            $locationValue = request('location');
+            $locationValueSplit = explode(',', $locationValue);
+            $listings = $listings->whereIn('location_id', $locationValueSplit);
         }
 
         if(request()->has('sort') && request('sort') != ''){
@@ -81,9 +84,10 @@ class ListingsController extends Controller
 
         if(request()->has('condition') && request('condition') != ''){
             $conditionValue = request('condition');
-            $conditionValueSplit = explode(',', $conditionValue);
-            $listings = $listings->whereIn('condition', $conditionValueSplit);
-
+            if($conditionValue != "0"){
+                $conditionValueSplit = explode(',', $conditionValue);
+                $listings = $listings->whereIn('condition', $conditionValueSplit);
+            }
         }
 
         

@@ -72,10 +72,32 @@ $(document).ready(function(){
         @endif
     });
     
-    //SELECT2 FOR LOCATION
-    $('.city').select2({
+    //LOCATION LOGIC
+    $('#city').select2({
         placeholder: "Pick a City...",
-        allowClear: true
+        allowClear: true,
+        multiple:true
+    });
+    if(searchParams.has('location')){
+        $("#locationhidden").val("{{request('location')}}");
+        var locationValueSplit = "{{request('location')}}".split(",");
+        $('#city').val(locationValueSplit).select2();
+    }
+    $('#city').change(function(e){
+        var selected = $('#city').val();
+        if(selected.length > 0){
+            @if(empty($category) == 0)
+                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort'), 'location' => '']); ?>"+selected;
+            @else
+                location.href = "<?php echo route('listing.all', ['q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort'), 'location' => '']); ?>"+selected;
+            @endif    
+        }else{
+            @if(empty($category) == 0)
+                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort')]); ?>";
+            @else
+                location.href = "<?php echo route('listing.all', ['q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort')]); ?>";
+            @endif    
+        }
     });
 
     //CATEGORY LOGIC
