@@ -509,6 +509,34 @@ class ListingsController extends Controller
 
         $conditions = Config::get('constants.conditions');
         
+        $modals = [];
+
+        $modalActivate["id"] = "modalActivateListing";
+        $modalActivate["form"] = "modalActivateListingForm";
+        $modalActivate["primaryBtnId"] = "modalActivateListingBtn";
+        $modalActivate["title"] = "Activate Listing";
+        $modalActivate["body"] = "Do you wish to Activate this Listing?";
+        $modalActivate["primaryBtn"] = "Activate";
+        $modalActivate["closeBtn"] = "Cancel";
+        array_push($modals, $modalActivate);
+        
+        $modalDeactivate["id"] = "modalDeactivateListing";
+        $modalDeactivate["form"] = "modalDeactivateListingForm";
+        $modalDeactivate["primaryBtnId"] = "modalDeactivateListingBtn";
+        $modalDeactivate["title"] = "Deactivate Listing";
+        $modalDeactivate["body"] = "Do you wish to Deactivate this Listing?";
+        $modalDeactivate["primaryBtn"] = "Deactivate";
+        $modalDeactivate["closeBtn"] = "Cancel";
+        array_push($modals, $modalDeactivate);
+
+        $modalDelete["id"] = "modalDeleteListing";
+        $modalDelete["form"] = "modalDeleteListingForm";
+        $modalDelete["primaryBtnId"] = "modalDeleteListingBtn";
+        $modalDelete["title"] = "Delete Listing";
+        $modalDelete["body"] = "Do you wish to Delete this Listing?";
+        $modalDelete["primaryBtn"] = "Delete";
+        $modalDelete["closeBtn"] = "Cancel";
+        array_push($modals, $modalDelete);
         
         
         if(auth()->user()->id !==$listing->user_id){
@@ -523,7 +551,8 @@ class ListingsController extends Controller
             ->with('provinceshtml', $provinceshtml)
             ->with('cities', $cities)
             ->with('attributeshtml', $attributeshtml)
-            ->with('conditions', $conditions);
+            ->with('conditions', $conditions)
+            ->with('modals', $modals);
     }
 
     /**

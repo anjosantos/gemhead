@@ -312,10 +312,12 @@ class MessagesController extends Controller
         }
         $receiver = User::find($rid);
         $listing = Listing::find($lid);
+        $ifBuyer = $conversation->user_id == $userId;
 
         return view('app.message.conversation')
             ->with('receiver', $receiver)
             ->with('listing', $listing)
+            ->with('ifBuyer', $ifBuyer)
             ->with('messages', $messages);
     }
     public function getMessages(){

@@ -185,7 +185,7 @@ $(document).ready(function(){
                     @foreach($listings as $listing)
                         <div class="col-md-4">
                             <a href="/listing/{{$listing->id}}" class="item">
-                                <div class="card">
+                                <div class="card item">
                                     <div class="item-thumbnail" style="background: url(/storage/images/{{$listing->image}}) center center; background-size: cover;">
                                     </div>
                                     

@@ -35,4 +35,20 @@ class User extends Authenticatable
 
         return strtoupper(substr($first, 0, 1).substr($last, 0, 1));
     }
+
+    public function getFInitialsAttribute(){
+        $fullname = $this->name;
+        $names = explode(" ", $fullname);
+        $first = $names[0];
+
+        return strtoupper(substr($first, 0, 1));
+    }
+
+    public function getLInitialsAttribute(){
+        $fullname = $this->name;
+        $names = explode(" ", $fullname);
+        $last = end($names);
+
+        return strtoupper(substr($last, 0, 1));
+    }
 }
