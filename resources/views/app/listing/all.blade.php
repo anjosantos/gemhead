@@ -50,7 +50,27 @@ $(document).ready(function(){
     if(searchParams.has('sort')){
         let paramSort = searchParams.get('sort')
         $('#sortdropdown').val(paramSort);
+        
+        if(paramSort == "budget_desc"){
+            $("#budget_desc").addClass("active");
+        }else if(paramSort == "condition_desc"){
+            $("#condition_desc").addClass("active");
+        }else{
+            $("#latest_desc").addClass("active");
+        }
+    }else{
+        $("#latest_desc").addClass("active");
+
     }
+    $(".sort-btn-group > .btn").click(function(){
+        $(".sort-btn-group > .btn").removeClass("active");
+        $(this).addClass("active");
+        if($(this).attr('id') == "latest_desc"){
+            location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location')]); ?>";
+        }else{
+            location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => '']); ?>"+$(this).attr('id');
+        }
+    });
     $('#filterlocationdropdown').change(function(e){
         console.log(e);
         var selected = e.target.value;
@@ -77,6 +97,7 @@ $(document).ready(function(){
             location.href = "/listing/category/"+selected
         }
     });
+    
     
 });
 </script>
@@ -174,7 +195,7 @@ $(document).ready(function(){
                                     </div>
                                 </div>
                                 <div class="col sort-btn-group">
-                                    <div class="card-title">
+                                    <div class="card-title sort-btn-group">
                                         <h6>Sort by: </h6>
                                         <button type="button" class="btn btn-default" id="latest_desc">Latest</button>
                                         <button type="button" class="btn btn-default" id="budget_desc">Budget</button>
