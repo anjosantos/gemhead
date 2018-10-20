@@ -35,7 +35,6 @@ class ListingsController extends Controller
     {
         $userId = Auth::id();
         $categories = Category::pluck('subname', 'id');
-        $categories = Category::get();
         $locations = Location::pluck('city', 'id');
         $alllocations = Location::orderBy('country', 'ASC')->
             orderBy('province', 'ASC')->

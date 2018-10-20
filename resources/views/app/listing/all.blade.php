@@ -64,10 +64,18 @@ $(document).ready(function(){
         let paramLoc = searchParams.get('location')
         $('#filterlocationdropdown').val(paramLoc);
     }
-
+    
     $('.city').select2({
         placeholder: "Pick a City...",
         allowClear: true
+    });
+    $('#selectCategory').change(function(e){
+        var selected = e.target.value;
+        if(selected==""){
+            location.href = "/listing/all"
+        }else{
+            location.href = "/listing/category/"+selected
+        }
     });
     
 });
