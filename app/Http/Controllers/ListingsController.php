@@ -82,6 +82,7 @@ class ListingsController extends Controller
         //$slice = array_slice($listings->get()->toArray(), $paginate * ($page - 1), $paginate);
         //$listings = new Paginator($slice , $paginate);
 
+        $count = $listings->count();
         $listings = $listings->paginate(9)->appends([
             'location' => request('location'),
             'category' => request('category'),
@@ -94,6 +95,7 @@ class ListingsController extends Controller
         ->with('alllocations', $alllocations)
         ->with('categories', $categories)
         ->with('listings', $listings)
+        ->with('count', $count)
         ->with('mobilesort', $mobilesort);
     }
 /**
@@ -173,7 +175,7 @@ class ListingsController extends Controller
         //$listings = new Paginator($slice , $paginate);
 
         
-
+        $count = $listings->count();
         $listings = $listings->paginate(9)->appends($requests);
 
         return view('app.listing.all')
@@ -182,6 +184,7 @@ class ListingsController extends Controller
         ->with('category', $category)
         ->with('alllocations', $alllocations)
         ->with('listings', $listings)
+        ->with('count', $count)
         ->with('mobilesort', $mobilesort);
     }
 

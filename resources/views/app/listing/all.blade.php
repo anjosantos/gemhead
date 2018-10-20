@@ -38,18 +38,10 @@ $(document).ready(function(){
         location.href = redirection+newfilters;
         // alert(redirection);
     });
-    $('#sortdropdown').change(function(e){
-        console.log(e);
-        var selected = e.target.value;
-        if(selected == ""){
-            location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location')]); ?>"+advancefilters;
-        }else{
-            location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'sort' => '']); ?>"+selected+advancefilters;
-        }
-    });
+
+    //SORT LOGIC
     if(searchParams.has('sort')){
         let paramSort = searchParams.get('sort')
-        $('#sortdropdown').val(paramSort);
         
         if(paramSort == "budget_desc"){
             $("#budget_desc").addClass("active");
@@ -79,24 +71,14 @@ $(document).ready(function(){
                 }
         @endif
     });
-    $('#filterlocationdropdown').change(function(e){
-        console.log(e);
-        var selected = e.target.value;
-        if(selected == ""){
-            location.href = "<?php echo route(empty($category) == 0 ? 'listing.category' : 'listing.all', ['cid' => request('cid'), 'q' => request('q'), 'sort' => request('sort')]); ?>"+advancefilters;
-        }else{
-            location.href = "<?php echo route(empty($category) == 0 ? 'listing.category' : 'listing.all', ['cid' => request('cid'), 'q' => request('q'), 'sort' => request('sort'), 'location' => '']); ?>"+selected+advancefilters;
-        }
-    });
-    if(searchParams.has('location')){
-        let paramLoc = searchParams.get('location')
-        $('#filterlocationdropdown').val(paramLoc);
-    }
     
+    //SELECT2 FOR LOCATION
     $('.city').select2({
         placeholder: "Pick a City...",
         allowClear: true
     });
+
+    //CATEGORY LOGIC
     $('#selectCategory').change(function(e){
         var selected = e.target.value;
         if(selected==""){
@@ -199,7 +181,7 @@ $(document).ready(function(){
                             <div class="row">
                                 <div class="col">
                                     <div class="card-title">
-                                        <p><strong>48 results</strong> for "search_keyword"</p>
+                                        <p><strong>{{$count}} results</strong>@if(empty(request('q')) == 0) for "{{request('q')}}"@endif</p>
                                     </div>
                                 </div>
                                 <div class="col sort-btn-group">
