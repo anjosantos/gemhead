@@ -79,6 +79,13 @@ h6, .h6 {
 }
 
 /*---------- BUTTONS ----------*/
+.btn {
+	height: 50px;
+    min-width: 140px;
+    font-size: 16px;
+    line-height: 50px;
+    padding: 0 20px;
+}
 .btn-primary {
 	background: #ff8239; 
 	height: 50px;
@@ -234,7 +241,8 @@ select.form-control {
 	height: 50px !important;
 }
 
-.select2-container .select2-selection--single {
+.select2-container .select2-selection--single,
+.select2-selection--multiple {
 	height: 50px !important;
 	border: 1px solid #e7e1f5 !important;
 }
@@ -246,6 +254,14 @@ select.form-control {
 }
 .select2-container--default .select2-selection--single .select2-selection__placeholder {
 	color: #d0c9e0 !important;
+}
+
+.select2-selection__choice {
+	background-color: $very-light-purple !important;
+    border: 1px solid $light-purple !important;
+}
+.select2-selection__choice__remove {
+	color: $light-purple !important;
 }
 
 .form-control {

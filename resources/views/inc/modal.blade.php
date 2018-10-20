@@ -23,7 +23,7 @@
 			<input type="hidden" id="{{$modal["form"]}}"/>
 			<div class="modal-footer">
 				<button type="button" class="btn btn-secondary" data-dismiss="modal">{{$modal["closeBtn"]}}</button>
-				<button type="button" class="btn btn-primary" id="{{$modal["primaryBtnId"]}}">{{$modal["primaryBtn"]}}</button>
+				<button type="button" class="btn btn-primary no-boxshadow" id="{{$modal["primaryBtnId"]}}">{{$modal["primaryBtn"]}}</button>
 			</div>
 			</div>
 		</div>
