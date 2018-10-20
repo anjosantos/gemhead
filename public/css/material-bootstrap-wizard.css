@@ -592,10 +592,10 @@ select.form-control {
   .footer .heart {
     color: #FF3B30; }
 
-.withripple {
+  .wizard-container .withripple {
   position: relative; }
 
-.ripple-container {
+  .wizard-container .ripple-container {
   position: absolute;
   top: 0;
   left: 0;
@@ -608,7 +608,7 @@ select.form-control {
   .disabled .ripple-container {
     display: none; }
 
-.ripple {
+  .wizard-container .ripple {
   position: absolute;
   width: 20px;
   height: 20px;
@@ -622,11 +622,11 @@ select.form-control {
   opacity: 0;
   pointer-events: none; }
 
-.ripple.ripple-on {
+  .wizard-container .ripple.ripple-on {
   transition: opacity 0.15s ease-in 0s, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
   opacity: 0.1; }
 
-.ripple.ripple-out {
+  .wizard-container .ripple.ripple-out {
   transition: opacity 0.1s linear 0s !important;
   opacity: 0; }
 
