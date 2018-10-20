@@ -65,19 +65,27 @@ $(document).ready(function(){
     $(".sort-btn-group > .btn").click(function(){
         $(".sort-btn-group > .btn").removeClass("active");
         $(this).addClass("active");
-        if($(this).attr('id') == "latest_desc"){
-            location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location')]); ?>";
-        }else{
-            location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => '']); ?>"+$(this).attr('id');
-        }
+        @if(empty($category) == 0)
+            if($(this).attr('id') == "latest_desc"){
+                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location')]); ?>";
+            }else{
+                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'sort' => '']); ?>"+$(this).attr('id');
+            }
+            @else
+                if($(this).attr('id') == "latest_desc"){
+                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location')]); ?>";
+                }else{
+                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => '']); ?>"+$(this).attr('id');
+                }
+        @endif
     });
     $('#filterlocationdropdown').change(function(e){
         console.log(e);
         var selected = e.target.value;
         if(selected == ""){
-            location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'sort' => request('sort')]); ?>"+advancefilters;
+            location.href = "<?php echo route(empty($category) == 0 ? 'listing.category' : 'listing.all', ['cid' => request('cid'), 'q' => request('q'), 'sort' => request('sort')]); ?>"+advancefilters;
         }else{
-            location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'sort' => request('sort'), 'location' => '']); ?>"+selected+advancefilters;
+            location.href = "<?php echo route(empty($category) == 0 ? 'listing.category' : 'listing.all', ['cid' => request('cid'), 'q' => request('q'), 'sort' => request('sort'), 'location' => '']); ?>"+selected+advancefilters;
         }
     });
     if(searchParams.has('location')){
