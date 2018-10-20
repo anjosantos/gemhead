@@ -64,6 +64,11 @@ $(document).ready(function(){
         let paramLoc = searchParams.get('location')
         $('#filterlocationdropdown').val(paramLoc);
     }
+
+    $('.city').select2({
+        placeholder: "Pick a City...",
+        allowClear: true
+    });
     
 });
 </script>
@@ -76,10 +81,14 @@ $(document).ready(function(){
             <div class="col-sm-3 searchFilters-desktop">
                 <div class="card card-body card-nohover mb-3">
                     <h6 class="mb-3">Categories</h6>
-                    {{Form::select('filterlocationdropdown', $locations, null, ['id' => 'selectCategory','placeholder' => 'All Categories'])}}
+                    {{Form::select('filtercategoriesdropdwn', $categories, $category->id, ['id' => 'selectCategory','placeholder' => 'All Categories'])}}
                     <hr>
                     <h6 class="mb-3">Meetup Locations</h6>
-                    {{Form::select('filterlocationdropdown', $locations, null, ['id' => 'filterlocationdropdown','placeholder' => 'All Location'])}}
+                        <select name="cities[]" class="form-control city" id="city" name="city" multiple="multiple">
+                            @foreach($locations as $location)
+                                <option value="{{$location->id}}">{{$location->city}}</option>
+                            @endforeach
+                        </select>
                     <hr>
                     <h6 class="mb-3">Condition</h6>
                     <ul class="list-unstyled">

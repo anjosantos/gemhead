@@ -102,8 +102,11 @@ class ListingsController extends Controller
         $cid = Route::input('cid');
         $category = Category::find($cid);
         $userId = Auth::id();
-        $categories = Category::pluck('name', 'id');
-        $locations = Location::pluck('city', 'id');
+        $categories = Category::pluck('subname', 'id');
+        $locations = Location::orderBy('country', 'ASC')->
+            orderBy('province', 'ASC')->
+            orderBy('city', 'ASC')->
+            get();
         $descOrAsc = '';
         
         $page = Input::get('page', 1);
@@ -170,6 +173,7 @@ class ListingsController extends Controller
 
         return view('app.listing.category')
         ->with('cid', $cid)
+        ->with('categories', $categories)
         ->with('category', $category)
         ->with('locations', $locations)
         ->with('listings', $listings);
