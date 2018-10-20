@@ -12,12 +12,10 @@
         $(document).ready(function(){
             $("#mobilesortopenbtn").click(function(){
                 $("#mobilesortsidenav").css("width", "280px");
-                $("#main").css("margin-right", "280px");
                 $("#bgoverlay").show();
             });
             $("#mobilesortclosebtn").click(function(){
                 $("#mobilesortsidenav").css("width", "0px");
-                $("#main").css("margin-right", "0px");
                 $("#bgoverlay").hide();
             });
             $("#bgoverlay").click(function(){
