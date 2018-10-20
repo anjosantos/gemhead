@@ -5,26 +5,22 @@
 <div class="container page-settings">
     <div class="row justify-content-center">
         <div class="col-sm-4">
-            <div class=" card card-nohover mb-3">
-                <div class="card-body">
-                    <img class="w-100 mb-3" src="/storage/images/{{$listing->image}}">
-                    <h5>{{$listing->title}}</h5>
-                </div>
-                <div><hr class="m-0"></div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col mb-3">
-                            <h6>Condition:</h6>
-                            <p class="card-text">{{Config::get('constants.conditions.'.($listing->condition))}}</p>
+            <div class=" card card-nohover convo-item">
+                <div class="row m-0">
+                    <div class="item-thumbnail" style="background: url(/storage/images/{{$listing->image}}) center center; background-size: cover;">
+                    </div>
+                    <div class="card-body">
+                        <h6>Interested Buyer:</h6>
+                        <p>{{$listing->user->initials}} ({{$listing->user->finitials}}......{{$listing->user->linitials}}@g...l.com)</p>
+                        <div id="numbercard" style="display:none;">
+                            <hr class="hr-dashed">
+                            <h6>Contact Number:</h6>
+                            <p class="card-text">{{$listing->user->number}}</p>
                         </div>
-                        <div class="col mb-3">
-                            <h6>Budget:</h6>
-                            <p class="card-text">{{$listing->budget}}</p>
-                        </div>
-                        <div class="w-100"></div>
-                        <div id="attributes">  
-                            {!!$attributeshtml!!}
-                        </div>
+                    </div>
+                    <hr class="m-0">
+                    <div class="text-center bottomBtn">
+                        <a href="{{ URL::previous() }}" class="btn btn-white"><i class="material-icons">arrow_back</i> Back</a>
                     </div>
                 </div>
             </div>

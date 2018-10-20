@@ -23,7 +23,7 @@
                                 <div class="item-image">
                                     <div class="wrapper">
                                         <div class="item-buttons">
-                                            <button onclick="location.href='/listing/{{$listing->id}}/edit';" class="btn-edit"><i class="material-icons">edit</i></button>
+                                            <button onclick="location.href='/listing/{{$listing->id}}/edit';" class="btn-edit" data-toggle="tooltip" data-placement="bottom" title="Edit"><i class="material-icons">edit</i></button>
 
                                             @if($listing->status == "inactive")
                                                 {!! Form::open(['url' => '/listing/activate/'.$listing->id, 'method' => 'GET', 'id' => 'formActivateListing'.$listing->id]) !!}

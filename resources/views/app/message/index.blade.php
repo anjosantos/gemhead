@@ -85,24 +85,25 @@
             <!-- Tab panes -->
             <div class="tab-content">
                 <div role="tabpanel" class="tab-pane fade active show" id="guests">
+                    @if(empty($message))
+                        <div class="emptyState text-center">
+                            <i class="material-icons">mail</i>
+                            <h4>You don't have any messages yet.</h4>
+                        </div>
+                    @endif
                     <div id="guestmessages">
                         @foreach($messagesFromGuests as $message)
 
                             <div class="card convos mb-3">
                                 <div class="row m-0">
-                                    <div class="col-3 no-padding">
-                                        <img class="img-fluid" src="/storage/images/{{$message->listing->image}}" alt="{{$message->listing->title}}">
+                                    <div class="item-thumbnail" style="background: url(/storage/images/{{$message->listing->image}}) center center; background-size: cover;">
                                     </div>
-                                    <div class="card-body col-9">
-                                        <div class="row">
-                                            <div class="col">
-                                                <h5>{{$message->listing->title}} ({{$message->contact}})</h5> 
-                                                <p>{{$message->message}}</p>
-                                                <!-- PUT CONVO/MESSAGE -->
-                                            </div>
-                                            <div class="date">
-                                                <span>{{$message->created_at}}</span>
-                                            </div>
+                                    <div class="col-9 card-body">
+                                        <h6>{{$message->listing->title}}</h6>
+                                        <h5>{{$message->contact}}</h5> 
+                                        <p>{{$message->message}}</p>
+                                        <div class="date">
+                                            <span>{{$message->created_at}}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -114,22 +115,28 @@
                 </div>
 
                 <div role="tabpanel" class="tab-pane fade" id="conversations">
+                    @if(empty($convos))
+                        <div class="emptyState text-center">
+                            <i class="material-icons">mail</i>
+                            <h4>You don't have any messages yet.</h4>
+                        </div>
+                    @endif
                     @foreach($convos as $convo)
                         <div id="card_{{$convo->listener->id}}_{{$convo->listing_id}}" class="card convos mb-3">
                             <a href="/message/conversation/{{$convo->listener->id}}/{{ $convo->listing_id }}">
                                 <div class="row m-0">
-                                    <div class="col-3 no-padding">
-                                        <img class="img-fluid" src="/storage/images/{{$convo->listing->image}}" alt="{{$convo->listing->title}}">
+                                    <div class="item-thumbnail" style="background: url(/storage/images/{{$convo->listing->image}}) center center; background-size: cover;">
                                     </div>
                                     <div class="col-9 card-body">
-                                        <h5>{{$convo->listing->title}}
+                                        <h6>{{$convo->listing->title}}</h6>
+                                        <h5>{{$convo->listener->name}}
                                             @if($convo->count>0)
                                                 <span id="badge_{{$convo->listener->id}}_{{$convo->listing_id}}" class="badge badge-danger">
                                                     {{$convo->count}}
                                                 </span>
                                             @endif
                                         </h5>
-                                        <p>{{$convo->listener->name}}</p>
+                                        <!-- <p>{{$convo->listener->name}}</p> -->
                                         <div class="date">
                                             <p>{{$convo->listener->updated_at}}</p>
                                         </div>
@@ -142,7 +149,6 @@
                     @endforeach
                 </div>
             </div>
-            <hr>
         </div>
     </div>
 

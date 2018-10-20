@@ -64,50 +64,24 @@
 
 <div class="container ">
     <div class="row justify-content-center">
-        <div class="col-sm-4">
-            <div class=" card card-body card-nohover">
-                <img style="width:100%" src="/storage/images/{{$listing->image}}">
+        <div class="col-md-9">
+            <div class="card card-nohover card-body card-light mb-3">
+                <p class="m-0">Someone is looking for this item, send them a message to know that you're selling this :)</p>
             </div>
-            
         </div>
-
-        <div class="col-sm-5">
-            <div class="card card-nohover item-show">
+    </div>
+    <div class="row justify-content-center">
+        <div class="col-md-5 order-md-5">
+            <div class="card card-nohover item-show mb-3">
                 <div class="card-body">
-                    <h3>{{$listing->title}}</h3>
+                    <h5>Looking for: {{$listing->title}}</h5>
                     <p class="lead">{{$listing->category->name}}</p>
                 </div>
-                <div>
-                    <hr class="m-0">
-                    <div class="row">
-                        @if(isset(Auth::user()->email) && Auth::user()->id == $listing->user_id)
-                            <div class="col">
-                                <a href="/listing/{{$listing->id}}/edit" class="btn btn-white no-boxshadow"><i class="material-icons">edit</i> Edit Details</a>
-                            </div>
-                        @else
-                            @if(isset(Auth::user()->email))
-                                <div class="col no-paddingright">
-                                    <a href="#" id="shownumberbtn" class="btn btn-white no-boxshadow"><i class="material-icons">call</i> Show Number</a>
-                                </div>
-                                <div class="col no-paddingleft">
-                                    <a href="/message/sendmessage/{{$listing->user_id}}/{{$listing->id}}" class="btn btn-primary no-boxshadow">Message</a>
-                                </div>
-                            @else
-                                <div class="col">
-                                    <a href="/message/sendmessage/guest/{{$listing->user_id}}/{{$listing->id}}" class="btn btn-primary no-boxshadow">Message</a>
-                                </div>
-                            @endif
-                        @endif
-                    </div>
-                    <hr class="m-0">
-                </div>
+                <hr class="m-0">
                 <div class="card-body">
                     <div class="card-text">
                         <div class="row">
-                            <div class="col mb-3" id="numbercard"style="display:none;">
-                                <h6>Contact Number:</h4>
-                                <p class="card-text">{{$listing->user->number}}</p>
-                            </div>
+                            
                             <div class="w-100"></div>
                             <div class="col mb-3">
                                 <h6>Condition:</h6>
@@ -136,6 +110,42 @@
                 </div>
             </div>
         </div>
+
+        <div class="col-md-4 order-md-4">
+            <div class=" card card-nohover convo-item mb-3">
+                <div class="row m-0">
+                    <div class="item-thumbnail" style="background: url(/storage/images/{{$listing->image}}) center center; background-size: cover;">
+                    </div>
+                    <div class="card-body">
+                        <h6>Interested Buyer:</h6>
+                        <p>{{$listing->user->initials}} ({{$listing->user->finitials}}...{{$listing->user->linitials}}...@gmail.com)</p>
+                        <div id="numbercard" style="display:none;">
+                            <hr class="hr-dashed">
+                            <h6>Contact Number:</h6>
+                            <p class="card-text">{{$listing->user->number}}</p>
+                        </div>
+                    </div>
+                    <div class="text-center bottomBtn">
+                        <hr class="m-0">
+                        @if(isset(Auth::user()->email) && Auth::user()->id == $listing->user_id)
+                            <div class="col">
+                                <a href="/listing/{{$listing->id}}/edit" class="btn btn-white no-boxshadow"><i class="material-icons">edit</i> Edit Details</a>
+                            </div>
+                        @else
+                            @if(isset(Auth::user()->email))
+                                <a href="#" id="shownumberbtn" class="btn btn-white no-boxshadow"><i class="material-icons">call</i> Show Number</a>
+                                <a href="/message/sendmessage/{{$listing->user_id}}/{{$listing->id}}" class="btn btn-primary no-boxshadow">Message</a>
+                            @else
+                                <a href="/message/sendmessage/guest/{{$listing->user_id}}/{{$listing->id}}" class="btn btn-primary no-boxshadow">Message</a>
+                            @endif
+                        @endif
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        
     </div>
 </div>
 @endsection

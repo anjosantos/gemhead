@@ -28,27 +28,25 @@ $(document).ready(function(){
 
 <div class="container ">
     <div class="row justify-content-center">
-        <div class="col-sm-4">
-            <div class=" card card-nohover convo-item">
-                <div class="card-body">
-                    <div class="card-img">
-                        <img class="img-fluid mb-3" src="/storage/images/{{$listing->image}}">
+        <div class="col-md-4">
+            <div class=" card card-nohover convo-item mb-3">
+                <div class="row m-0">
+                    <div class="item-thumbnail" style="background: url(/storage/images/{{$listing->image}}) center center; background-size: cover;">
                     </div>
-                    <div class="card-text">
+                    <div class="card-body">
                         <h5><a href="/listing/{{$listing->id}}" target="_blank">{{$listing->title}} <i class="material-icons">open_in_new</i></a></h5>
-                        <p>{{$receiver->name}}</p>
+                        <hr class="hr-dashed">
+                        <h6>Interested {{ $ifBuyer ? "Buyer" : "Seller" }} :</h6>
+                        <p>{{$receiver->name}} ({{$receiver->email}})</p>
+                    </div>
+                    <hr class="m-0">
+                    <div class="text-center bottomBtn">
+                        <a href="{{ URL::previous() }}" class="btn btn-white"><i class="material-icons">arrow_back</i> Back</a>
                     </div>
                 </div>
-                <hr class="m-0">
-                <div class="row">
-                    <div class="col text-center" id="backBtn">
-                        <a href="{{ URL::previous() }}" class="btn-white"><i class="material-icons">arrow_back</i> Back</a>
-                    </div>
-                </div>
-                
             </div>
-            
         </div>
+
         <div class="col-md-6">
             <div class="card card-nohover">
                 <div class="convo-message">
