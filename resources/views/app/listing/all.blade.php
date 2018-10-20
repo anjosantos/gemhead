@@ -149,8 +149,3 @@ $(document).ready(function(){
 
 
 @endsection
-
-@section('sidebar')
-    @parent
-    <p>This is appended to sidebar</p>
-@endsection

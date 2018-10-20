@@ -64,3 +64,10 @@
   -o-appearance: $appear;
   appearance: $appear;
 }
+
+@mixin user-select($user-select) {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
