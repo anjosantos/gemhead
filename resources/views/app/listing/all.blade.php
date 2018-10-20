@@ -59,15 +59,15 @@ $(document).ready(function(){
         $(this).addClass("active");
         @if(empty($category) == 0)
             if($(this).attr('id') == "latest_desc"){
-                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location')]); ?>";
+                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'condition' => request('condition')]); ?>";
             }else{
-                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'sort' => '']); ?>"+$(this).attr('id');
+                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'condition' => request('condition'), 'sort' => '']); ?>"+$(this).attr('id');
             }
             @else
                 if($(this).attr('id') == "latest_desc"){
-                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location')]); ?>";
+                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'condition' => request('condition')]); ?>";
                 }else{
-                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => '']); ?>"+$(this).attr('id');
+                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'condition' => request('condition'), 'sort' => '']); ?>"+$(this).attr('id');
                 }
         @endif
     });
