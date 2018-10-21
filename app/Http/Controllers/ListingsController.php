@@ -148,10 +148,13 @@ class ListingsController extends Controller
         foreach ($attributes as $attribute) {
             if(request()->has(strtolower(str_replace(' ', '_', $attribute->name)))){
                 $choice = request(strtolower(str_replace(' ', '_', $attribute->name)));
-                $requests[strtolower(str_replace(' ', '_', $attribute->name))] = $choice;
-                $listings = $listings->whereHas('attributelistings', function ($query) use ($choice) {
-                    $query->where('choice', '=', $choice);
-                });
+                if($choice != ""){
+                    $choiceValueSplit = explode(',', $choice);
+                    $requests[strtolower(str_replace(' ', '_', $attribute->name))] = $choice;
+                    $listings = $listings->whereHas('attributelistings', function ($query) use ($choiceValueSplit) {
+                        $query->whereIn('choice', $choiceValueSplit);
+                    });
+                }
             }
         }
         $listings = $listings->where([

@@ -3,37 +3,38 @@
 @section('content')
 <script>
 $(document).ready(function(){
-    var advancefilters = "";
     let searchParams = new URLSearchParams(window.location.search);
-
-    $('.advancefilter').each(function(e){
+    //ADVANCE FILTER LOGIC
+    var advancefilters = "";
+    $('.ul_advancefilter').each(function(e){
         if(searchParams.has(this.id)){
             let param = searchParams.get(this.id);
-            $('#'+this.id).val(param);
-            advancefilters = advancefilters + "&"+this.id+"="+param;
-            $('#searchparams').append('<input id="'+this.id+'hidden" name="'+this.id+'" type="hidden" value="'+param+'"></input>');
+            if(param!=""){
+                advancefilters = advancefilters +'&'+this.id+'='+param;
+            }
+            choices = param.split(",");
+            for(x = 0; x< choices.length; x++){
+                let choice = choices[x].replace(/ /g,"_").toLowerCase();
+                $(".chk_"+this.id+"_"+choice).prop('checked', true);
+            }
         }
     });
     $('.advancefilter').change(function(e){
-        console.log(e);
-        var selected = e.target.value;
-        var selectedid = e.target.id;
-
-        var redirection = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'sort' => request('sort'), 'location' => request('location')]); ?>";
-
+        var redirection = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'sort' => request('sort'), 'location' => request('location'), 'condition' => request('condition')]); ?>";
         var newfilters = "";
-        $('.advancefilter').each(function(e){
-            var advfilid = this.id;
-            if(searchParams.has(advfilid)){
-                if(selectedid != advfilid){
-                    let param = searchParams.get(advfilid);
-                    newfilters = newfilters +'&'+advfilid+'='+param;
-                }
-            }
-        });
 
-        if(selected != "")
-            var redirection = redirection +'&'+selectedid+'='+selected;
+        $('.ul_advancefilter').each(function(e){
+            var chkArray = [];
+            /* look for all checkboes that have a class 'chk' attached to it and check if it was checked */
+            $("#chk_"+this.id+":checked").each(function() {
+                chkArray.push($(this).val());
+            });
+            /* we join the array separated by the comma */
+            var selected;
+            selected = chkArray.join(',');
+            if(selected != "")
+                newfilters = newfilters +'&'+this.id+'='+selected;
+        });
 
         location.href = redirection+newfilters;
         // alert(redirection);
@@ -59,16 +60,16 @@ $(document).ready(function(){
         $(this).addClass("active");
         @if(empty($category) == 0)
             if($(this).attr('id') == "latest_desc"){
-                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'condition' => request('condition')]); ?>";
+                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'condition' => request('condition')]); ?>"+advancefilters;
             }else{
-                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'condition' => request('condition'), 'sort' => '']); ?>"+$(this).attr('id');
+                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'condition' => request('condition'), 'sort' => '']); ?>"+$(this).attr('id')+advancefilters;
             }
-            @else
-                if($(this).attr('id') == "latest_desc"){
-                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'condition' => request('condition')]); ?>";
-                }else{
-                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'condition' => request('condition'), 'sort' => '']); ?>"+$(this).attr('id');
-                }
+        @else
+            if($(this).attr('id') == "latest_desc"){
+                location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'condition' => request('condition')]); ?>";
+            }else{
+                location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'condition' => request('condition'), 'sort' => '']); ?>"+$(this).attr('id');
+            }
         @endif
     });
     
@@ -156,6 +157,8 @@ $(document).ready(function(){
         }
 
     });
+
+
 });
 </script>
 
@@ -193,11 +196,11 @@ $(document).ready(function(){
                     @foreach($category->attributes as $attribute)
                         @if($attribute->type == Config::get('constants.attribute_types.OPTIONS'))
                             <h6 class="mb-3">{{$attribute->name}}</h6>
-                            <ul class="list-unstyled">
+                            <ul class="list-unstyled ul_advancefilter" id="{{strtolower(str_replace(' ', '_', $attribute->name))}}">
                                 @foreach($attribute->values as $value)
                                     <li>
                                         <label class="checkContainer">{{$value->value}}
-                                            <input type="checkbox" id="{{strtolower(str_replace(' ', '_', $attribute->name))}}">
+                                            <input type="checkbox" id="chk_{{strtolower(str_replace(' ', '_', $attribute->name))}}" class="advancefilter chk_{{strtolower(str_replace(' ', '_', $attribute->name))}}_{{strtolower(str_replace(' ', '_', $value->value))}}" value="{{strtolower($value->value)}}">
                                             <span class="checkmark"></span>
                                         </label>
                                     </li>
