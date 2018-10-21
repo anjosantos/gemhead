@@ -152,11 +152,14 @@ class ListingsController extends Controller
         //For Attribute Filters
         $attributes = $category->attributes;
         $attributeshtml = '';
+        $attributesvalue_rqt = [];
         foreach ($attributes as $attribute) {
             if(request()->has(strtolower(str_replace(' ', '_', $attribute->name)))){
                 $choice = request(strtolower(str_replace(' ', '_', $attribute->name)));
                 if($choice != ""){
                     $choiceValueSplit = explode(',', $choice);
+                    // array_push($attributesvalue_rqt, [ => $choiceValueSplit]);
+                    $attributesvalue_rqt[strtolower(str_replace(' ', '_', $attribute->name))] = $choiceValueSplit;
                     $requests[strtolower(str_replace(' ', '_', $attribute->name))] = $choice;
                     $listings = $listings->whereHas('attributelistings', function ($query) use ($choiceValueSplit) {
                         $query->whereIn('choice', $choiceValueSplit);
@@ -227,6 +230,7 @@ class ListingsController extends Controller
         ->with('conditions', $conditions)
         ->with('mobilesort', $mobilesort)
         ->with('sortvalue_rqt', $sortvalue_rqt)
+        ->with('attributesvalue_rqt', $attributesvalue_rqt)
         ->with('conditionvalue_rqt', $conditionvalue_rqt);
     }
 

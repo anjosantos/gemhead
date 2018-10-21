@@ -12,11 +12,11 @@ $(document).ready(function(){
             if(param!=""){
                 advancefilters = advancefilters +'&'+this.id+'='+param;
             }
-            choices = param.split(",");
-            for(x = 0; x< choices.length; x++){
-                let choice = choices[x].replace(/ /g,"_").toLowerCase();
-                $(".chk_"+this.id+"_"+choice).prop('checked', true);
-            }
+            // choices = param.split(",");
+            // for(x = 0; x< choices.length; x++){
+            //     let choice = choices[x].replace(/ /g,"_").toLowerCase();
+            //    $(".chk_"+this.id+"_"+choice).prop('checked', true);
+            // }
         }
     });
     $('.advancefilter').change(function(e){
@@ -173,7 +173,7 @@ $(document).ready(function(){
                                 @foreach($attribute->values as $value)
                                     <li>
                                         <label class="checkContainer">{{$value->value}}
-                                            <input type="checkbox" id="chk_{{strtolower(str_replace(' ', '_', $attribute->name))}}" class="advancefilter chk_{{strtolower(str_replace(' ', '_', $attribute->name))}}_{{strtolower(str_replace(' ', '_', $value->value))}}" value="{{strtolower($value->value)}}">
+                                            <input type="checkbox" {{in_array(strtolower($value->value), $attributesvalue_rqt[strtolower(str_replace(' ', '_', $attribute->name))] ?? []) ? ' checked="checked" ' : '' }} id="chk_{{strtolower(str_replace(' ', '_', $attribute->name))}}" class="advancefilter chk_{{strtolower(str_replace(' ', '_', $attribute->name))}}_{{strtolower(str_replace(' ', '_', $value->value))}}" value="{{strtolower($value->value)}}">
                                             <span class="checkmark"></span>
                                         </label>
                                     </li>
