@@ -41,20 +41,6 @@ $(document).ready(function(){
     });
 
     //SORT LOGIC
-    if(searchParams.has('sort')){
-        let paramSort = searchParams.get('sort')
-        
-        if(paramSort == "budget_desc"){
-            $("#budget_desc").addClass("active");
-        }else if(paramSort == "condition_desc"){
-            $("#condition_desc").addClass("active");
-        }else{
-            $("#latest_desc").addClass("active");
-        }
-    }else{
-        $("#latest_desc").addClass("active");
-
-    }
     $(".sort-btn-group > .btn").click(function(){
         $(".sort-btn-group > .btn").removeClass("active");
         $(this).addClass("active");
@@ -190,7 +176,7 @@ $(document).ready(function(){
                     @endforeach
                 </ul>
             </div>
-
+            
             @if(empty($category) == 0)
                 <div class="card card-body card-nohover mb-3">
                     @foreach($category->attributes as $attribute)
@@ -242,8 +228,8 @@ $(document).ready(function(){
                             <div class="col sort-btn-group">
                                 <div class="card-title sort-btn-group">
                                     <h6>Sort by: </h6>
-                                    <button type="button" class="btn btn-default" id="latest_desc">Latest</button>
-                                    <button type="button" class="btn btn-default" id="budget_desc">Budget</button>
+                                    <button type="button" class="btn btn-default {{$sortvalue_rqt == 'latest_desc' ? ' '.Config::get('constants.activity_status.ACTIVE') : ''}}" id="latest_desc">Latest</button>
+                                    <button type="button" class="btn btn-default {{$sortvalue_rqt == 'budget_desc' ? ' '.Config::get('constants.activity_status.ACTIVE') : ''}}" id="budget_desc">Budget</button>
                                 </div>
                                 
                             </div>

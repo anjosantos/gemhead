@@ -75,8 +75,10 @@ class ListingsController extends Controller
             $listings = $listings->whereIn('location_id', $locationValueSplit);
         }
 
+        $sortvalue_rqt = "latest_desc";
         if(request()->has('sort') && request('sort') != ''){
             $sortValue = request('sort');
+            $sortvalue_rqt = $sortValue;
             $sortValueSplit = explode('_', $sortValue);
             $descOrAsc = $sortValueSplit[1];
             $listings = $listings->orderBy($sortValueSplit[0], $descOrAsc);
@@ -109,7 +111,8 @@ class ListingsController extends Controller
         ->with('listings', $listings)
         ->with('count', $count)
         ->with('conditions', $conditions)
-        ->with('mobilesort', $mobilesort);
+        ->with('mobilesort', $mobilesort)
+        ->with('sortvalue_rqt', $sortvalue_rqt);
     }
 /**
      * Display all listings.
@@ -182,8 +185,10 @@ class ListingsController extends Controller
             $listings = $listings->whereIn('location_id', $locationValueSplit);
         }
 
+        $sortvalue_rqt = "latest_desc";
         if(request()->has('sort') && request('sort') != ''){
             $sortValue = request('sort');
+            $sortvalue_rqt = $sortValue;
             $sortValueSplit = explode('_', $sortValue);
             $descOrAsc = $sortValueSplit[1];
             $listings = $listings->orderBy($sortValueSplit[0], $descOrAsc);
@@ -214,7 +219,8 @@ class ListingsController extends Controller
         ->with('listings', $listings)
         ->with('count', $count)
         ->with('conditions', $conditions)
-        ->with('mobilesort', $mobilesort);
+        ->with('mobilesort', $mobilesort)
+        ->with('sortvalue_rqt', $sortvalue_rqt);
     }
 
     /**
