@@ -83,11 +83,14 @@ class ListingsController extends Controller
             $descOrAsc = $sortValueSplit[1];
             $listings = $listings->orderBy($sortValueSplit[0], $descOrAsc);
         }
-
+        
+        
+        $conditionvalue_rqt = [0];
         if(request()->has('condition') && request('condition') != ''){
             $conditionValue = request('condition');
             if($conditionValue != "0"){
                 $conditionValueSplit = explode(',', $conditionValue);
+                $conditionvalue_rqt = $conditionValueSplit;
                 $listings = $listings->whereIn('condition', $conditionValueSplit);
             }
         }
@@ -112,7 +115,8 @@ class ListingsController extends Controller
         ->with('count', $count)
         ->with('conditions', $conditions)
         ->with('mobilesort', $mobilesort)
-        ->with('sortvalue_rqt', $sortvalue_rqt);
+        ->with('sortvalue_rqt', $sortvalue_rqt)
+        ->with('conditionvalue_rqt', $conditionvalue_rqt);
     }
 /**
      * Display all listings.
@@ -194,10 +198,12 @@ class ListingsController extends Controller
             $listings = $listings->orderBy($sortValueSplit[0], $descOrAsc);
         }
 
+        $conditionvalue_rqt = [0];
         if(request()->has('condition') && request('condition') != ''){
             $conditionValue = request('condition');
             if($conditionValue != "0"){
                 $conditionValueSplit = explode(',', $conditionValue);
+                $conditionvalue_rqt = $conditionValueSplit;
                 $listings = $listings->whereIn('condition', $conditionValueSplit);
             }
         }
@@ -220,7 +226,8 @@ class ListingsController extends Controller
         ->with('count', $count)
         ->with('conditions', $conditions)
         ->with('mobilesort', $mobilesort)
-        ->with('sortvalue_rqt', $sortvalue_rqt);
+        ->with('sortvalue_rqt', $sortvalue_rqt)
+        ->with('conditionvalue_rqt', $conditionvalue_rqt);
     }
 
     /**

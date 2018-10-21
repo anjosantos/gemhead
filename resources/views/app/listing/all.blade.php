@@ -98,19 +98,6 @@ $(document).ready(function(){
     });
     
     //CONDITION LOGIC
-    if(searchParams.has('condition')){
-        if("{{request('condition')}}"==""){
-            $("#chk_0").prop('checked', true);
-        }else{
-            $("#conditionhidden").val("{{request('condition')}}");
-            var conditionValueSplit = "{{request('condition')}}".split(",");
-            for(x = 0; x < conditionValueSplit.length; x++){
-                $("#chk_"+conditionValueSplit[x]).prop('checked', true);
-            }
-        }
-    }else{
-        $("#chk_0").prop('checked', true);
-    }
     $('.condition_chkbox').change(function(e){
         var chkArray = [];
         if(e.target.value != 0){
@@ -169,7 +156,7 @@ $(document).ready(function(){
                     @foreach($conditions as $key=>$condition)
                         <li>
                             <label class="checkContainer">{{$condition}}
-                                <input type="checkbox" class="condition_chkbox" value="{{$key}}" name="chk_{{strtolower(str_replace(' ', '', $condition))}}" id="chk_{{$key}}">
+                                <input type="checkbox" {{in_array($key, $conditionvalue_rqt) ? ' checked="checked" ' : '' }} class="condition_chkbox" value="{{$key}}" name="chk_{{strtolower(str_replace(' ', '', $condition))}}" id="chk_{{$key}}">
                                 <span class="checkmark"></span>
                             </label>
                         </li>
