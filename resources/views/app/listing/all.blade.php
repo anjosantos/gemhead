@@ -209,7 +209,7 @@ $(document).ready(function(){
                         <div class="row">
                             <div class="col">
                                 <div class="card-title">
-                                    <p><strong>{{count($response['data'])}} results</strong>@if(empty(request('q')) == 0) for "{{request('q')}}"@endif</p>
+                                    <p><strong>{{$response['total']}} results</strong>@if(empty(request('q')) == 0) for "{{request('q')}}"@endif</p>
                                 </div>
                             </div>
                             <div class="col sort-btn-group">
