@@ -13,6 +13,7 @@ use Config;
 use Illuminate\Support\Facades\Input;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Pagination\Paginator;
+use Union\UnionPaginator;
 
 class ListingsController extends Controller
 {
@@ -50,31 +51,74 @@ class ListingsController extends Controller
         $listings = $listings->where('status', Config::get('constants.activity_status.ACTIVE'));
         $mobilesort = true;
         $conditions = Config::get('constants.conditions');
+        $first = true;
 
         if(request()->has('q') && request('q') != ''){
             $que = request('q');
             $queries = explode(' ', $que);
-            foreach($queries as $query){
-                //$templisting = new Listing;
-                //$temp = $templisting->where('title', 'like', '%'.$query.'%')->orWhere('description', 'like', '%'.$query.'%');
-                //$listings = $listings->union($temp);
-                //$listings = $listings->Where('title', 'like', '%'.$query.'%')->orWhere('description', 'like', '%'.$query.'%');
+            foreach($queries as $q){
+                $templisting = new Listing;
+                if(request()->has('category') && request('category') != ''){
+                    $templisting = $templisting->where('category_id', request('category'));
+                }
+        
+                if(request()->has('location') && request('location') != ''){
+                    // $listings = $listings->where('location_id', request('location'));
+                    $locationValue = request('location');
+                    $locationValueSplit = explode(',', $locationValue);
+                    $templisting = $templisting->whereIn('location_id', $locationValueSplit);
+                }
+                
+                $conditionvalue_rqt = [0];
+                if(request()->has('condition') && request('condition') != ''){
+                    $conditionValue = request('condition');
+                    if($conditionValue != "0"){
+                        $conditionValueSplit = explode(',', $conditionValue);
+                        $conditionvalue_rqt = $conditionValueSplit;
+                        $templisting = $templisting->whereIn('condition', $conditionValueSplit);
+                    }
+                }
+                if($first){
+                    $listings = $templisting->where('status', Config::get('constants.activity_status.ACTIVE'))
+                    ->where(function ($query) use ($q) {
+                        $query->where('title', 'like', '%'.$q.'%')
+                            ->orWhere('description', 'like', '%'.$q.'%');
+                    });
+                    $first = false;
+                }else{
+                    $temp = $templisting->where('status', Config::get('constants.activity_status.ACTIVE'))
+                    ->where(function ($query) use ($q) {
+                        $query->where('title', 'like', '%'.$q.'%')
+                            ->orWhere('description', 'like', '%'.$q.'%');
+                    });
+                    $listings = $listings->union($temp);
+                }
             }
-            $listings = $listings->where('title', 'like', '%'.$que.'%')->orWhere('description', 'like', '%'.$que.'%');
+        }else{
+
+            if(request()->has('category') && request('category') != ''){
+                $listings = $listings->where('category_id', request('category'));
+            }
+    
+            if(request()->has('location') && request('location') != ''){
+                // $listings = $listings->where('location_id', request('location'));
+                $locationValue = request('location');
+                $locationValueSplit = explode(',', $locationValue);
+                $listings = $listings->whereIn('location_id', $locationValueSplit);
+            }
             
+            $conditionvalue_rqt = [0];
+            if(request()->has('condition') && request('condition') != ''){
+                $conditionValue = request('condition');
+                if($conditionValue != "0"){
+                    $conditionValueSplit = explode(',', $conditionValue);
+                    $conditionvalue_rqt = $conditionValueSplit;
+                    $listings = $listings->whereIn('condition', $conditionValueSplit);
+                }
+            }
         }
 
-        if(request()->has('category') && request('category') != ''){
-            $listings = $listings->where('category_id', request('category'));
-        }
-
-        if(request()->has('location') && request('location') != ''){
-            // $listings = $listings->where('location_id', request('location'));
-            $locationValue = request('location');
-            $locationValueSplit = explode(',', $locationValue);
-            $listings = $listings->whereIn('location_id', $locationValueSplit);
-        }
-
+        
         $sortvalue_rqt = "latest_desc";
         if(request()->has('sort') && request('sort') != ''){
             $sortValue = request('sort');
@@ -82,41 +126,39 @@ class ListingsController extends Controller
             $sortValueSplit = explode('_', $sortValue);
             $descOrAsc = $sortValueSplit[1];
             $listings = $listings->orderBy($sortValueSplit[0], $descOrAsc);
+        }else{
+            $listings = $listings->orderBy('created_at', 'desc');
         }
         
-        
-        $conditionvalue_rqt = [0];
-        if(request()->has('condition') && request('condition') != ''){
-            $conditionValue = request('condition');
-            if($conditionValue != "0"){
-                $conditionValueSplit = explode(',', $conditionValue);
-                $conditionvalue_rqt = $conditionValueSplit;
-                $listings = $listings->whereIn('condition', $conditionValueSplit);
-            }
+        $page = 1;
+        if(request()->has('page') && request('page') != ''){
+            $page = request('page');
         }
 
         
-        //$slice = array_slice($listings->get()->toArray(), $paginate * ($page - 1), $paginate);
-        //$listings = new Paginator($slice , $paginate);
-
-        $count = $listings->count();
-        $listings = $listings->paginate(9)->appends([
-            'location' => request('location'),
-            'category' => request('category'),
-            'sort' => request('sort'),
-            'q' => request('q')
-        ]);
+        $paginator = new UnionPaginator();
+        $response = $paginator
+        ->setQuery($listings)
+        ->setCurrentPage($page)
+        ->setPerPage(6)
+        ->getPaginate();
+        $response["pagination"] = $paginator->links(); // html paginator
+        $response["pagination_json"] = $paginator->linksJson(); // Json paginator
+        // return response()->json(
+        //     $response
+        // );
 
         return view('app.listing.all')
         ->with('locations', $locations)
         ->with('alllocations', $alllocations)
         ->with('categories', $categories)
         ->with('listings', $listings)
-        ->with('count', $count)
+        // ->with('count', $count)
         ->with('conditions', $conditions)
         ->with('mobilesort', $mobilesort)
         ->with('sortvalue_rqt', $sortvalue_rqt)
-        ->with('conditionvalue_rqt', $conditionvalue_rqt);
+        ->with('conditionvalue_rqt', $conditionvalue_rqt)
+        ->with('response', $response);
     }
 /**
      * Display all listings.
@@ -149,49 +191,124 @@ class ListingsController extends Controller
             'q' => request('q')
         ];
         
-        //For Attribute Filters
-        $attributes = $category->attributes;
-        $attributeshtml = '';
-        $attributesvalue_rqt = [];
-        foreach ($attributes as $attribute) {
-            if(request()->has(strtolower(str_replace(' ', '_', $attribute->name)))){
-                $choice = request(strtolower(str_replace(' ', '_', $attribute->name)));
-                if($choice != ""){
-                    $choiceValueSplit = explode(',', $choice);
-                    // array_push($attributesvalue_rqt, [ => $choiceValueSplit]);
-                    $attributesvalue_rqt[strtolower(str_replace(' ', '_', $attribute->name))] = $choiceValueSplit;
-                    $requests[strtolower(str_replace(' ', '_', $attribute->name))] = $choice;
-                    $listings = $listings->whereHas('attributelistings', function ($query) use ($choiceValueSplit) {
-                        $query->whereIn('choice', $choiceValueSplit);
-                    });
-                }
-            }
-        }
+        
         $listings = $listings->where([
             ['status', '=',Config::get('constants.activity_status.ACTIVE')],
             ['category_id', '=',$cid]
             ]);
-            
+
+        $first = true;
+
         if(request()->has('q') && request('q') != ''){
             $que = request('q');
             $queries = explode(' ', $que);
-            foreach($queries as $query){
-                //$templisting = new Listing;
-            //$temp = $templisting->where('title', 'like', '%'.$query.'%')->orWhere('description', 'like', '%'.$query.'%');
-            //$listings = $listings->union($temp);
-            //$listings = $listings->Where('title', 'like', '%'.$query.'%')->orWhere('description', 'like', '%'.$query.'%');
+            foreach($queries as $q){
+                $templisting = new Listing;
+
+                //For Attribute Filters
+                $attributes = $category->attributes;
+                $attributeshtml = '';
+                $attributesvalue_rqt = [];
+                foreach ($attributes as $attribute) {
+                    if(request()->has(strtolower(str_replace(' ', '_', $attribute->name)))){
+                        $choice = request(strtolower(str_replace(' ', '_', $attribute->name)));
+                        if($choice != ""){
+                            $choiceValueSplit = explode(',', $choice);
+                            // array_push($attributesvalue_rqt, [ => $choiceValueSplit]);
+                            $attributesvalue_rqt[strtolower(str_replace(' ', '_', $attribute->name))] = $choiceValueSplit;
+                            $requests[strtolower(str_replace(' ', '_', $attribute->name))] = $choice;
+                            $templisting = $templisting->whereHas('attributelistings', function ($query) use ($choiceValueSplit) {
+                                $query->whereIn('choice', $choiceValueSplit);
+                            });
+                            //return $listings->get();
+                        }
+                    }
+                }
+        
+                if(request()->has('location') && request('location') != ''){
+                    // $listings = $listings->where('location_id', request('location'));
+                    $locationValue = request('location');
+                    $locationValueSplit = explode(',', $locationValue);
+                    $templisting = $templisting->whereIn('location_id', $locationValueSplit);
+                }
+        
+        
+                
+                $conditionvalue_rqt = [0];
+                if(request()->has('condition') && request('condition') != ''){
+                    $conditionValue = request('condition');
+                    if($conditionValue != "0"){
+                        $conditionValueSplit = explode(',', $conditionValue);
+                        $conditionvalue_rqt = $conditionValueSplit;
+                        $templisting = $templisting->whereIn('condition', $conditionValueSplit);
+                    }
+                }
+
+                if($first){
+                    $listings = $templisting->where([
+                        ['status', '=',Config::get('constants.activity_status.ACTIVE')],
+                        ['category_id', '=',$cid]
+                        ])
+                        ->where(function ($query) use ($q) {
+                            $query->where('title', 'like', '%'.$q.'%')
+                                ->orWhere('description', 'like', '%'.$q.'%');
+                        });
+                    $first = false;
+                }else{
+                    $temp = $templisting->where([
+                        ['status', '=',Config::get('constants.activity_status.ACTIVE')],
+                        ['category_id', '=',$cid]
+                        ])
+                        ->where(function ($query) use ($q) {
+                            $query->where('title', 'like', '%'.$q.'%')
+                                ->orWhere('description', 'like', '%'.$q.'%');
+                        });
+                    $listings = $listings->union($temp);
+                }
             }
-            $listings = $listings->where('title', 'like', '%'.$que.'%')->orWhere('description', 'like', '%'.$que.'%');
+        }else{
+
+            //For Attribute Filters
+            $attributes = $category->attributes;
+            $attributeshtml = '';
+            $attributesvalue_rqt = [];
+            foreach ($attributes as $attribute) {
+                if(request()->has(strtolower(str_replace(' ', '_', $attribute->name)))){
+                    $choice = request(strtolower(str_replace(' ', '_', $attribute->name)));
+                    if($choice != ""){
+                        $choiceValueSplit = explode(',', $choice);
+                        // array_push($attributesvalue_rqt, [ => $choiceValueSplit]);
+                        $attributesvalue_rqt[strtolower(str_replace(' ', '_', $attribute->name))] = $choiceValueSplit;
+                        $requests[strtolower(str_replace(' ', '_', $attribute->name))] = $choice;
+                        $listings = $listings->whereHas('attributelistings', function ($query) use ($choiceValueSplit) {
+                            $query->whereIn('choice', $choiceValueSplit);
+                        });
+                        //return $listings->get();
+                    }
+                }
+            }
+    
+            if(request()->has('location') && request('location') != ''){
+                // $listings = $listings->where('location_id', request('location'));
+                $locationValue = request('location');
+                $locationValueSplit = explode(',', $locationValue);
+                $listings = $listings->whereIn('location_id', $locationValueSplit);
+            }
+    
+    
             
+            $conditionvalue_rqt = [0];
+            if(request()->has('condition') && request('condition') != ''){
+                $conditionValue = request('condition');
+                if($conditionValue != "0"){
+                    $conditionValueSplit = explode(',', $conditionValue);
+                    $conditionvalue_rqt = $conditionValueSplit;
+                    $listings = $listings->whereIn('condition', $conditionValueSplit);
+                }
+            }
         }
-
-        if(request()->has('location') && request('location') != ''){
-            // $listings = $listings->where('location_id', request('location'));
-            $locationValue = request('location');
-            $locationValueSplit = explode(',', $locationValue);
-            $listings = $listings->whereIn('location_id', $locationValueSplit);
-        }
-
+            
+        
         $sortvalue_rqt = "latest_desc";
         if(request()->has('sort') && request('sort') != ''){
             $sortValue = request('sort');
@@ -199,26 +316,26 @@ class ListingsController extends Controller
             $sortValueSplit = explode('_', $sortValue);
             $descOrAsc = $sortValueSplit[1];
             $listings = $listings->orderBy($sortValueSplit[0], $descOrAsc);
+        }else{
+            $listings = $listings->orderBy('created_at', 'desc');
         }
-
-        $conditionvalue_rqt = [0];
-        if(request()->has('condition') && request('condition') != ''){
-            $conditionValue = request('condition');
-            if($conditionValue != "0"){
-                $conditionValueSplit = explode(',', $conditionValue);
-                $conditionvalue_rqt = $conditionValueSplit;
-                $listings = $listings->whereIn('condition', $conditionValueSplit);
-            }
-        }
-
-
         
-        //$slice = array_slice($listings->get()->toArray(), $paginate * ($page - 1), $paginate);
-        //$listings = new Paginator($slice , $paginate);
+        $page = 1;
+        if(request()->has('page') && request('page') != ''){
+            $page = request('page');
+        }        
 
+        $paginator = new UnionPaginator();
+        $response = $paginator
+        ->setQuery($listings)
+        ->setCurrentPage($page)
+        ->setPerPage(6)
+        ->getPaginate();
+        $response["pagination"] = $paginator->links(); // html paginator
+        $response["pagination_json"] = $paginator->linksJson(); // Json paginator
         
-        $count = $listings->count();
-        $listings = $listings->paginate(9)->appends($requests);
+        // $count = $listings->count();
+        // $listings = $listings->paginate(9)->appends($requests);
 
         return view('app.listing.all')
         ->with('cid', $cid)
@@ -226,12 +343,13 @@ class ListingsController extends Controller
         ->with('category', $category)
         ->with('alllocations', $alllocations)
         ->with('listings', $listings)
-        ->with('count', $count)
+        // ->with('count', $count)
         ->with('conditions', $conditions)
         ->with('mobilesort', $mobilesort)
         ->with('sortvalue_rqt', $sortvalue_rqt)
         ->with('attributesvalue_rqt', $attributesvalue_rqt)
-        ->with('conditionvalue_rqt', $conditionvalue_rqt);
+        ->with('conditionvalue_rqt', $conditionvalue_rqt)
+        ->with('response', $response);
     }
 
     /**

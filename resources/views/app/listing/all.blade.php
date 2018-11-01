@@ -209,7 +209,7 @@ $(document).ready(function(){
                         <div class="row">
                             <div class="col">
                                 <div class="card-title">
-                                    <p><strong>{{$count}} results</strong>@if(empty(request('q')) == 0) for "{{request('q')}}"@endif</p>
+                                    <p><strong>{{count($response['data'])}} results</strong>@if(empty(request('q')) == 0) for "{{request('q')}}"@endif</p>
                                 </div>
                             </div>
                             <div class="col sort-btn-group">
@@ -230,9 +230,9 @@ $(document).ready(function(){
                     <hr> 
                 </div>
             </div>
-            @if(count($listings) > 0)
+            @if(count($response['data']) > 0)
                 <div class="row">
-                    @foreach($listings as $listing)
+                    @foreach($response['data'] as $listing)
                         <div class="col-md-4">
                             <a href="/listing/{{$listing->id}}" class="item">
                                 <div class="card item">
@@ -250,7 +250,7 @@ $(document).ready(function(){
                 </div>
 
                 <div class="row">
-                    {{$listings-> links()}}
+                    {!! $response['pagination'] !!}
                 </div>
             @endif
         </div>
