@@ -86,6 +86,11 @@ h6, .h6 {
 }
 
 /*---------- BUTTONS ----------*/
+button {
+	&:focus {
+		outline: none;
+	}
+}
 .btn {
 	height: 50px;
     min-width: 140px;
@@ -630,6 +635,17 @@ select.form-control {
 
 .navbar {
 	@include transition;
+
+	.nav-link {
+		font-weight: bold;
+
+		&:hover {
+			color: #2fd6bf;
+		}
+	}
+}
+.nav-link {
+	font-weight: bold;
 }
 
 .navbar-nav {
@@ -640,7 +656,7 @@ select.form-control {
 	}
 
 	.divider {
-		background: #443b4e;
+		background: #1a719a;
 	    width: 1px;
 	    margin: 0 20px 0 30px;
 	}
@@ -657,9 +673,9 @@ select.form-control {
 	}
 }
 
-.navbar-dark .navbar-toggler {
+/*.navbar-dark .navbar-toggler {
 	border: none;
-}
+}*/
 
 .nav-item {
 	padding: 0 10px;
@@ -712,24 +728,40 @@ select.form-control {
 	-webkit-box-shadow: none !important;
 	-moz-box-shadow: none !important;
 	box-shadow: none !important;
-	height: 80px;
+	min-height: 80px;
 
 	.nav-link {
 		color: #fff;
 	}
+
+	@media (max-width: 767px) {
+		/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#2a008e+0,26d0ce+100 */
+		background: #2a008e; /* Old browsers */
+		background: -moz-linear-gradient(-45deg, #2a008e 0%, #26d0ce 100%); /* FF3.6-15 */
+		background: -webkit-linear-gradient(-45deg, #2a008e 0%,#26d0ce 100%); /* Chrome10-25,Safari5.1-6 */
+		background: linear-gradient(135deg, #2a008e 0%,#26d0ce 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+		filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#2a008e', endColorstr='#26d0ce',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */
+		min-height: 57px;
+		height: auto;
+		-webkit-box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2);
+		-moz-box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2);
+		box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2);
+	}
 }
+
 .navbar-shrink,
-body.body-login .navbar-home {
+body.body-login .navbar-home,
+.navbar-dashboard {
 	/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#2a008e+0,26d0ce+100 */
 	background: #2a008e; /* Old browsers */
 	background: -moz-linear-gradient(-45deg, #2a008e 0%, #26d0ce 100%); /* FF3.6-15 */
 	background: -webkit-linear-gradient(-45deg, #2a008e 0%,#26d0ce 100%); /* Chrome10-25,Safari5.1-6 */
 	background: linear-gradient(135deg, #2a008e 0%,#26d0ce 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
 	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#2a008e', endColorstr='#26d0ce',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */
-	-webkit-box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2) !important;
-	-moz-box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2) !important;
-	box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2) !important;
-	height: 57px;
+	-webkit-box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2);
+	-moz-box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2);
+	box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2);
+	min-height: 57px;
 
 	.nav-link {
 		color: #fff;
@@ -742,9 +774,33 @@ body.body-login .navbar-home {
 	}
 }
 
-.nav-link {
-	font-weight: bold;
+
+
+@media (max-width: 767px) {
+	.navbar-collapse {
+		border-top: 1px solid #197ba9;
+	    margin-top: 10px;
+	    padding: 10px 0 20px;
+
+	    .ml-auto {
+	    	border-top: 1px solid #197ba9;
+		    padding: 20px 0 0;
+		    margin-top: 15px;
+	    	.nav-item {
+	    		margin-bottom: 10px;
+	    	}
+	    }
+
+	    .nav-item {
+	    	padding: 0;
+	    }
+	    .nav-link {
+	    	padding: 1rem 0;
+	    }
+	}
+
 }
+
 
 /*---------- PAGINATION ---------*/
 .page-item {
