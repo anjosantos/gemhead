@@ -13,7 +13,7 @@ use Config;
 use Illuminate\Support\Facades\Input;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Pagination\Paginator;
-use Union\UnionPaginator;
+use App\Utility\UnionPaginator;
 
 class ListingsController extends Controller
 {
