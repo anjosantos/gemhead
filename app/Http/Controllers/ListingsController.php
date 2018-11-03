@@ -8,6 +8,7 @@ use App\Listing;
 use App\Category;
 use App\Location;
 use App\AttributeListing;
+use App\Log;
 use Auth;
 use Config;
 use Illuminate\Support\Facades\Input;
@@ -500,6 +501,14 @@ class ListingsController extends Controller
                 $attributelisting->save();
             }
         }        
+
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = 'Listing';
+        $log->action = 'Create';
+        $log->description = 'Create Description';
+        $log->save();
 
         return redirect('/listing/'.$listing->id)->with('success','Listing Created')->with('rules',$rules);
     }
