@@ -115,7 +115,8 @@ class UsersController extends Controller
         ]);
         
         $user = User::find($id);
-        if($user->email != $request->input('email')){
+        $ifExisting = User::where('email', '=', $request->input('email'))->get();
+        if($user->email != $request->input('email') && $ifExisting == null){
             $user->email = $request->input('email');
             $user->verified = false;
             $user->email_token = base64_encode($request->input('email'));
@@ -126,7 +127,7 @@ class UsersController extends Controller
             Auth::logout();
             return redirect('/login');
         }else{
-            return redirect()->route('settings.index');
+            return redirect()->route('settings.index')->with('error', 'Error with entered email.');
         }
     }
 
