@@ -27,7 +27,9 @@ class LoginController extends Controller
             'password' => $request->get('password')
         );
 
-        if(Auth::attempt($user_data)){
+        $remember_me = $request->has('remember') ? true : false;
+
+        if(Auth::attempt($user_data, $remember_me)){
             return redirect('/login/successlogin');
         }else{
             return back()->with('error','Wrong Login Credentials');
