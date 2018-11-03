@@ -10562,7 +10562,7 @@ h6,
 }
 
 .btn-default {
-  background: "buttonface";
+  background: #fff;
   height: 50px;
   min-width: 170px;
   font-size: 16px;
@@ -10576,7 +10576,7 @@ h6,
 
 .btn-default:hover,
 .btn-default:active {
-  background: "buttonface" !important;
+  background: #f0eef5 !important;
 }
 
 .btn-white {
