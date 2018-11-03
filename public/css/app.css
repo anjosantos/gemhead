@@ -10529,6 +10529,11 @@ h6,
   padding: 0 20px;
 }
 
+.btn:focus {
+  -webkit-box-shadow: 0 0 0 0.2rem rgba(82, 82, 82, 0.2) !important;
+  box-shadow: 0 0 0 0.2rem rgba(82, 82, 82, 0.2) !important;
+}
+
 .btn-primary {
   background: #ff8239;
   height: 50px;
@@ -10556,17 +10561,6 @@ h6,
   background: #f35e05 !important;
 }
 
-.sort-btn-group > .btn.active {
-  background: #ff8239;
-  font-size: 16px;
-  line-height: 50px;
-  border: none;
-  padding: 0 20px;
-  color: white;
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-}
-
 .btn-default {
   background: "buttonface";
   height: 50px;
@@ -10576,8 +10570,8 @@ h6,
   border: none;
   padding: 0 20px;
   border-radius: 0.25rem;
-  -webkit-box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.02);
-          box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.02);
+  -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
 }
 
 .btn-default:hover,
@@ -10713,6 +10707,7 @@ select {
   color: #24044A;
   -webkit-transition: all 0.2s ease-in-out;
   transition: all 0.2s ease-in-out;
+  outline: none;
 }
 
 @media screen and (prefers-reduced-motion: reduce) {
@@ -10817,6 +10812,30 @@ select.form-control {
   height: 50px !important;
 }
 
+.btn-select {
+  position: relative;
+}
+
+.btn-select select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  -o-appearance: none;
+  appearance: none;
+  width: 100%;
+  line-height: 1rem;
+}
+
+.btn-select svg {
+  position: absolute;
+  top: 18px;
+  right: 15px;
+  pointer-events: none;
+  width: 0.9rem;
+  height: 1em;
+  fill: #b7adcf;
+}
+
 .select2-container .select2-selection--single,
 .select2-selection--multiple {
   height: 50px !important;
@@ -10835,6 +10854,12 @@ select.form-control {
   color: #d0c9e0 !important;
 }
 
+.select2-container .select2-search--inline .select2-search__field {
+  line-height: 48px !important;
+  padding-left: 10px;
+  margin-top: 0 !important;
+}
+
 .select2-selection__choice {
   background-color: #f0eef5 !important;
   border: 1px solid #B7ADCF !important;
@@ -10850,8 +10875,12 @@ select.form-control {
 
 @media (max-width: 767px) {
   .select2-container {
-    width: 100%;
+    width: 100% !important;
   }
+}
+
+.select2-container--default .select2-search--inline .select2-search__field {
+  width: 100% !important;
 }
 
 .form-control {
@@ -11073,10 +11102,20 @@ select.form-control {
 }
 
 .searchSort-desktop .sort-btn-group .btn-default {
-  height: 36px;
-  min-width: 120px;
+  height: 38px;
+  min-width: 90px;
   font-size: 14px;
-  line-height: 40px;
+  font-weight: 400;
+  line-height: 39px;
+  margin: 0 5px;
+}
+
+.sort-btn-group > .btn.active {
+  background: #5839b8;
+  border: none;
+  color: white;
+  -webkit-transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease-in-out;
 }
 
 /*---------- CARDS ----------*/
@@ -11236,6 +11275,22 @@ select.form-control {
 .categories .card-img,
 .convos .card-img {
   border-radius: 0px;
+}
+
+/*---------- PAGINATION ---------*/
+
+.page-item.active .page-link {
+  background-color: #5839b8;
+  border-color: #5839b8;
+}
+
+.page-item .page-link {
+  color: #5839b8;
+  border: 1px solid #ECE9F4;
+}
+
+.page-item .page-link:hover {
+  background: #f0eef5;
 }
 
 header {
@@ -11732,34 +11787,55 @@ header .btn-primary {
   z-index: 3;
   top: 0;
   right: 0;
-  background-color: #111;
+  background-color: #FFF;
   overflow-x: hidden;
   -webkit-transition: 0.5s;
   transition: 0.5s;
-  padding-top: 60px;
-}
-
-.mobilesortsidenav a {
-  padding: 8px 8px 8px 32px;
-  text-decoration: none;
-  font-size: 25px;
-  color: #818181;
-  display: block;
-  -webkit-transition: 0.3s;
-  transition: 0.3s;
-}
-
-.mobilesortsidenav a:hover {
-  color: #f1f1f1;
 }
 
 .mobilesortsidenav .closebtn {
   position: absolute;
-  top: 0;
-  right: 25px;
+  top: 10px;
+  right: 10px;
+  line-height: 30px;
   font-size: 36px;
-  margin-left: 50px;
 }
+
+.mobilesortsidenav select {
+  width: 100%;
+}
+
+.mobilesortsidenav hr {
+  margin: 2rem 0;
+}
+
+.mobilesortsidenav .btn-default {
+  border: 1px solid #e7e1f5;
+  min-width: 49%;
+}
+
+#mobilesortopenbtn {
+  min-width: 100% !important;
+}
+
+#mobilesortopenbtn .material-icons {
+  position: relative;
+  top: 5px;
+  margin-right: 5px;
+}
+
+/*.mobilesortsidenav a {
+    padding: 8px 8px 8px 32px;
+    text-decoration: none;
+    font-size: 25px;
+    color: #818181;
+    display: block;
+    transition: 0.3s;
+}
+
+.mobilesortsidenav a:hover {
+    color: #f1f1f1;
+}*/
 
 #main {
   -webkit-transition: margin-right .5s;
