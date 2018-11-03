@@ -85,7 +85,7 @@
             <!-- Tab panes -->
             <div class="tab-content">
                 <div role="tabpanel" class="tab-pane fade active show" id="guests">
-                    @if(empty($message))
+                    @if(empty($messagesFromGuests))
                         <div class="emptyState text-center">
                             <i class="material-icons">mail</i>
                             <h4>You don't have any messages yet.</h4>
