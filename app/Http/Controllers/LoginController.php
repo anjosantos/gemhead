@@ -37,7 +37,7 @@ class LoginController extends Controller
     }
 
     function successLogin(){
-        return redirect('/listing/all');
+        return redirect('/listing');
     }
 
     function logout(){
