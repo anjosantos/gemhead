@@ -46,7 +46,7 @@
 
                             <div class="col-md-8 mb-3">
                                 {!! Form::label('number', 'Mobile Number', ['class'=>'col-form-label']) !!}
-                                {!! Form::text('number', null, array('class'=>'form-control','placeholder'=>'+63 0900 000 0000')) !!}
+                                {!! Form::text('number', null, array('class'=>'form-control','placeholder'=>'+63 900 000 0000')) !!}
                             </div>
                             
                             <div class="w-100"></div>
