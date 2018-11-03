@@ -85,6 +85,17 @@ The following software needs to be installed on any dev machine:
     - OPTION 1: After changing any files in `/resources/assets/js` or `/resources/assets/css`, you should build that in order to reflect the changes. To build execute: `npm run dev` in the root project folder(/xampp/htdocs/gem)
     - OPTION 2: If you wish automatic building when changing any SASS and VUE files, you should execute `npm run watch` instead in the rood project folder(/xampp/htdocs/gem)
 
+4. Running Email Jobs
+    - run `php artisan queue:work` in project root
+    - it will run jobs from the jobs database table
+    - it should be ran by cronjob in production
+
+5. Updating a table in the database
+    - Update the batch column of the chosen migration(table) in migration table. You should update it to the highest batch number among the rest.
+    - Then run `php artisan migrate:rollback`
+    - Update the migration file.
+    - Then run `php artisan migrate`
+
 ---
 # Environments
 For the backend APIs, there will be 3 environments: DEV, UAT and PROD
