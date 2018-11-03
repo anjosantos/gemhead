@@ -127,7 +127,7 @@ $(document).ready(function(){
             </div>
 
             <div class="col-md-5">
-                <div class="card card-body">
+                <div class="card card-nohover card-body">
                     <div class="form-group row justify-content-center">
                         
                         <div class="col-sm-12 mb-3">
@@ -171,9 +171,12 @@ $(document).ready(function(){
                             {{Form::textarea('description', $listing->description, ['class' => 'form-control'])}}
                         </div>
                         
-                        <div class="col-sm-6 text-center mb-3">
+                        <div class="col-sm-6 text-left mb-3">
+                            <a class="btn btn-default" href="{{ url()->previous() }}">Cancel</a>
+                        </div>
+                        <div class="col-sm-6 text-right mb-3">
                             {{Form::hidden('_method','PUT')}}
-                            {{Form::submit('Update Listing', ['class' => 'btn btn-primary'])}}
+                            {{Form::submit('Save Changes', ['class' => 'btn btn-primary'])}}
                         </div>
                     </div>
                 </div>

@@ -1,8 +1,20 @@
 <footer class="footer">
 	<div class="container">
 		<div class="row">
-			<div class="col-sm">
-				<p class="text-center">&copy; Gemhead 2018. All rights reserved.</p>
+			<div class="col-sm-4 details">
+				<a href="/" class="nav-link">GEMHEAD</a>
+				<p>Gemhead is a listing platform where people can post what they're looking for — which we call gems, and share it on their social media. We let sellers find these gems and sell their items.</p>
+			</div>
+			<div class="col-sm-8 links">
+				<div class="links">
+					<a href="/" class="nav-link">ABOUT</a>
+					<a href="/" class="nav-link">CONTACT</a>
+					<a href="/" class="nav-link">TERMS</a>
+					<a href="/" class="nav-link">DATA PRIVACY</a>
+				</div>
+				<div class="copyright">
+					<p>&copy; Gemhead 2018. All rights reserved.</p>
+				</div>
 			</div>
 		</div>
 	</div>
