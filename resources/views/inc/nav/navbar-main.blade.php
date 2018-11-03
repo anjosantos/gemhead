@@ -5,8 +5,7 @@
     </button>
 
     <div class="collapse navbar-collapse" id="navbarsExampleDefault">
-
-    <ul class="navbar-nav ml-auto">
+        <ul class="navbar-nav ml-auto">
             <li class="nav-item">
                 <a href="/listing/create" class="btn btn-primary">Create New Listing</a>
             </li>
@@ -30,7 +29,7 @@
         @endif
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <span class="mr-sm-2 user-avatar">{{Auth::user()->initials}}</span>
+                    <span class="mr-sm-2 user-avatar">{{Auth::user()->initials}}</span>
                 </a>
                 <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
                 <strong class="dropdown-item" href="javascript:void(0);">{{Auth::user()->name}}</strong>
