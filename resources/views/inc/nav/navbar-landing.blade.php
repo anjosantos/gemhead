@@ -1,14 +1,17 @@
-<nav id="mainNav" class="navbar sticky-top navbar-expand-md navbar-dark bg-dark-purple">
+<nav id="mainNav" class="navbar navbar-home fixed-top navbar-expand-md">
     <div class="container">
-        @include('inc.branding')
-
+        <!-- @include('inc.branding') -->
+        <a class="navbar-brand" href="/"><img src="/storage/images/landing/gemhead-logo.png" alt="Gemhead Logo" class="img-fluid"></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="material-icons">menu</i>
+        </button>
         <div class="collapse navbar-collapse" id="navbarMenu">
             <ul class="navbar-nav mr-auto">
                 <li class="{{Request::is('about') ? Config::get('constants.activity_status.ACTIVE') : ''}} nav-item">
-                <a class="nav-link" href="/about">About</a>
+                <a class="nav-link" href="/about">ABOUT</a>
                 </li>
                 <li class="{{Request::is('contact') ? Config::get('constants.activity_status.ACTIVE') : ''}} nav-item">
-                <a class="nav-link" href="/contact">Contact</a>
+                <a class="nav-link" href="/contact">CONTACT</a>
                 </li>
             </ul>
             <ul class="navbar-nav ml-auto">
@@ -25,7 +28,7 @@
                         <span class="navbar-text">Don't have an account yet?</span>
                     </li>  
                     <li class="nav-item">
-                        <a class="nav-link" href="/register">Create Free Account</a>
+                        <a class="nav-link btn-outline-white" href="/register">Create Free Account</a>
                     </li>  
                 @elseif(Request::is('register'))
                     <li class="nav-item">

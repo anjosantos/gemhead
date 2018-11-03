@@ -1,8 +1,12 @@
 /*Custom scss here*/
 body {
-	font-family: $ibm-plex-sans;
+	font-family: $muli;
 	background: #F9F7FD;
 	color: $dark-purple;
+}
+
+.body-login {
+	padding-top: 60px;
 }
 
 .bg-dark-purple {
@@ -93,10 +97,11 @@ h6, .h6 {
     	-webkit-box-shadow: 0 0 0 0.2rem rgba(82, 82, 82, 0.2) !important;
 		-moz-box-shadow: 0 0 0 0.2rem rgba(82, 82, 82, 0.2) !important;
 		box-shadow: 0 0 0 0.2rem rgba(82, 82, 82, 0.2) !important;
+		outline: none;	
     }
 }
 .btn-primary {
-	background: #ff8239; 
+	background: #2fd6bf; 
 	height: 50px;
 	min-width: 170px; 
 	font-size: 16px;
@@ -105,23 +110,20 @@ h6, .h6 {
 	padding: 0 20px;
     @include border-radius(0.25rem);
     @include transition;
-	-webkit-box-shadow: 0px 10px 40px 0px rgba(255, 130, 57, .3) !important;
-	-moz-box-shadow: 0px 10px 40px 0px rgba(255, 130, 57, .3) !important;
-	box-shadow: 0px 10px 40px 0px rgba(255, 130, 57, .3) !important;
 
 	&:hover,
 	&:active {
-		background: #f35e05 !important;
+		background: #01c5aa !important;
 	}
 }
 
 .btn-default {
-	background: "buttonface"; 
+	background: #fff; 
 	height: 50px;
 	min-width: 170px; 
 	font-size: 16px;
 	line-height: 50px;
-	border: none;
+	border: 1px solid $very-light-purple;
 	padding: 0 20px;
     @include border-radius(0.25rem);
 
@@ -131,7 +133,7 @@ h6, .h6 {
 
 	&:hover,
 	&:active {
-		background: "buttonface" !important;
+		background: $very-light-purple !important;
 	}
 }
 
@@ -153,7 +155,7 @@ h6, .h6 {
 }
 
 .no-boxshadow {
-	-webkit-box-shadow: none !important;
+	-webkit-box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2) !important;
 	-moz-box-shadow: none !important;
 	box-shadow: none !important;
 }
@@ -180,8 +182,8 @@ h6, .h6 {
 
 	&:hover,
 	&:active {
-		background: $dark-purple !important;
-		border: 1px solid $dark-purple;
+		background: #2fd6bf !important;
+		border: 1px solid #2fd6bf;
 	}
 }
 
@@ -699,7 +701,50 @@ select.form-control {
 	}
 }
 
+.navbar-toggler {
+	color: #fff;
+}
+.navbar-text {
+	color: #fff;
+}
+.navbar-home {
+	background: transparent;
+	-webkit-box-shadow: none !important;
+	-moz-box-shadow: none !important;
+	box-shadow: none !important;
+	height: 80px;
 
+	.nav-link {
+		color: #fff;
+	}
+}
+.navbar-shrink,
+body.body-login .navbar-home {
+	/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#2a008e+0,26d0ce+100 */
+	background: #2a008e; /* Old browsers */
+	background: -moz-linear-gradient(-45deg, #2a008e 0%, #26d0ce 100%); /* FF3.6-15 */
+	background: -webkit-linear-gradient(-45deg, #2a008e 0%,#26d0ce 100%); /* Chrome10-25,Safari5.1-6 */
+	background: linear-gradient(135deg, #2a008e 0%,#26d0ce 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#2a008e', endColorstr='#26d0ce',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */
+	-webkit-box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2) !important;
+	-moz-box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2) !important;
+	box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2) !important;
+	height: 57px;
+
+	.nav-link {
+		color: #fff;
+	}
+}
+.navbar-brand {
+	img {
+		width: 160px;
+		height: auto;
+	}
+}
+
+.nav-link {
+	font-weight: bold;
+}
 
 /*---------- PAGINATION ---------*/
 .page-item {
@@ -718,29 +763,28 @@ select.form-control {
 	}
 }
 
+/*---------- HEADER ---------*/
 header {
-	/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#3023ae+0,c86dd7+100 */
-	background: #3023ae; /* Old browsers */
-	background: -moz-linear-gradient(-45deg, #3023ae 0%, #c86dd7 100%); /* FF3.6-15 */
-	background: -webkit-linear-gradient(-45deg, #3023ae 0%,#c86dd7 100%); /* Chrome10-25,Safari5.1-6 */
-	background: linear-gradient(135deg, #3023ae 0%,#c86dd7 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#3023ae', endColorstr='#c86dd7',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */
-	height: 560px;
+	/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#2a008e+0,26d0ce+100 */
+	background: #2a008e; /* Old browsers */
+	background: -moz-linear-gradient(-45deg, #2a008e 0%, #26d0ce 100%); /* FF3.6-15 */
+	background: -webkit-linear-gradient(-45deg, #2a008e 0%,#26d0ce 100%); /* Chrome10-25,Safari5.1-6 */
+	background: linear-gradient(135deg, #2a008e 0%,#26d0ce 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#2a008e', endColorstr='#26d0ce',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */
+	height: 420px;
 
 	.container {
-		padding-top: 160px;
+		padding-top: 150px;
 	}
 	
 	h1 {
 		font-weight: bold;
 		color: #fff;
-		text-align: center;
-		font-family: $ibm-plex-sans;
+		font-family: $muli;
 	}
 	.lead {
 		color: #fff;
-		text-align: center;
-		font-family: $ibm-plex-sans;
+		font-family: $muli;
 		display: block;
 		background-color: transparent;
 		font-size: 1.125rem;
@@ -751,6 +795,17 @@ header {
 		-webkit-box-shadow: 0px 10px 40px 0px rgba(36,4,74,0.3) !important;
 		-moz-box-shadow: 0px 10px 40px 0px rgba(36,4,74,0.3) !important;
 		box-shadow: 0px 10px 40px 0px rgba(36,4,74,0.3) !important;
+	}
+
+	@media (max-width: 767px) {
+		height: 480px;
+		.hero-search .form-group {
+			width: 100%;
+			margin-right: 0;
+		}
+		.container {
+			padding-top: 130px;
+		}
 	}
 
 }
@@ -770,6 +825,8 @@ header {
 
 	}
 	.form-group {
+		width: 60%;
+		margin-right: 5px;
 		@media (max-width: 575px) { 
 			padding: 0;
 		}
@@ -789,15 +846,45 @@ header {
 .footer {
     bottom: 0;
     width: 100%;
-    height: 60px;
-    line-height: 60px;
+    padding: 40px 0 50px;
     background-color: #f1eff5;
 
     p {
     	margin-bottom: 0px;
-    	color: #c9c5d2;
     	font-size: 12px;
     }
+
+    .details {
+    	.nav-link {
+    		padding: 0.5rem 0;
+    	}
+    }
+    .links {
+    	text-align: right;
+    	padding-right: 0;
+    	.nav-link {
+	    	display: inline-block;
+	    	padding: 0.5rem;
+	    	&::nth-last-child(1) {
+	    		padding-right: 0;
+	    	}
+	    }
+
+	    @media (max-width: 767px) {
+	    	text-align: left;
+	    	margin: 10px 0 20px;
+	    	
+	    	.nav-link {
+	    		display: block;
+	    		padding: 0.5rem 0;
+	    	}
+	    }
+    }
+
+    @media (max-width: 767px) {
+    	padding: 40px 0 10px;
+    }
+    
 }
 
 /*div.main.container{
@@ -878,6 +965,10 @@ header {
     	-webkit-box-shadow: 0 22px 43px rgba(87, 72, 115, 0.15);
 	    -moz-box-shadow: 0 22px 43px rgba(87, 72, 115, 0.15);
 	    box-shadow: 0 22px 43px rgba(87, 72, 115, 0.15);
+	    -moz-transform: translate3d(0,-1px,0) !important;
+		-ms-transform: translate3d(0,-1px,0) !important;
+	  	-webkit-transform: translate3d(0,-1px,0) !important;
+		transform: translate3d(0,-1px,0) !important;
 
 	    .item-image .wrapper {
 	    	background-color: rgba(0,0,0,0.5);

@@ -3,11 +3,11 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Basic Website</title>
+    <title>Gemhead</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('inc.imports')
 </head>
-<body>
+<body class="scrollspy">
     @include('inc.mobilesort')
     <main id="main">
         @if(isset(Auth::user()->email))

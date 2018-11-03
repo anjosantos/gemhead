@@ -8,7 +8,7 @@
     @include('inc.imports')
     <link rel="stylesheet" href="/css/signin.css">
 </head>
-<body>
+<body class="body-login">
     @include('inc.nav.navbar-landing')
     
     @include('inc.modal')

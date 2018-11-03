@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Basic Website</title>
+    <title>Gemhead</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- CSRF Token -->
@@ -11,7 +11,7 @@
     
     @include('inc.imports')
 </head>
-<body>
+<body id="page-top" class="scrollspy">
     @if(isset(Auth::user()->email))
         @include('inc.nav.navbar-main')
     @else

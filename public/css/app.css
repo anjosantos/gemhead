@@ -1,4 +1,4 @@
-@import url(https://fonts.googleapis.com/css?family=Raleway:300,400,600);@import url(https://fonts.googleapis.com/css?family=IBM+Plex+Sans);/*!
+@import url(https://fonts.googleapis.com/css?family=Muli:400,700);/*!
  * Bootstrap v4.1.1 (https://getbootstrap.com/)
  * Copyright 2011-2018 The Bootstrap Authors
  * Copyright 2011-2018 Twitter, Inc.
@@ -32,7 +32,7 @@
   --breakpoint-md: 768px;
   --breakpoint-lg: 992px;
   --breakpoint-xl: 1200px;
-  --font-family-sans-serif: "Raleway", sans-serif;
+  --font-family-sans-serif: "Muli", sans-serif;
   --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
@@ -71,7 +71,7 @@ section {
 
 body {
   margin: 0;
-  font-family: "Raleway", sans-serif;
+  font-family: "Muli", sans-serif;
   font-size: 0.9rem;
   font-weight: 400;
   line-height: 1.6;
@@ -6266,7 +6266,7 @@ button.close {
   z-index: 1070;
   display: block;
   margin: 0;
-  font-family: "Raleway", sans-serif;
+  font-family: "Muli", sans-serif;
   font-style: normal;
   font-weight: 400;
   line-height: 1.6;
@@ -6391,7 +6391,7 @@ button.close {
   z-index: 1060;
   display: block;
   max-width: 276px;
-  font-family: "Raleway", sans-serif;
+  font-family: "Muli", sans-serif;
   font-style: normal;
   font-weight: 400;
   line-height: 1.6;
@@ -10420,9 +10420,13 @@ a.text-dark:focus {
 /*Custom scss here*/
 
 body {
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "Muli", sans-serif;
   background: #F9F7FD;
   color: #24044A;
+}
+
+.body-login {
+  padding-top: 60px;
 }
 
 .bg-dark-purple {
@@ -10532,10 +10536,11 @@ h6,
 .btn:focus {
   -webkit-box-shadow: 0 0 0 0.2rem rgba(82, 82, 82, 0.2) !important;
   box-shadow: 0 0 0 0.2rem rgba(82, 82, 82, 0.2) !important;
+  outline: none;
 }
 
 .btn-primary {
-  background: #ff8239;
+  background: #2fd6bf;
   height: 50px;
   min-width: 170px;
   font-size: 16px;
@@ -10545,8 +10550,6 @@ h6,
   border-radius: 0.25rem;
   -webkit-transition: all 0.2s ease-in-out;
   transition: all 0.2s ease-in-out;
-  -webkit-box-shadow: 0px 10px 40px 0px rgba(255, 130, 57, 0.3) !important;
-  box-shadow: 0px 10px 40px 0px rgba(255, 130, 57, 0.3) !important;
 }
 
 @media screen and (prefers-reduced-motion: reduce) {
@@ -10558,16 +10561,16 @@ h6,
 
 .btn-primary:hover,
 .btn-primary:active {
-  background: #f35e05 !important;
+  background: #01c5aa !important;
 }
 
 .btn-default {
-  background: "buttonface";
+  background: #fff;
   height: 50px;
   min-width: 170px;
   font-size: 16px;
   line-height: 50px;
-  border: none;
+  border: 1px solid #f0eef5;
   padding: 0 20px;
   border-radius: 0.25rem;
   -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
@@ -10576,7 +10579,7 @@ h6,
 
 .btn-default:hover,
 .btn-default:active {
-  background: "buttonface" !important;
+  background: #f0eef5 !important;
 }
 
 .btn-white {
@@ -10605,7 +10608,7 @@ h6,
 }
 
 .no-boxshadow {
-  -webkit-box-shadow: none !important;
+  -webkit-box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2) !important;
   box-shadow: none !important;
 }
 
@@ -10640,8 +10643,8 @@ h6,
 
 .btn-outline-primary:hover,
 .btn-outline-primary:active {
-  background: #24044A !important;
-  border: 1px solid #24044A;
+  background: #2fd6bf !important;
+  border: 1px solid #2fd6bf;
 }
 
 .btn-outline-md-default {
@@ -11277,6 +11280,55 @@ select.form-control {
   border-radius: 0px;
 }
 
+.navbar-toggler {
+  color: #fff;
+}
+
+.navbar-text {
+  color: #fff;
+}
+
+.navbar-home {
+  background: transparent;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+  height: 80px;
+}
+
+.navbar-home .nav-link {
+  color: #fff;
+}
+
+.navbar-shrink,
+body.body-login .navbar-home {
+  /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#2a008e+0,26d0ce+100 */
+  background: #2a008e;
+  /* Old browsers */
+  /* FF3.6-15 */
+  /* Chrome10-25,Safari5.1-6 */
+  background: linear-gradient(135deg, #2a008e 0%, #26d0ce 100%);
+  /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#2a008e', endColorstr='#26d0ce',GradientType=1 );
+  /* IE6-9 fallback on horizontal gradient */
+  -webkit-box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2) !important;
+  box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2) !important;
+  height: 57px;
+}
+
+.navbar-shrink .nav-link,
+body.body-login .navbar-home .nav-link {
+  color: #fff;
+}
+
+.navbar-brand img {
+  width: 160px;
+  height: auto;
+}
+
+.nav-link {
+  font-weight: bold;
+}
+
 /*---------- PAGINATION ---------*/
 
 .page-item.active .page-link {
@@ -11293,34 +11345,34 @@ select.form-control {
   background: #f0eef5;
 }
 
+/*---------- HEADER ---------*/
+
 header {
-  /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#3023ae+0,c86dd7+100 */
-  background: #3023ae;
+  /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#2a008e+0,26d0ce+100 */
+  background: #2a008e;
   /* Old browsers */
   /* FF3.6-15 */
   /* Chrome10-25,Safari5.1-6 */
-  background: linear-gradient(135deg, #3023ae 0%, #c86dd7 100%);
+  background: linear-gradient(135deg, #2a008e 0%, #26d0ce 100%);
   /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#3023ae', endColorstr='#c86dd7',GradientType=1 );
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#2a008e', endColorstr='#26d0ce',GradientType=1 );
   /* IE6-9 fallback on horizontal gradient */
-  height: 560px;
+  height: 420px;
 }
 
 header .container {
-  padding-top: 160px;
+  padding-top: 150px;
 }
 
 header h1 {
   font-weight: bold;
   color: #fff;
-  text-align: center;
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "Muli", sans-serif;
 }
 
 header .lead {
   color: #fff;
-  text-align: center;
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "Muli", sans-serif;
   display: block;
   background-color: transparent;
   font-size: 1.125rem;
@@ -11330,6 +11382,21 @@ header .lead {
 header .btn-primary {
   -webkit-box-shadow: 0px 10px 40px 0px rgba(36, 4, 74, 0.3) !important;
   box-shadow: 0px 10px 40px 0px rgba(36, 4, 74, 0.3) !important;
+}
+
+@media (max-width: 767px) {
+  header {
+    height: 480px;
+  }
+
+  header .hero-search .form-group {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  header .container {
+    padding-top: 130px;
+  }
 }
 
 .hero-search #hero-search-bar {
@@ -11371,6 +11438,11 @@ header .btn-primary {
   }
 }
 
+.hero-search .form-group {
+  width: 60%;
+  margin-right: 5px;
+}
+
 @media (max-width: 575px) {
   .hero-search .form-group {
     padding: 0;
@@ -11386,15 +11458,49 @@ header .btn-primary {
 .footer {
   bottom: 0;
   width: 100%;
-  height: 60px;
-  line-height: 60px;
+  padding: 40px 0 50px;
   background-color: #f1eff5;
 }
 
 .footer p {
   margin-bottom: 0px;
-  color: #c9c5d2;
   font-size: 12px;
+}
+
+.footer .details .nav-link {
+  padding: 0.5rem 0;
+}
+
+.footer .links {
+  text-align: right;
+  padding-right: 0;
+}
+
+.footer .links .nav-link {
+  display: inline-block;
+  padding: 0.5rem;
+}
+
+.footer .links .nav-link::nth-last-child(1) {
+  padding-right: 0;
+}
+
+@media (max-width: 767px) {
+  .footer .links {
+    text-align: left;
+    margin: 10px 0 20px;
+  }
+
+  .footer .links .nav-link {
+    display: block;
+    padding: 0.5rem 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    padding: 40px 0 10px;
+  }
 }
 
 /*div.main.container{
@@ -11507,6 +11613,8 @@ header .btn-primary {
   text-decoration: none;
   -webkit-box-shadow: 0 22px 43px rgba(87, 72, 115, 0.15);
   box-shadow: 0 22px 43px rgba(87, 72, 115, 0.15);
+  -webkit-transform: translate3d(0, -1px, 0) !important;
+  transform: translate3d(0, -1px, 0) !important;
 }
 
 .item:hover .item-image .wrapper {

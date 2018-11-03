@@ -8,7 +8,7 @@
 	</div>        
 </div>
 
-<div class="row categories"> 
+<!-- <div class="row categories"> 
 	<div class="col-sm mb-3">
 		<div class="card no-padding">
 			<div class="card-img">
@@ -72,6 +72,34 @@
 			</div>
 		</div>
 	</div>
+</div> -->
+
+@if(count($listings) > 0)
+    <div class="row justify-content-center">
+        <div class="col-sm-12">
+            <div class="row">
+                @foreach($listings as $listing)
+                    <div class="col-md-3">
+                        <a href="/listing/{{$listing->id}}" class="item">
+                            <div class="card item">
+                                <div class="item-thumbnail" style="background: url(/storage/images/{{$listing->image}}) center center; background-size: cover;">
+                                </div>
+                                
+                                <div class="card-body">
+                                    <h4 class="card-title">{{$listing->title}}</h4>
+                                    <p class="card-text lead">{{$listing->category->name}}</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+        
+    </div>
+
+
 </div>
+@endif
 
 @endsection
