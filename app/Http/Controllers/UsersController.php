@@ -96,6 +96,7 @@ class UsersController extends Controller
         $user = User::find($id);
         $user->name = $request->input('name');
         $user->number = $request->input('number');
+        $user->updateemail = '';
         $user->save();
 
         return redirect()->route('settings.index')->with('success', 'Name Updated');
@@ -115,17 +116,16 @@ class UsersController extends Controller
         ]);
         
         $user = User::find($id);
-        $ifExisting = User::where('email', '=', $request->input('email'))->get();
+        $ifExisting = User::where('email', '=', $request->input('email'))->first();
         if($user->email != $request->input('email') && $ifExisting == null){
-            $user->email = $request->input('email');
-            $user->verified = false;
+            $user->updateemail = $request->input('email');
             $user->email_token = base64_encode($request->input('email'));
             $user->save();
 
             dispatch(new SendVerificationEmail($user));
 
-            Auth::logout();
-            return redirect('/login');
+            // Auth::logout();
+            return redirect()->route('settings.index');
         }else{
             return redirect()->route('settings.index')->with('error', 'Error with entered email.');
         }

@@ -73,6 +73,7 @@ class RegisterController extends Controller
             'number' => $data['number'],
             'password' => Hash::make($data['password']),
             'email_token' => base64_encode($data['email']),
+            'updateemail' => '',
             'isadmin' => false,
         ]);
     }
@@ -106,6 +107,22 @@ class RegisterController extends Controller
 
         if($user->save()){
             return view('app.email.emailconfirm', ['user' => $user]);
+        }
+    }
+    /**
+     * Handle a registration request for the application.
+     *
+     * @param $token
+     * @return \Illuminate\Http\Response
+     */
+    public function updateemail($token)
+    {
+        $user = User::where('email_token', $token)->first();
+        $user->email = $user->updateemail;
+        $user->updateemail = '';
+
+        if($user->save()){
+            return view('app.email.updateemailconfirm', ['user' => $user]);
         }
     }
 }

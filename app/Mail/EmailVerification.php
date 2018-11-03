@@ -30,8 +30,15 @@ class EmailVerification extends Mailable
      */
     public function build()
     {
-        return $this->view('app.email.verifyaccount')->with([
-            'email_token' => $this->user->email_token    
-        ]);
+        if($this->user->updateemail != ''){
+            return $this->view('app.email.updateemail')->with([
+                'email_token' => $this->user->email_token    
+            ]);
+        }else{
+            return $this->view('app.email.verifyaccount')->with([
+                'email_token' => $this->user->email_token    
+            ]);
+        }
+
     }
 }

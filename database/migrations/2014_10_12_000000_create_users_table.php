@@ -21,7 +21,8 @@ class CreateUsersTable extends Migration
             $table->string('number');
             $table->boolean('isadmin');
             $table->tinyInteger('verified')->default(0);
-		    $table->string('email_token')->nullable();
+            $table->string('email_token')->nullable();
+            $table->string('updateemail');
             $table->rememberToken();
             $table->timestamps();
         });

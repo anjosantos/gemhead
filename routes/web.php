@@ -21,6 +21,7 @@ Route::get('/error', 'PagesController@getError');
 
 Route::post('/register/submit', 'UsersController@create');
 Route::get('/verifyemail/{token}', 'Auth\RegisterController@verify');
+Route::get('/updateemail/{token}', 'Auth\RegisterController@updateemail');
 
 Route::resource('location', 'LocationsController');
 Route::resource('category', 'CategoriesController');

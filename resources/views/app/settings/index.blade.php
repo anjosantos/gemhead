@@ -65,6 +65,11 @@
                                 {{Form::label('email', 'Email', ['class'=>'col-form-label'])}}
                                 {{Form::text('email', $user->email, ['class' => 'form-control'])}}
                             </div>
+                            @if($user->updateemail != '')
+                                <div class="col-md-8 alert alert-warning">
+                                    An email was sent to your new email <b>({{$user->updateemail}})</b>. Please confirm in that email message to finish updating your email. Also make sure you are logged out while clicking the link.
+                                </div>
+                            @endif
                             <div class="col-md-8 text-center mt-4">
                                 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modalUpdateEmail" onclick="document.getElementById('modalUpdateEmailForm').value = 'formUpdateEmail'">Update Email</button>
                             </div>
