@@ -196,7 +196,7 @@ $(document).ready(function(){
                             {{Form::hidden('category', '',['id' => 'categoryhidden'])}}
                             {{Form::hidden('location', '',['id' => 'locationhidden'])}}
                             {{Form::hidden('condition', '',['id' => 'conditionhidden'])}}
-                            {{Form::submit('Search', ['class' => 'btn btn-primary'])}}
+                            {{Form::button('<i class="material-icons">search</i>', ['type' => 'submit', 'class' => 'btn btn-white'])}}
                         </div>
                     {!! Form::close() !!}
                 </div>

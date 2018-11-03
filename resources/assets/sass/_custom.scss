@@ -117,8 +117,6 @@ h6, .h6 {
     color: white;
     -webkit-transition: all 0.2s ease-in-out;
     transition: all 0.2s ease-in-out;
-    -webkit-box-shadow: 0px 10px 40px 0px rgba(255, 130, 57, 0.3) !important;
-    box-shadow: 0px 10px 40px 0px rgba(255, 130, 57, 0.3) !important;
 }
 .btn-default {
 	background: "buttonface"; 
@@ -129,6 +127,7 @@ h6, .h6 {
 	border: none;
 	padding: 0 20px;
     @include border-radius(0.25rem);
+    box-shadow: 0 1px 1px 0 rgba(0,0,0,.02);
 
 	&:hover,
 	&:active {
@@ -375,6 +374,17 @@ select.form-control {
     .btn {
     	height: 50px;
     	@include border-radius(0);
+    }
+
+    .btn-white {
+    	min-width: 65px;
+    	border: 1px solid #e7e1f5;
+
+    	.material-icons {
+		    position: absolute;
+		    top: 14px;
+		    right: 20px;
+    	}
     }
 }
 .input-group-addon {
