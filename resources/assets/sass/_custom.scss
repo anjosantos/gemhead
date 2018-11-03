@@ -88,6 +88,12 @@ h6, .h6 {
     font-size: 16px;
     line-height: 50px;
     padding: 0 20px;
+
+    &:focus {
+    	-webkit-box-shadow: 0 0 0 0.2rem rgba(82, 82, 82, 0.2) !important;
+		-moz-box-shadow: 0 0 0 0.2rem rgba(82, 82, 82, 0.2) !important;
+		box-shadow: 0 0 0 0.2rem rgba(82, 82, 82, 0.2) !important;
+    }
 }
 .btn-primary {
 	background: #ff8239; 
@@ -108,16 +114,7 @@ h6, .h6 {
 		background: #f35e05 !important;
 	}
 }
-.sort-btn-group > .btn.active{
-	background: #ff8239;
-    font-size: 16px;
-    line-height: 50px;
-    border: none;
-    padding: 0 20px;
-    color: white;
-    -webkit-transition: all 0.2s ease-in-out;
-    transition: all 0.2s ease-in-out;
-}
+
 .btn-default {
 	background: "buttonface"; 
 	height: 50px;
@@ -127,7 +124,10 @@ h6, .h6 {
 	border: none;
 	padding: 0 20px;
     @include border-radius(0.25rem);
-    box-shadow: 0 1px 1px 0 rgba(0,0,0,.02);
+
+    -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+	-moz-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
 
 	&:hover,
 	&:active {
@@ -245,6 +245,7 @@ select {
     padding: 15px;
     color: $dark-purple;
     @include transition;
+    outline: none;
 
     &:focus,
 	&:focus,
@@ -280,6 +281,24 @@ textarea {
 select.form-control {
 	height: 50px !important;
 }
+.btn-select {
+	position: relative;
+	select {
+		@include appearance(none);
+		width: 100%;
+	    line-height: 1rem;
+	}
+	svg {
+		position: absolute;
+	    top: 18px;
+    	right: 15px;
+	    pointer-events: none;
+	    width: 0.9rem;
+	    height: 1em;
+	    fill: #b7adcf;
+	}
+}
+
 
 .select2-container .select2-selection--single,
 .select2-selection--multiple {
@@ -296,6 +315,12 @@ select.form-control {
 	color: #d0c9e0 !important;
 }
 
+.select2-container .select2-search--inline .select2-search__field {
+	line-height: 48px !important;
+	padding-left: 10px;
+	margin-top: 0 !important;
+}
+
 .select2-selection__choice {
 	background-color: $very-light-purple !important;
     border: 1px solid $light-purple !important;
@@ -306,9 +331,12 @@ select.form-control {
 .select2-container {
 	display: block;
 	@media (max-width: 767px) {
-		width: 100%;
+		width: 100% !important;
 	}
 	
+}
+.select2-container--default .select2-search--inline .select2-search__field {
+	width: 100% !important;
 }
 
 .form-control {
@@ -501,14 +529,23 @@ select.form-control {
 		}
 
 		.btn-default {
-			height: 36px;
-		    min-width: 120px;
+			height: 38px;
+		    min-width: 90px;
 		    font-size: 14px;
-		    line-height: 40px;
+		    font-weight: 400;
+		    line-height: 39px;
+		    margin: 0 5px;
 		}
 	}
 }
 
+.sort-btn-group > .btn.active{
+	background: $purple;
+    border: none;
+    color: white;
+    -webkit-transition: all 0.2s ease-in-out;
+    transition: all 0.2s ease-in-out;
+}
 
 
 
@@ -663,6 +700,23 @@ select.form-control {
 }
 
 
+
+/*---------- PAGINATION ---------*/
+.page-item {
+	&.active .page-link {
+		background-color: $purple;
+	    border-color: $purple;
+	}
+
+	.page-link {
+		color: $purple;
+		border: 1px solid #ECE9F4;
+
+		&:hover {
+			background: $very-light-purple;
+		}
+	}
+}
 
 header {
 	/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#3023ae+0,c86dd7+100 */
@@ -1093,13 +1147,43 @@ header {
     z-index: 3;
     top: 0;
     right: 0;
-    background-color: #111;
+    background-color: #FFF;
     overflow-x: hidden;
     transition: 0.5s;
-    padding-top: 60px;
+
+    .closebtn {
+	    position: absolute;
+	    top: 10px;
+	    right: 10px;
+	    line-height: 30px;
+	    font-size: 36px;
+	}
+
+	select {
+		width: 100%;
+	}
+
+	hr {
+		margin: 2rem 0;
+	}
+
+	.btn-default {
+		border: 1px solid #e7e1f5;
+		min-width: 49%;
+	}
 }
 
-.mobilesortsidenav a {
+#mobilesortopenbtn {
+	min-width: 100% !important;
+
+	.material-icons {
+		position: relative;
+	    top: 5px;
+	    margin-right: 5px;
+	}
+}
+
+/*.mobilesortsidenav a {
     padding: 8px 8px 8px 32px;
     text-decoration: none;
     font-size: 25px;
@@ -1110,15 +1194,8 @@ header {
 
 .mobilesortsidenav a:hover {
     color: #f1f1f1;
-}
+}*/
 
-.mobilesortsidenav .closebtn {
-    position: absolute;
-    top: 0;
-    right: 25px;
-    font-size: 36px;
-    margin-left: 50px;
-}
 
 #main {
     transition: margin-right .5s;

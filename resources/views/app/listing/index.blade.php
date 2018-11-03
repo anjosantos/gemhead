@@ -55,9 +55,12 @@
         </div>
         
     </div>
-    <div class="row">
-        {{$listings-> links()}}
+    <div class="row justify-content-center">
+        <div class="col-sm-9 mt-3">
+            {{$listings-> links()}}
+        </div>
     </div>
+
 </div>
 @endif
 
