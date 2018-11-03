@@ -70,13 +70,17 @@ class MessagesController extends Controller
         }
         
         $messagesFromGuests = Message::where([['user_id','=',0],['r_user_id','=',Auth::user()->id]])->latest()->get();
-        foreach($messagesFromGuests as $message){
-            $convo = Conversation::find($message->conversation_id);
-            $message->seen = true;
-            $message->save();
-            // $message["convo"] = $convo;
-            
-            $message["listing"] = Listing::find($convo->listing_id);
+        if($messagesFromGuests->count() > 0){
+            foreach($messagesFromGuests as $message){
+                $convo = Conversation::find($message->conversation_id);
+                $message->seen = true;
+                $message->save();
+                // $message["convo"] = $convo;
+                
+                $message["listing"] = Listing::find($convo->listing_id);
+            }
+        }else{
+            $messagesFromGuests = [];
         }
 
         return view('app.message.index')
