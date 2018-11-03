@@ -12,11 +12,6 @@ $(document).ready(function(){
             if(param!=""){
                 advancefilters = advancefilters +'&'+this.id+'='+param;
             }
-            // choices = param.split(",");
-            // for(x = 0; x< choices.length; x++){
-            //     let choice = choices[x].replace(/ /g,"_").toLowerCase();
-            //    $(".chk_"+this.id+"_"+choice).prop('checked', true);
-            // }
         }
     });
     $('.advancefilter').change(function(e){

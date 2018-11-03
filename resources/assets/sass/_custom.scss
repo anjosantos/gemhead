@@ -1219,3 +1219,9 @@ header {
   .mobilesortsidenav {padding-top: 15px;}
   .mobilesortsidenav a {font-size: 18px;}
 }
+
+@media (max-width: 767px){
+	.select2-container {
+		width: initial !important;
+	}
+}
