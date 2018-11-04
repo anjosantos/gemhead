@@ -10914,6 +10914,10 @@ select.form-control {
   width: 100% !important;
 }
 
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background-color: #5839b8 !important;
+}
+
 .form-control {
   color: #24044A;
 }
@@ -12102,6 +12106,6 @@ header .btn-primary {
 }
 
 .wizard-card .wizard-footer {
-  padding: 0;
+  padding: 0 !important;
 }
 

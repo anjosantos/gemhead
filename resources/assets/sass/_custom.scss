@@ -365,6 +365,9 @@ select.form-control {
 .select2-container--default .select2-search--inline .select2-search__field {
 	width: 100% !important;
 }
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+	background-color: $purple !important;
+}
 
 .form-control {
 	color: #24044A;
@@ -1438,6 +1441,6 @@ header {
 	}
 
 	.wizard-footer {
-		padding: 0;
+		padding: 0 !important;
 	}
 }
