@@ -5,7 +5,7 @@
 <div class="container ">
     <div class="row justify-content-center">
         <div class="col-sm-9">
-            <h2>Your Listings</h2>
+            <h2>Your Wishlist</h2>
         </div>
         <div class="w-100"></div>
         <div class="col-sm-9">
