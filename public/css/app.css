@@ -10525,6 +10525,10 @@ h6,
 
 /*---------- BUTTONS ----------*/
 
+button:focus {
+  outline: none;
+}
+
 .btn {
   height: 50px;
   min-width: 140px;
@@ -10534,8 +10538,8 @@ h6,
 }
 
 .btn:focus {
-  -webkit-box-shadow: 0 0 0 0.2rem rgba(82, 82, 82, 0.2) !important;
-  box-shadow: 0 0 0 0.2rem rgba(82, 82, 82, 0.2) !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
   outline: none;
 }
 
@@ -10670,6 +10674,10 @@ h6,
   color: #5839b8;
 }
 
+.buttonTitle {
+  text-align: right;
+}
+
 .buttonTitle .btns {
   display: inline-block;
 }
@@ -10686,11 +10694,22 @@ h6,
 
 @media (max-width: 767px) {
   .buttonTitle .btn {
-    min-width: 48px;
+    min-width: 50%;
+    /*span {
+				display: none;
+			}*/
   }
+}
 
-  .buttonTitle .btn span {
-    display: none;
+@media (max-width: 767px) {
+  .buttonTitle {
+    text-align: left;
+  }
+}
+
+@media (max-width: 767px) {
+  .btns-bottom .btn {
+    min-width: 100%;
   }
 }
 
@@ -10839,6 +10858,15 @@ select.form-control {
   fill: #b7adcf;
 }
 
+.btn-select .select2-selection__arrow,
+.btn-select .select2-container--default .select2-selection--single .select2-selection__arrow {
+  display: none;
+}
+
+.btn-select .select2-container--default .select2-selection--single .select2-selection__clear {
+  right: 20px;
+}
+
 .select2-container .select2-selection--single,
 .select2-selection--multiple {
   height: 50px !important;
@@ -10884,6 +10912,10 @@ select.form-control {
 
 .select2-container--default .select2-search--inline .select2-search__field {
   width: 100% !important;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background-color: #5839b8 !important;
 }
 
 .form-control {
@@ -11199,6 +11231,7 @@ select.form-control {
 #mainNav .btn-outline-white:hover {
   background: #5839b8;
   border-color: #5839b8;
+  color: #fff !important;
 }
 
 .navbar {
@@ -11213,14 +11246,26 @@ select.form-control {
   }
 }
 
+.navbar .nav-link {
+  font-weight: bold;
+}
+
+.navbar .nav-link:hover {
+  color: #2fd6bf !important;
+}
+
+.nav-link {
+  font-weight: bold;
+}
+
 .navbar-nav .btn-primary {
   height: 40px;
   line-height: 40px;
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .navbar-nav .divider {
-  background: #443b4e;
+  background: #1a719a;
   width: 1px;
   margin: 0 20px 0 30px;
 }
@@ -11236,9 +11281,9 @@ select.form-control {
   top: 2px;
 }
 
-.navbar-dark .navbar-toggler {
-  border: none;
-}
+/*.navbar-dark .navbar-toggler {
+	border: none;
+}*/
 
 .nav-item {
   padding: 0 10px;
@@ -11292,15 +11337,34 @@ select.form-control {
   background: transparent;
   -webkit-box-shadow: none !important;
   box-shadow: none !important;
-  height: 80px;
+  min-height: 80px;
 }
 
 .navbar-home .nav-link {
   color: #fff;
 }
 
+@media (max-width: 767px) {
+  .navbar-home {
+    /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#2a008e+0,26d0ce+100 */
+    background: #2a008e;
+    /* Old browsers */
+    /* FF3.6-15 */
+    /* Chrome10-25,Safari5.1-6 */
+    background: linear-gradient(135deg, #2a008e 0%, #26d0ce 100%);
+    /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#2a008e', endColorstr='#26d0ce',GradientType=1 );
+    /* IE6-9 fallback on horizontal gradient */
+    min-height: 57px;
+    height: auto;
+    -webkit-box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2);
+    box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2);
+  }
+}
+
 .navbar-shrink,
-body.body-login .navbar-home {
+body.body-login .navbar-home,
+.navbar-dashboard {
   /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#2a008e+0,26d0ce+100 */
   background: #2a008e;
   /* Old browsers */
@@ -11312,12 +11376,19 @@ body.body-login .navbar-home {
   /* IE6-9 fallback on horizontal gradient */
   -webkit-box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2) !important;
   box-shadow: 0px 2px 40px 0px rgba(0, 0, 0, 0.2) !important;
-  height: 57px;
+  min-height: 57px;
 }
 
 .navbar-shrink .nav-link,
-body.body-login .navbar-home .nav-link {
+body.body-login .navbar-home .nav-link,
+.navbar-dashboard .nav-link {
   color: #fff;
+}
+
+.navbar-dashboard .navbar-collapse {
+  border: none;
+  margin-top: 0;
+  padding: 0;
 }
 
 .navbar-brand img {
@@ -11325,8 +11396,43 @@ body.body-login .navbar-home .nav-link {
   height: auto;
 }
 
-.nav-link {
-  font-weight: bold;
+.dropdown-menu {
+  border: none;
+  -webkit-box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 767px) {
+  .navbar-collapse {
+    border-top: 1px solid #197ba9;
+    margin-top: 10px;
+    padding: 10px 0 20px;
+  }
+
+  .navbar-collapse .ml-auto {
+    border-top: 1px solid #197ba9;
+    padding: 20px 0 0;
+    margin-top: 15px;
+  }
+
+  .navbar-collapse .ml-auto .nav-item {
+    margin-bottom: 10px;
+  }
+
+  .navbar-collapse .nav-item {
+    padding: 0;
+  }
+
+  .navbar-collapse .nav-link {
+    padding: 1rem 0;
+  }
+
+  .navbar-dashboard .btn-primary {
+    width: 100%;
+    height: 50px;
+    line-height: 50px;
+    margin-top: 0;
+  }
 }
 
 /*---------- PAGINATION ---------*/
@@ -11871,10 +11977,15 @@ header .btn-primary {
 }
 
 .nav-item .user-avatar {
-  padding: 10px;
-  border-radius: 50%;
+  border-radius: 4px;
   background: #5839b8;
-  background: #5839b8;
+  height: 30px;
+  padding: 11px 12px;
+  line-height: 29px;
+}
+
+.nav-item .dropdown-toggle::after {
+  display: none;
 }
 
 .emptyState .material-icons {
@@ -11978,5 +12089,23 @@ header .btn-primary {
   .mobilesortsidenav a {
     font-size: 18px;
   }
+}
+
+@media (max-width: 767px) {
+  .select2-container {
+    width: initial !important;
+  }
+}
+
+/*---------- WIZARD ----------*/
+
+.wizard-card .moving-tab {
+  background: #5839b8 !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+}
+
+.wizard-card .wizard-footer {
+  padding: 0 !important;
 }
 

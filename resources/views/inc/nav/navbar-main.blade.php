@@ -1,19 +1,11 @@
-<nav class="navbar navbar-expand-md navbar-dark bg-dark-purple">
-    <a class="navbar-brand" href="/listing/all">gem</a>
+<nav id="mainNav" class="navbar navbar-expand-md navbar-dashboard">
+    <a class="navbar-brand" href="/"><img src="/storage/images/landing/gemhead-logo.png" alt="Gemhead Logo" class="img-fluid"></a>
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
+        <i class="material-icons">menu</i>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarsExampleDefault">
-    <ul class="navbar-nav mr-auto">
-        
-        
-    </ul>
-    <!-- <form class="form-inline my-2 my-lg-0">
-        <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search">
-        <button class="btn btn-outline-success my-2 my-sm-0 mr-sm-2" type="submit">Search</button>  
-    </form> -->
-    <ul class="navbar-nav ml-auto">
+        <ul class="navbar-nav ml-auto">
             <li class="nav-item">
                 <a href="/listing/create" class="btn btn-primary">Create New Listing</a>
             </li>
@@ -37,7 +29,7 @@
         @endif
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <span class="mr-sm-2 user-avatar">{{Auth::user()->initials}}</span>
+                    <span class="mr-sm-2 user-avatar">{{Auth::user()->initials}}</span>
                 </a>
                 <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
                 <strong class="dropdown-item" href="javascript:void(0);">{{Auth::user()->name}}</strong>
