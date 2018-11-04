@@ -36,7 +36,7 @@ class ListingsController extends Controller
     public function getAll()
     {
         $userId = Auth::id();
-        $categories = Category::pluck('subname', 'id');
+        $categories = Category::orderBy('subname', 'ASC')->pluck('subname', 'id');
         $locations = Location::pluck('city', 'id');
         $alllocations = Location::orderBy('country', 'ASC')->
             orderBy('province', 'ASC')->
@@ -171,7 +171,7 @@ class ListingsController extends Controller
         $cid = Route::input('cid');
         $category = Category::find($cid);
         $userId = Auth::id();
-        $categories = Category::pluck('subname', 'id');
+        $categories = Category::orderBy('subname', 'ASC')->pluck('subname', 'id');
         $alllocations = Location::orderBy('country', 'ASC')->
             orderBy('province', 'ASC')->
             orderBy('city', 'ASC')->
@@ -404,7 +404,7 @@ class ListingsController extends Controller
     public function create()
     {
         // $categories = Category::pluck('name', 'id');
-        $categories = Category::get();
+        $categories = Category::orderBy('subname', 'ASC')->get();
         $countries = Location::groupBy('country')->pluck('country','country');
         $locations = Location::orderBy('country', 'ASC')->
             orderBy('province', 'ASC')->
@@ -593,7 +593,7 @@ class ListingsController extends Controller
         if(empty($listing) == 1){
             return redirect('/listing')->with('error','No Listing Found.');   
         }
-        $categories = Category::get();
+        $categories = Category::orderBy('subname', 'ASC')->get();
         $countries = Location::groupBy('country')->pluck('country','country');
         $provinces = Location::groupBy('province')->where('country', '=', $listing->location->country)->pluck('province','province');
         $cities = Location::groupBy('city')->where([
