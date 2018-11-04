@@ -7,7 +7,7 @@
 			</div>
 			<div class="col-sm-8 links">
 				<div class="links">
-					<a href="/howitworks" class="nav-link">HOW IT WORKS</a>
+					<a href="/how-it-works" class="nav-link">HOW IT WORKS</a>
 					<a href="/about" class="nav-link">ABOUT</a>
 					<a href="/terms" class="nav-link">TERMS</a>
 					<a href="/dataprivacy" class="nav-link">PRIVACY POLICY</a>
