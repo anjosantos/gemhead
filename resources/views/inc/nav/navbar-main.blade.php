@@ -11,7 +11,10 @@
             </li>
             <li class="divider"></li>
             <li class="{{(strpos(Request::path(), 'listing') === 0 && strpos(Request::path(), 'listing/create') !== 0 && strpos(Request::path(), 'listing/all') !== 0) ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">            
-                <a class="nav-link" href="/listing" data-toggle="tooltip" data-placement="bottom" title="Listings"><i class="material-icons">dashboard</i> <span class="d-md-none" style="vertical-align: super;">Listings</span></a>
+                <a class="nav-link" href="/listing/all" data-toggle="tooltip" data-placement="bottom" title="Search"><i class="material-icons">search</i> <span class="d-md-none" style="vertical-align: super;">Search</span></a>
+            </li>
+            <li class="{{(strpos(Request::path(), 'listing') === 0 && strpos(Request::path(), 'listing/create') !== 0 && strpos(Request::path(), 'listing/all') !== 0) ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">            
+                <a class="nav-link" href="/listing" data-toggle="tooltip" data-placement="bottom" title="Wishlist"><i class="material-icons">star</i> <span class="d-md-none" style="vertical-align: super;">Wishlist</span></a>
             </li>
             <li class="{{strpos(Request::path(), 'message') === 0 ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
                 <a class="nav-link" href="/message" data-toggle="tooltip" data-placement="bottom" title="Messages"><i class="material-icons">forum</i> <span class="d-md-none" style="vertical-align: super;">Messages</span></a>
