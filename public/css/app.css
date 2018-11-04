@@ -12109,3 +12109,7 @@ header .btn-primary {
   padding: 0 !important;
 }
 
+.public-page {
+  height: 340px !important;
+}
+
