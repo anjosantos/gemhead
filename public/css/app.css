@@ -12156,3 +12156,11 @@ header .btn-primary {
   height: 340px !important;
 }
 
+.register-terms {
+  font-size: 12px;
+}
+
+.register-terms a {
+  color: #5839b8;
+}
+
