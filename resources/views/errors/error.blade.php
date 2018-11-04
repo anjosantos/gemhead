@@ -1,11 +1,16 @@
-@extends('layouts.main')
+@extends('layouts.login')
 
 @section('content')
-<h1>Error</h1>
+<div class="container">
+    <div class="row justify-content-center mb-5">
+    	<div class="col-sm-8 text-center mt-4">
+    		<img src="/storage/images/landing/empty.svg" class="img-fluid" width="400px">
+    		<h1 class="mt-4">Error!</h1>
+    		<p>Looks like you're lost! The you were looking for doesn't exist.</p>
+    		<a href="/" class="btn btn-primary">Back to Home</a>
 
-@endsection
+    	</div>
+    </div>
+</div>
 
-@section('sidebar')
-    @parent
-    <p>This is appended to sidebar</p>
 @endsection
