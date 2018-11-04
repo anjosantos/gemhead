@@ -11212,6 +11212,13 @@ select.form-control {
   background: #f0eef5;
 }
 
+.card-notification .material-icons {
+  background: -webkit-linear-gradient(-30deg, #2a008e 0%, #26d0ce 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 120px;
+}
+
 /*---------- NAVIGATION ----------*/
 
 .navbar-dark .navbar-nav .nav-link:hover,
@@ -11250,8 +11257,25 @@ select.form-control {
   font-weight: bold;
 }
 
+.navbar .nav-link span {
+  -webkit-transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease-in-out;
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .navbar .nav-link span {
+    -webkit-transition: none;
+    transition: none;
+  }
+}
+
 .navbar .nav-link:hover {
   color: #2fd6bf !important;
+}
+
+.navbar .nav-link:hover span {
+  color: #fff !important;
+  background: #7357cc !important;
 }
 
 .nav-link {
@@ -11749,11 +11773,18 @@ header .btn-primary {
   padding: 2px 8px;
   border-radius: 4px;
   position: absolute;
-  background: #17C37B;
   font-size: 0.8rem;
   top: 8px;
   left: 8px;
   color: #fff;
+}
+
+.item-status.active {
+  background: #17C37B;
+}
+
+.item-status.inactive {
+  background: #EF3E4A;
 }
 
 .item-show {
@@ -11785,6 +11816,18 @@ header .btn-primary {
   border-radius: 4px;
   color: #867f90;
   display: inline;
+}
+
+.item .lead.active,
+.item-show .lead.active {
+  background: #17C37B;
+  color: #fff;
+}
+
+.item .lead.inactive,
+.item-show .lead.inactive {
+  background: #EF3E4A;
+  color: #fff;
 }
 
 .convos {
@@ -12107,5 +12150,17 @@ header .btn-primary {
 
 .wizard-card .wizard-footer {
   padding: 0 !important;
+}
+
+.public-page {
+  height: 340px !important;
+}
+
+.register-terms {
+  font-size: 12px;
+}
+
+.register-terms a {
+  color: #5839b8;
 }
 

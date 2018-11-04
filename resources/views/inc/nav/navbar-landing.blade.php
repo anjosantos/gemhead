@@ -7,7 +7,7 @@
         <div class="collapse navbar-collapse" id="navbarMenu">
             <ul class="navbar-nav mr-auto">
                 <li class="{{Request::is('howitworks') ? Config::get('constants.activity_status.ACTIVE') : ''}} nav-item">
-                <a class="nav-link" href="/howitworks">HOW IT WORKS</a>
+                <a class="nav-link" href="/how-it-works">HOW IT WORKS</a>
                 </li>
                 <li class="{{Request::is('about') ? Config::get('constants.activity_status.ACTIVE') : ''}} nav-item">
                 <a class="nav-link" href="/about">ABOUT</a>

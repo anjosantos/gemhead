@@ -1,23 +1,19 @@
-@extends('layouts.landing')
+@extends('layouts.login')
 
 @section('content')
-    <div class="container">
-            <div class="row">
-                <div class="col-md-8 col-md-offset-2">
-                <div class="panel panel-default">
-                    <div class="panel-heading">Registration Confirmed</div>
-                    <div class="panel-body">
-                        Your Email is successfully verified. Click here to <a href="{{ url('/login') }}">login</a>
-                    </div>
+<div class="container">
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-6">
+            <div class="card card-nohover mb-5 card-notification">
+                <div class="card-body text-center">
+                    <i class="material-icons mt-4">email</i>
+                    <h4 class="mt-2 mb-2">Your email is now verified!</h4>
+                    <p>Log into your account to start posting your wishlist.</p>
+                    <a href="{{ url('/login') }}" class="btn btn-primary mb-4">Login</a>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-
-@endsection
-
-@section('sidebar')
-    @parent
-    <p>This is appended to sidebar</p>
 @endsection

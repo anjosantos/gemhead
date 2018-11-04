@@ -634,6 +634,15 @@ select.form-control {
 	background: $very-light-purple;
 }
 
+.card-notification {
+	.material-icons {
+		background: -webkit-linear-gradient(-30deg, #2a008e 0%, #26d0ce 100%);
+	    -webkit-background-clip: text;
+	    -webkit-text-fill-color: transparent;
+	    font-size: 120px;
+	}
+}
+
 
 /*---------- NAVIGATION ----------*/
 .navbar-dark .navbar-nav .nav-link:hover, 
@@ -662,9 +671,17 @@ select.form-control {
 
 	.nav-link {
 		font-weight: bold;
+		
+		span {
+			@include transition;
+		}
 
 		&:hover {
 			color: #2fd6bf !important;
+			span {
+				color: #fff !important;
+				background: #7357cc !important;
+			}
 		}
 	}
 }
@@ -1102,11 +1119,16 @@ header {
 	padding: 2px 8px;
 	@include border-radius(4px);
 	position: absolute;
-    background: $green;
     font-size: 0.8rem;
     top: 8px;
     left: 8px;
     color: #fff;
+    &.active {
+    	background: $green;
+    }
+    &.inactive {
+    	background: $red;
+    }
 }
 
 .item-show {
@@ -1139,6 +1161,14 @@ header {
 	    @include border-radius(4px);
 	    color: #867f90;
 	    display: inline;
+	    &.active {
+	    	background: $green;
+	    	color: #fff;
+	    }
+	    &.inactive {
+	    	background: $red;
+	    	color: #fff;
+	    }
 	}
 }
 
@@ -1442,5 +1472,17 @@ header {
 
 	.wizard-footer {
 		padding: 0 !important;
+	}
+}
+
+
+.public-page {
+	height: 340px !important;
+}
+
+.register-terms {
+	font-size: 12px;
+	a {
+		color: $purple;
 	}
 }

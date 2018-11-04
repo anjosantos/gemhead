@@ -71,7 +71,11 @@
                             
                             <div class="w-100"></div>
 
-                            <div class="col-md-6 text-center mt-4">
+                            <div class="col-md-8">
+                                <p class="register-terms">By creating an account, you hereby agree to Gemhead's <a href="/terms" target="_blank">Terms and Conditions</a> and <a href="/privacy-policy" target="_blank">Privacy Policy</a>.</p>
+                            </div>
+
+                            <div class="col-md-6 text-center mt-3 mb-3">
                                 <button type="submit" class="btn btn-primary">
                                     {{ __('Register') }}
                                 </button>
