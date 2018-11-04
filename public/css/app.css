@@ -11212,6 +11212,13 @@ select.form-control {
   background: #f0eef5;
 }
 
+.card-notification .material-icons {
+  background: -webkit-linear-gradient(-30deg, #2a008e 0%, #26d0ce 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 120px;
+}
+
 /*---------- NAVIGATION ----------*/
 
 .navbar-dark .navbar-nav .nav-link:hover,
