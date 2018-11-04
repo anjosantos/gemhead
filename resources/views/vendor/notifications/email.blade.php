@@ -206,7 +206,7 @@
         </div>
         <!-- Preview Text Spacing Hack : END -->
 
-        <div style="max-width: 600px; margin: 0 auto;" class="email-container">
+        <div style="max-width: 600px; margin: 0 auto; padding-top: 20px;" class="email-container">
             <!--[if mso]>
             <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="600">
             <tr>
@@ -214,7 +214,7 @@
             <![endif]-->
 
             <!-- Email Body : BEGIN -->
-            <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: 0 auto; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1); border-radius: 4px; overflow: hidden; margin-top: 20px !important;">
+            <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: 0 auto; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1); border-radius: 4px; overflow: hidden;">
                 <!-- Email Header : BEGIN -->
                 <tr style="background: #2a008e; background: linear-gradient(135deg, #2a008e 0%, #26d0ce 100%);">
                     <td style="padding: 20px; text-align: left">
