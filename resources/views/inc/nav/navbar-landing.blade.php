@@ -1,6 +1,6 @@
 <nav id="mainNav" class="navbar navbar-home fixed-top navbar-expand-md">
     <div class="container">
-        <a class="navbar-brand" href="/"><img src="/storage/images/landing/gemhead-logo.png" alt="Gemhead Logo" class="img-fluid"></a>
+        <a class="navbar-brand" href="/"><img src="/images/gemhead-logo.png" alt="Gemhead Logo" class="img-fluid"></a>
         <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
             <i class="material-icons">menu</i>
         </button>

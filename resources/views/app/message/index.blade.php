@@ -24,7 +24,7 @@
                 <div role="tabpanel" class="tab-pane fade active show" id="guests">
                     @if(empty($messagesFromGuests))
                         <div class="emptyState text-center mt-4">
-                            <img src="/storage/images/landing/no-message.svg" class="img-fluid" width="400px">
+                            <img src="/images/no-message.svg" class="img-fluid" width="400px">
                             <h4 class="mt-4">You don't have any messages yet!</h4>
                         </div>
                     @endif
@@ -54,7 +54,7 @@
                 <div role="tabpanel" class="tab-pane fade" id="conversations">
                     @if(empty($convos))
                         <div class="emptyState text-center mt-4">
-                            <img src="/storage/images/landing/no-message.svg" class="img-fluid" width="400px">
+                            <img src="/images/no-message.svg" class="img-fluid" width="400px">
                             <h4 class="mt-4">You don't have any messages yet!</h4>
                         </div>
                     @endif
