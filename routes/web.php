@@ -12,7 +12,10 @@
 */
 
 Route::get('/', 'PagesController@getLanding');
+Route::get('/howitworks', 'PagesController@getHowitworks');
 Route::get('/about', 'PagesController@getAbout');
+Route::get('/terms', 'PagesController@getTerms');
+Route::get('/dataprivacy', 'PagesController@getDataprivacy');
 Route::get('/listing/all', 'ListingsController@getAll')->name('listing.all');
 Route::get('/listing/category/{cid}', 'ListingsController@getAllCategory')->name('listing.category');
 Route::get('/login', 'PagesController@getLogin');

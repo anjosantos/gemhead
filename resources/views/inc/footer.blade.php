@@ -7,10 +7,10 @@
 			</div>
 			<div class="col-sm-8 links">
 				<div class="links">
-					<a href="/" class="nav-link">ABOUT</a>
+					<a href="/about" class="nav-link">ABOUT</a>
 					<a href="/" class="nav-link">CONTACT</a>
-					<a href="/" class="nav-link">TERMS</a>
-					<a href="/" class="nav-link">DATA PRIVACY</a>
+					<a href="/terms" class="nav-link">TERMS</a>
+					<a href="/dataprivacy" class="nav-link">DATA PRIVACY</a>
 				</div>
 				<div class="copyright">
 					<p>&copy; Gemhead 2018. All rights reserved.</p>
