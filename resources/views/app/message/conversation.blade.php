@@ -17,7 +17,7 @@
                     </div>
                     <hr class="m-0">
                     <div class="text-center bottomBtn">
-                        <a href="{{ URL::previous() }}" class="btn btn-white"><i class="material-icons">arrow_back</i> Back</a>
+                        <a href="{{ route('listing.show', ['listing' => $listing->id]) }}" class="btn btn-white"><i class="material-icons">arrow_back</i> Back</a>
                     </div>
                 </div>
             </div>
