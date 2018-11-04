@@ -10,7 +10,7 @@
 					<a href="/how-it-works" class="nav-link">HOW IT WORKS</a>
 					<a href="/about" class="nav-link">ABOUT</a>
 					<a href="/terms" class="nav-link">TERMS</a>
-					<a href="/privacy-policy'" class="nav-link">PRIVACY POLICY</a>
+					<a href="/privacy-policy" class="nav-link">PRIVACY POLICY</a>
 				</div>
 				<div class="copyright">
 					<p>&copy; Gemhead 2018. All rights reserved.</p>
