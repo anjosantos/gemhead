@@ -22,23 +22,23 @@
                             <div class="item-thumbnail" style="background: url(/storage/images/{{$listing->image}}) center center; background-size: cover;">
                                 <div class="item-image">
                                     <div class="wrapper">
-                                        @if($listing->status == "inactive")
+                                        @if($listing->status == Config::get('constants.activity_status.INACTIVE'))
                                             <div class="item-status inactive">
                                                 <span>Inactive</span>
                                             </div>
-                                        @elseif($listing->status == "active")
+                                        @elseif($listing->status == Config::get('constants.activity_status.ACTIVE'))
                                             <div class="item-status active">
-                                                <span>Inactive</span>
+                                                <span>Active</span>
                                             </div>
                                         @endif
                                         <div class="item-buttons">
                                             <button onclick="location.href='/listing/{{$listing->id}}/edit';" class="btn-edit" data-toggle="tooltip" data-placement="bottom" title="Edit"><i class="material-icons">edit</i></button>
 
-                                            @if($listing->status == "inactive")
+                                            @if($listing->status == Config::get('constants.activity_status.INACTIVE'))
                                                 {!! Form::open(['url' => '/listing/activate/'.$listing->id, 'method' => 'GET', 'id' => 'formActivateListing'.$listing->id]) !!}
                                                     <button type="button" class="btn-archive" data-toggle="modal" data-target="#modalActivateListing" onclick="document.getElementById('modalActivateListingForm').value = 'formActivateListing{{$listing->id}}'"><i class="material-icons">unarchive</i></button>
                                                 {!! Form::close() !!}
-                                            @elseif($listing->status == "active")
+                                            @elseif($listing->status == Config::get('constants.activity_status.ACTIVE'))
                                                 {!! Form::open(['url' => '/listing/deactivate/'.$listing->id, 'method' => 'GET', 'id' => 'formDeactivateListing'.$listing->id]) !!}
                                                     <button type="button" class="btn-archive" data-toggle="modal" data-target="#modalDeactivateListing" onclick="document.getElementById('modalDeactivateListingForm').value = 'formDeactivateListing{{$listing->id}}'"><i class="material-icons">archive</i></button>
                                                 {!! Form::close() !!}
