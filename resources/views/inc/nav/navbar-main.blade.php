@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-md navbar-dashboard">
+<nav id="mainNav" class="navbar navbar-expand-md navbar-dashboard">
     <a class="navbar-brand" href="/"><img src="/storage/images/landing/gemhead-logo.png" alt="Gemhead Logo" class="img-fluid"></a>
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
         <i class="material-icons">menu</i>

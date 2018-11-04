@@ -10538,8 +10538,8 @@ button:focus {
 }
 
 .btn:focus {
-  -webkit-box-shadow: 0 0 0 0.2rem rgba(82, 82, 82, 0.2) !important;
-  box-shadow: 0 0 0 0.2rem rgba(82, 82, 82, 0.2) !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
   outline: none;
 }
 
@@ -10674,6 +10674,10 @@ button:focus {
   color: #5839b8;
 }
 
+.buttonTitle {
+  text-align: right;
+}
+
 .buttonTitle .btns {
   display: inline-block;
 }
@@ -10690,11 +10694,22 @@ button:focus {
 
 @media (max-width: 767px) {
   .buttonTitle .btn {
-    min-width: 48px;
+    min-width: 50%;
+    /*span {
+				display: none;
+			}*/
   }
+}
 
-  .buttonTitle .btn span {
-    display: none;
+@media (max-width: 767px) {
+  .buttonTitle {
+    text-align: left;
+  }
+}
+
+@media (max-width: 767px) {
+  .btns-bottom .btn {
+    min-width: 100%;
   }
 }
 
@@ -11212,6 +11227,7 @@ select.form-control {
 #mainNav .btn-outline-white:hover {
   background: #5839b8;
   border-color: #5839b8;
+  color: #fff !important;
 }
 
 .navbar {
@@ -11231,7 +11247,7 @@ select.form-control {
 }
 
 .navbar .nav-link:hover {
-  color: #2fd6bf;
+  color: #2fd6bf !important;
 }
 
 .nav-link {
@@ -12083,5 +12099,9 @@ header .btn-primary {
   background: #5839b8 !important;
   -webkit-box-shadow: none !important;
   box-shadow: none !important;
+}
+
+.wizard-card .wizard-footer {
+  padding: 0;
 }
 

@@ -79,11 +79,11 @@ $(document).ready(function(){
     <div class="row justify-content-center">
         <div class="col-md-9">
             <div class="row">
-                <div class="col-6">
+                <div class="col-sm-6">
                     <h2>Edit Listing</h2>
                 </div>
                 
-                <div class="col-6 buttonTitle text-right">
+                <div class="col-sm-6 buttonTitle">
                     @if($listing->status == "inactive")
                         {!! Form::open(['url' => '/listing/activate/'.$listing->id, 'method' => 'GET', 'id' => 'formActivateListing'.$listing->id, 'class'=>'btns']) !!}
                             <button type="button" class="btn btn-outline-md-default" data-toggle="modal" data-target="#modalActivateListing" onclick="document.getElementById('modalActivateListingForm').value = 'formActivateListing{{$listing->id}}'"><i class="material-icons">unarchive</i> <span>Restore</span></button>
@@ -136,19 +136,28 @@ $(document).ready(function(){
                         </div>
                         <div class="col-sm-12 mb-3">
                             <label for="category" class="col-form-label">Category</label>
-                            <select class="form-control category" id="category" name="category">
-                                <option value="">Pick a Category...</option>
-                                @foreach($categories as $category)
-                                    <option {{$listing->category_id == $category->id ? 'selected="selected"' : ''}} value="{{$category->id}}">{{$category->subname}}</option>
-                                @endforeach
-                            </select>
+                            <div class="btn-select">
+                                <select class="form-control category" id="category" name="category">
+                                    <option value="">Pick a Category...</option>
+                                    @foreach($categories as $category)
+                                        <option {{$listing->category_id == $category->id ? 'selected="selected"' : ''}} value="{{$category->id}}">{{$category->subname}}</option>
+                                    @endforeach
+                                </select>
+                                <svg class="shopee-svg-icon icon-arrow-down-small" viewBox="0 0 10 6"><path d="M9.7503478 1.37413402L5.3649665 5.78112957c-.1947815.19574157-.511363.19651982-.7071046.00173827a.50153763.50153763 0 0 1-.0008702-.00086807L.2050664 1.33007451l.0007126-.00071253C.077901 1.18820749 0 1.0009341 0 .79546595 0 .35614224.3561422 0 .7954659 0c.2054682 0 .3927416.07790103.5338961.20577896l.0006632-.00066318.0226101.02261012a.80128317.80128317 0 0 1 .0105706.0105706l3.3619016 3.36190165c.1562097.15620972.4094757.15620972.5656855 0a.42598723.42598723 0 0 0 .0006944-.00069616L8.6678481.20650022l.0009529.0009482C8.8101657.07857935 8.9981733 0 9.2045341 0 9.6438578 0 10 .35614224 10 .79546595c0 .20495443-.077512.39180497-.2048207.53283641l.0003896.00038772-.0096728.00972053a.80044712.80044712 0 0 1-.0355483.03572341z" fill-rule="nonzero"></path></svg>
+                            </div>
+                            
+
                         </div>
 
                         <div id="attributes" class="col-sm-12">{!!$attributeshtml!!}</div>
 
                         <div class="col-sm-6 mb-3">
                             {{Form::label('condition', 'Condition', ['class'=>'col-form-label'])}}
-                            {{Form::select('condition', $conditions, $listing->condition, ['class' => 'form-control'])}}
+                            <div class="btn-select">
+                                {{Form::select('condition', $conditions, $listing->condition, ['class' => 'form-control'])}}
+                                <svg class="shopee-svg-icon icon-arrow-down-small" viewBox="0 0 10 6"><path d="M9.7503478 1.37413402L5.3649665 5.78112957c-.1947815.19574157-.511363.19651982-.7071046.00173827a.50153763.50153763 0 0 1-.0008702-.00086807L.2050664 1.33007451l.0007126-.00071253C.077901 1.18820749 0 1.0009341 0 .79546595 0 .35614224.3561422 0 .7954659 0c.2054682 0 .3927416.07790103.5338961.20577896l.0006632-.00066318.0226101.02261012a.80128317.80128317 0 0 1 .0105706.0105706l3.3619016 3.36190165c.1562097.15620972.4094757.15620972.5656855 0a.42598723.42598723 0 0 0 .0006944-.00069616L8.6678481.20650022l.0009529.0009482C8.8101657.07857935 8.9981733 0 9.2045341 0 9.6438578 0 10 .35614224 10 .79546595c0 .20495443-.077512.39180497-.2048207.53283641l.0003896.00038772-.0096728.00972053a.80044712.80044712 0 0 1-.0355483.03572341z" fill-rule="nonzero"></path></svg>
+                            </div>
+
                         </div>
                         <div class="col-sm-6 mb-3">
                             {{Form::label('budget', 'Budget', ['class'=>'col-form-label'])}}
@@ -157,13 +166,21 @@ $(document).ready(function(){
 
                         <div class="col-sm-6 mb-3">
                             {{Form::label('country', 'Country', ['class'=>'col-form-label'])}}
-                            {{Form::select('country', $countries, $listing->location->country, ['class' => 'form-control'])}}
+                            <div class="btn-select">
+                                {{Form::select('country', $countries, $listing->location->country, ['class' => 'form-control'])}}
+                                <svg class="shopee-svg-icon icon-arrow-down-small" viewBox="0 0 10 6"><path d="M9.7503478 1.37413402L5.3649665 5.78112957c-.1947815.19574157-.511363.19651982-.7071046.00173827a.50153763.50153763 0 0 1-.0008702-.00086807L.2050664 1.33007451l.0007126-.00071253C.077901 1.18820749 0 1.0009341 0 .79546595 0 .35614224.3561422 0 .7954659 0c.2054682 0 .3927416.07790103.5338961.20577896l.0006632-.00066318.0226101.02261012a.80128317.80128317 0 0 1 .0105706.0105706l3.3619016 3.36190165c.1562097.15620972.4094757.15620972.5656855 0a.42598723.42598723 0 0 0 .0006944-.00069616L8.6678481.20650022l.0009529.0009482C8.8101657.07857935 8.9981733 0 9.2045341 0 9.6438578 0 10 .35614224 10 .79546595c0 .20495443-.077512.39180497-.2048207.53283641l.0003896.00038772-.0096728.00972053a.80044712.80044712 0 0 1-.0355483.03572341z" fill-rule="nonzero"></path></svg>
+                            </div>
+
                         </div>
                         <div class="col-sm-6 mb-3">
                             <label for="category" class="col-form-label">City</label>
-                            <select class="form-control city" id="city" name="city">
-                            {!!$provinceshtml!!}
-                            </select>
+                            <div class="btn-select">
+                                <select class="form-control city" id="city" name="city">
+                                {!!$provinceshtml!!}
+                                </select>
+                                <svg class="shopee-svg-icon icon-arrow-down-small" viewBox="0 0 10 6"><path d="M9.7503478 1.37413402L5.3649665 5.78112957c-.1947815.19574157-.511363.19651982-.7071046.00173827a.50153763.50153763 0 0 1-.0008702-.00086807L.2050664 1.33007451l.0007126-.00071253C.077901 1.18820749 0 1.0009341 0 .79546595 0 .35614224.3561422 0 .7954659 0c.2054682 0 .3927416.07790103.5338961.20577896l.0006632-.00066318.0226101.02261012a.80128317.80128317 0 0 1 .0105706.0105706l3.3619016 3.36190165c.1562097.15620972.4094757.15620972.5656855 0a.42598723.42598723 0 0 0 .0006944-.00069616L8.6678481.20650022l.0009529.0009482C8.8101657.07857935 8.9981733 0 9.2045341 0 9.6438578 0 10 .35614224 10 .79546595c0 .20495443-.077512.39180497-.2048207.53283641l.0003896.00038772-.0096728.00972053a.80044712.80044712 0 0 1-.0355483.03572341z" fill-rule="nonzero"></path></svg>
+                            </div>
+
                         </div>
 
                         <div class="col-sm-12 mb-3">
@@ -171,13 +188,18 @@ $(document).ready(function(){
                             {{Form::textarea('description', $listing->description, ['class' => 'form-control'])}}
                         </div>
                         
-                        <div class="col-sm-6 text-left mb-3">
-                            <a class="btn btn-default" href="{{ url()->previous() }}">Cancel</a>
+                        <div class="col-sm-12 btns-bottom">
+                            <div class="row">
+                                <div class="col-sm-6 order-md-first order-12 mb-3">
+                                    <a class="btn btn-default" href="{{ url()->previous() }}">Cancel</a>
+                                </div>
+                                <div class="col-sm-6 order-md-last order-1 d-flex justify-content-md-end mb-3">
+                                    {{Form::hidden('_method','PUT')}}
+                                    {{Form::submit('Save Changes', ['class' => 'btn btn-primary'])}}
+                                </div>
+                            </div>
                         </div>
-                        <div class="col-sm-6 text-right mb-3">
-                            {{Form::hidden('_method','PUT')}}
-                            {{Form::submit('Save Changes', ['class' => 'btn btn-primary'])}}
-                        </div>
+                        
                     </div>
                 </div>
             </div>

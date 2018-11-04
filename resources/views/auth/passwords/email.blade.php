@@ -2,9 +2,9 @@
 
 @section('content')
 <div class="container">
-    <div class="row justify-content-center">
+    <div class="row justify-content-center mb-5">
         <div class="col-md-6">
-            <div class="card">
+            <div class="card card-nohover">
                 <div class="card-header">
                     <div class="row justify-content-center">
                         <div class="col-md-8">
@@ -39,7 +39,7 @@
 
                             <div class="col-md-6 text-center mt-3">
                                 <button type="submit" class="btn btn-primary">
-                                    {{ __('Send Password Reset Link') }}
+                                    {{ __('Send Reset Link') }}
                                 </button>
                             </div>
 

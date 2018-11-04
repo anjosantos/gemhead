@@ -3,10 +3,10 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Basic Website</title>
+    <title>Gemhead</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">    
     @include('inc.imports')
-    <link rel="stylesheet" href="/css/signin.css">
+    <!-- <link rel="stylesheet" href="/css/signin.css"> -->
 </head>
 <body class="body-login">
     @include('inc.nav.navbar-landing')
@@ -15,12 +15,14 @@
     <div class="main container mt-4">
         <div class="row">
         
-            <div class="col-md-12 col-lg-12">
+            <div class="col-lg-12">
             @include('inc.messages')
                 @yield('content')
             </div>
         </div>
     </div>
+
+    @include('inc.footer')
     @include('inc.imports-end')
 </body>
 </html>

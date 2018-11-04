@@ -1,4 +1,4 @@
-@extends('layouts.main')
+@extends('layouts.login')
 
 @section('content')
 <script>
@@ -70,7 +70,7 @@
             </div>
         </div>
     </div>
-    <div class="row justify-content-center">
+    <div class="row justify-content-center mb-5">
         <div class="col-md-5 order-md-5">
             <div class="card card-nohover item-show mb-3">
                 <div class="card-body">
@@ -148,4 +148,5 @@
         
     </div>
 </div>
+
 @endsection
