@@ -24,6 +24,7 @@
 	@endforeach
 	@section('javascript-modal')
 
+	@foreach($modals as $modal)
 	<script>
 		$(document).ready(function(){
 			$("#{{$modal["primaryBtnId"]}}").click(function(){
@@ -31,6 +32,7 @@
 			});
 		});
 	</script>
+	@endforeach
 
 	@endsection
 @endif
