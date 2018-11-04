@@ -1,4 +1,4 @@
-@extends('layouts.login')
+@extends( Auth::check() ? 'layouts.main' : 'layouts.login' )
 
 @section('content')
 <script>

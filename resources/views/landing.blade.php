@@ -94,7 +94,7 @@
     </div>
     <div class="row">
     	<div class="col-sm-12 text-center mb-3">
-    		<a href="\" class="btn btn-primary">View All Gems</a>
+    		<a href="{{ route('listing.all') }}" class="btn btn-primary">View All Gems</a>
     	</div>
     </div>
 
