@@ -22,7 +22,9 @@
         </div>
     </div>
 
-    @include('inc.footer')
+    @if(Route::currentRouteName() == 'listing.show')
+        @include('inc.footer')
+    @endif
     @include('inc.imports-end')
 </body>
 </html>
