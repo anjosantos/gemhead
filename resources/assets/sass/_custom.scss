@@ -304,6 +304,13 @@ select.form-control {
 	    height: 1em;
 	    fill: #b7adcf;
 	}
+	.select2-selection__arrow,
+	.select2-container--default .select2-selection--single .select2-selection__arrow {
+		display: none;
+	}
+	.select2-container--default .select2-selection--single .select2-selection__clear {
+		right: 20px;
+	}
 }
 
 
@@ -1401,5 +1408,19 @@ header {
 @media (max-width: 767px){
 	.select2-container {
 		width: initial !important;
+	}
+}
+
+
+
+
+/*---------- WIZARD ----------*/
+.wizard-card {
+	.moving-tab {
+		background: $purple !important;
+		-webkit-box-shadow: none !important;
+		-moz-box-shadow: none !important;
+		box-shadow: none !important;
+		
 	}
 }

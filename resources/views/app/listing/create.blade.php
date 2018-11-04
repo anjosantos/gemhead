@@ -121,88 +121,93 @@ $(document).ready(function(){
         <div class="col-md-6">
             <!--      Wizard container        -->
             <div class="wizard-container">
-		                <div class="card wizard-card" data-color="orange" id="wizardProfile">
-                            {!! Form::open(['action' => 'ListingsController@store', 'method' => 'POST', 'enctype' => 'multipart/form-data']) !!}
-		                <!--        You can switch " data-color="purple" "  with one of the next bright colors: "green", "orange", "red", "blue"       -->
+                <div class="card wizard-card" data-color="orange" id="wizardProfile">
+                    {!! Form::open(['action' => 'ListingsController@store', 'method' => 'POST', 'enctype' => 'multipart/form-data']) !!}
+                <!--        You can switch " data-color="purple" "  with one of the next bright colors: "green", "orange", "red", "blue"       -->
 
-								<div class="wizard-navigation">
-									<ul>
-			                            <li><a href="#basic" data-toggle="tab">Basic</a></li>
-			                            <li><a href="#details" data-toggle="tab">Details</a></li>
-			                        </ul>
-								</div>
-		                        <div class="tab-content">
-		                            <div class="tab-pane" id="basic">
-		                                <div class="row">
-                                            <div class="col-sm-12 mb-3">
-                                                {{Form::label('title', 'Title', ['class'=>'col-form-label'])}}
-                                                {{Form::text('title', '', ['class' => 'form-control', 'placeholder' => 'Looking for...'])}}
-                                            </div>
-                                            <div class="col-sm-12 mb-3 category-parent">
-                                                <label for="category" class="col-form-label">Category</label>
-                                                <select class="form-control category" id="category" name="category">
-                                                    <option selected="selected" value="">Pick a Category...</option>
-                                                    @foreach($categories as $category)
-                                                        <option value="{{$category->id}}">{{$category->subname}}</option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                            <div id="attributes" class="col-sm-12"></div>
+						<div class="wizard-navigation">
+							<ul>
+	                            <li><a href="#basic" data-toggle="tab">Basic</a></li>
+	                            <li><a href="#details" data-toggle="tab">Details</a></li>
+	                        </ul>
+						</div>
+                        <div class="tab-content">
+                            <div class="tab-pane" id="basic">
+                                <div class="row">
+                                    <div class="col-sm-12 mb-3">
+                                        {{Form::label('title', 'Title', ['class'=>'col-form-label'])}}
+                                        {{Form::text('title', '', ['class' => 'form-control', 'placeholder' => 'Looking for...'])}}
+                                    </div>
+                                    <div class="col-sm-12 mb-3 category-parent">
+                                        <label for="category" class="col-form-label">Category</label>
+                                        <div class="btn-select">
+                                            <select class="form-control category" id="category" name="category">
+                                                <option selected="selected" value="">Pick a Category...</option>
+                                                @foreach($categories as $category)
+                                                    <option value="{{$category->id}}">{{$category->subname}}</option>
+                                                @endforeach
+                                            </select>
+                                            <svg class="shopee-svg-icon icon-arrow-down-small" viewBox="0 0 10 6"><path d="M9.7503478 1.37413402L5.3649665 5.78112957c-.1947815.19574157-.511363.19651982-.7071046.00173827a.50153763.50153763 0 0 1-.0008702-.00086807L.2050664 1.33007451l.0007126-.00071253C.077901 1.18820749 0 1.0009341 0 .79546595 0 .35614224.3561422 0 .7954659 0c.2054682 0 .3927416.07790103.5338961.20577896l.0006632-.00066318.0226101.02261012a.80128317.80128317 0 0 1 .0105706.0105706l3.3619016 3.36190165c.1562097.15620972.4094757.15620972.5656855 0a.42598723.42598723 0 0 0 .0006944-.00069616L8.6678481.20650022l.0009529.0009482C8.8101657.07857935 8.9981733 0 9.2045341 0 9.6438578 0 10 .35614224 10 .79546595c0 .20495443-.077512.39180497-.2048207.53283641l.0003896.00038772-.0096728.00972053a.80044712.80044712 0 0 1-.0355483.03572341z" fill-rule="nonzero"></path></svg>
                                         </div>
-		                            </div>
-		                            <div class="tab-pane" id="details">
-		                                <div class="row">
-                                            <div class="col-sm-6 mb-3">
-                                                {{Form::label('condition', 'Condition', ['class'=>'col-form-label'])}}
-                                                {{Form::select('condition', $conditions, "0", ['class' => 'form-control'])}}
-                                            </div>
-                                            <div class="col-sm-6 mb-3">
-                                                {{Form::label('budget', 'Budget', ['class'=>'col-form-label'])}}
-                                                {{Form::text('budget', '', ['class' => 'form-control', 'placeholder' => 'No Budget'])}}
-                                            </div>
+                                    </div>
+                                    <div id="attributes" class="col-sm-12"></div>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="details">
+                                <div class="row">
+                                    <div class="col-sm-6 mb-3">
+                                        {{Form::label('condition', 'Condition', ['class'=>'col-form-label'])}}
+                                        <div class="btn-select">
+                                            {{Form::select('condition', $conditions, "0", ['class' => 'form-control'])}}
+                                            <svg class="shopee-svg-icon icon-arrow-down-small" viewBox="0 0 10 6"><path d="M9.7503478 1.37413402L5.3649665 5.78112957c-.1947815.19574157-.511363.19651982-.7071046.00173827a.50153763.50153763 0 0 1-.0008702-.00086807L.2050664 1.33007451l.0007126-.00071253C.077901 1.18820749 0 1.0009341 0 .79546595 0 .35614224.3561422 0 .7954659 0c.2054682 0 .3927416.07790103.5338961.20577896l.0006632-.00066318.0226101.02261012a.80128317.80128317 0 0 1 .0105706.0105706l3.3619016 3.36190165c.1562097.15620972.4094757.15620972.5656855 0a.42598723.42598723 0 0 0 .0006944-.00069616L8.6678481.20650022l.0009529.0009482C8.8101657.07857935 8.9981733 0 9.2045341 0 9.6438578 0 10 .35614224 10 .79546595c0 .20495443-.077512.39180497-.2048207.53283641l.0003896.00038772-.0096728.00972053a.80044712.80044712 0 0 1-.0355483.03572341z" fill-rule="nonzero"></path></svg>
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="col-sm-6 mb-3">
+                                        {{Form::label('budget', 'Budget', ['class'=>'col-form-label'])}}
+                                        {{Form::text('budget', '', ['class' => 'form-control', 'placeholder' => 'No Budget'])}}
+                                    </div>
 
-                                            <!-- <div class="col-sm-6 mb-3">
-                                                {{Form::label('country', 'Country', ['class'=>'col-form-label'])}}
-                                                {{Form::select('country', $countries, $default, ['class' => 'form-control', 'placeholder' => 'Pick a Country...'])}}
-                                            </div> -->
-                                            {{Form::hidden('country', $default)}}
-                                            <div class="col-sm-12 mb-3">
-                                                <label for="category" class="col-form-label">City (Preferred Meetup)</label>
-                                                <select class="form-control city" id="city" name="city">
-                                                </select>
-                                            </div>
+                                    {{Form::hidden('country', $default)}}
+                                    <div class="col-sm-12 mb-3">
+                                        <label for="category" class="col-form-label">City (Preferred Meetup)</label>
+                                        <div class="btn-select">
+                                            <select class="form-control city" id="city" name="city">
+                                            </select><svg class="shopee-svg-icon icon-arrow-down-small" viewBox="0 0 10 6"><path d="M9.7503478 1.37413402L5.3649665 5.78112957c-.1947815.19574157-.511363.19651982-.7071046.00173827a.50153763.50153763 0 0 1-.0008702-.00086807L.2050664 1.33007451l.0007126-.00071253C.077901 1.18820749 0 1.0009341 0 .79546595 0 .35614224.3561422 0 .7954659 0c.2054682 0 .3927416.07790103.5338961.20577896l.0006632-.00066318.0226101.02261012a.80128317.80128317 0 0 1 .0105706.0105706l3.3619016 3.36190165c.1562097.15620972.4094757.15620972.5656855 0a.42598723.42598723 0 0 0 .0006944-.00069616L8.6678481.20650022l.0009529.0009482C8.8101657.07857935 8.9981733 0 9.2045341 0 9.6438578 0 10 .35614224 10 .79546595c0 .20495443-.077512.39180497-.2048207.53283641l.0003896.00038772-.0096728.00972053a.80044712.80044712 0 0 1-.0355483.03572341z" fill-rule="nonzero"></path></svg>
+                                        </div>
+                                    </div>
 
-                                            <div class="col-sm-12 mb-3">
-                                                {{Form::label('description', 'Description', ['class'=>'col-form-label'])}}
-                                                {{Form::textarea('description', '', ['class' => 'form-control', 'placeholder' => 'Tell us more about what you\'re looking for...'])}}
-                                            </div>
+                                    <div class="col-sm-12 mb-3">
+                                        {{Form::label('description', 'Description', ['class'=>'col-form-label'])}}
+                                        {{Form::textarea('description', '', ['class' => 'form-control', 'placeholder' => 'Tell us more about what you\'re looking for...'])}}
+                                    </div>
 
-                                            <div class="col-sm-12">
-                                                <label class="col-form-label">Image</label>
-                                            </div>
-                                            <div class="col-sm-12 mb-3 custom-file">
-                                                <div class="position-relative" id="imageForm">
-                                                    <input type="file" name="image" class="custom-file-input form-control" id="customFile">
-                                                    <label class="custom-file-label form-control" for="customFile">Choose file</label>
-                                                </div>
-                                            </div>
+                                    <div class="col-sm-12">
+                                        <label class="col-form-label">Image</label>
+                                    </div>
+                                    <div class="col-sm-12 mb-3 custom-file">
+                                        <div class="position-relative" id="imageForm">
+                                            <input type="file" name="image" class="custom-file-input form-control" id="customFile">
+                                            <label class="custom-file-label form-control" for="customFile">Choose file</label>
+                                        </div>
+                                    </div>
 
-		                                </div>
-		                            </div>
-		                        <div class="wizard-footer">
-		                            <div class="pull-right float-none float-sm-right text-center mb-2 mb-sm-0 float-md-none mb-md-2 mb-lg-0 float-lg-right">
-		                                <input type='button' class='btn btn-next btn-fill btn-primary btn-wd w-100' name='next' value='Next' />
-		                                {{Form::submit('Create Listing', ['class' => 'btn btn-primary btn-finish btn-wd w-100'])}}
-		                            </div>
+                                </div>
+                            </div>
+                        <div class="wizard-footer">
+                            <div class="pull-right float-none float-sm-right text-center mb-2 mb-sm-0 float-md-none mb-md-2 mb-lg-0 float-lg-right">
+                                <input type='button' class='btn btn-next btn-fill btn-primary btn-wd w-100' name='next' value='Next' />
+                                {{Form::submit('Create Listing', ['class' => 'btn btn-primary btn-finish btn-wd w-100'])}}
+                            </div>
 
-		                            <div class="pull-left float-none float-sm-left float-md-none float-lg-left">
-		                                <input type='button' class='btn btn-previous btn-fill btn-default btn-wd w-100' name='previous' value='Previous' />
-		                            </div>
-		                            <div class="clearfix"></div>
-		                        </div>
-                            {!! Form::close() !!}
-		                </div>
-		            </div> <!-- wizard container -->
+                            <div class="pull-left float-none float-sm-left float-md-none float-lg-left">
+                                <input type='button' class='btn btn-previous btn-fill btn-default btn-wd w-100' name='previous' value='Previous' />
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    {!! Form::close() !!}
+                </div>
+            </div> <!-- wizard container -->
 
         </div>
     </div>
