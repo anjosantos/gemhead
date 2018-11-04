@@ -75,6 +75,11 @@
             <div class="card card-nohover item-show mb-3">
                 <div class="card-body">
                     <h5>Looking for: {{$listing->title}}</h5>
+                    @if($listing->status == "inactive")
+                        <p class="lead inactive">Inactive</p>
+                    @elseif($listing->status == "active")
+                        <p class="lead active">Active</p>
+                    @endif
                     <p class="lead">{{$listing->category->name}}</p>
                 </div>
                 <hr class="m-0">

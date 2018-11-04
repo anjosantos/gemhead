@@ -9,7 +9,11 @@
     <!-- <link rel="stylesheet" href="/css/signin.css"> -->
 </head>
 <body class="body-login">
-    @include('inc.nav.navbar-landing')
+    @if(isset(Auth::user()->email))
+        @include('inc.nav.navbar-main')
+    @else
+        @include('inc.nav.navbar-landing')
+    @endif
     
     @include('inc.modal')
     <div class="main container mt-4">

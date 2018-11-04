@@ -11749,11 +11749,18 @@ header .btn-primary {
   padding: 2px 8px;
   border-radius: 4px;
   position: absolute;
-  background: #17C37B;
   font-size: 0.8rem;
   top: 8px;
   left: 8px;
   color: #fff;
+}
+
+.item-status.active {
+  background: #17C37B;
+}
+
+.item-status.inactive {
+  background: #EF3E4A;
 }
 
 .item-show {
@@ -11785,6 +11792,18 @@ header .btn-primary {
   border-radius: 4px;
   color: #867f90;
   display: inline;
+}
+
+.item .lead.active,
+.item-show .lead.active {
+  background: #17C37B;
+  color: #fff;
+}
+
+.item .lead.inactive,
+.item-show .lead.inactive {
+  background: #EF3E4A;
+  color: #fff;
 }
 
 .convos {

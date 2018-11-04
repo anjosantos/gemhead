@@ -22,6 +22,15 @@
                             <div class="item-thumbnail" style="background: url(/storage/images/{{$listing->image}}) center center; background-size: cover;">
                                 <div class="item-image">
                                     <div class="wrapper">
+                                        @if($listing->status == "inactive")
+                                            <div class="item-status inactive">
+                                                <span>Inactive</span>
+                                            </div>
+                                        @elseif($listing->status == "active")
+                                            <div class="item-status active">
+                                                <span>Inactive</span>
+                                            </div>
+                                        @endif
                                         <div class="item-buttons">
                                             <button onclick="location.href='/listing/{{$listing->id}}/edit';" class="btn-edit" data-toggle="tooltip" data-placement="bottom" title="Edit"><i class="material-icons">edit</i></button>
 

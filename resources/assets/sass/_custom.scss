@@ -1102,11 +1102,16 @@ header {
 	padding: 2px 8px;
 	@include border-radius(4px);
 	position: absolute;
-    background: $green;
     font-size: 0.8rem;
     top: 8px;
     left: 8px;
     color: #fff;
+    &.active {
+    	background: $green;
+    }
+    &.inactive {
+    	background: $red;
+    }
 }
 
 .item-show {
@@ -1139,6 +1144,14 @@ header {
 	    @include border-radius(4px);
 	    color: #867f90;
 	    display: inline;
+	    &.active {
+	    	background: $green;
+	    	color: #fff;
+	    }
+	    &.inactive {
+	    	background: $red;
+	    	color: #fff;
+	    }
 	}
 }
 
