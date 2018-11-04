@@ -1,110 +1,10 @@
 @extends('layouts.main')
 
-@section('content')
+@section('additional-css')
 <link href="/css/material-bootstrap-wizard.css" rel="stylesheet" />
-<script>
-$(document).ready(function(){
+@endsection
 
-    if($('#category').val() != ""){
-        var selected = $('#category').val();
-        $.ajax({
-            type:'POST',
-            url:'/listing/getcategories/'+selected,
-            data:'_token = <?php echo csrf_token() ?>',
-            success:function(data){
-                $("#attributes").html(data.attributes);
-                //alert(data.attributes);
-            }
-        });
-    }
-    if($('#country').val() != ""){
-        var selected = $('#country').val();
-        $.ajax({
-            type:'GET',
-            url:'/listing/'+selected+'/getprovincescities',
-            success:function(data){
-                $("#city").html(data.provincescities);
-            }
-        });
-
-    }
-
-    $('#category').change(function(e){
-        console.log(e);
-        var selected = e.target.value;
-        $("#attributes").html("");
-
-        $.ajax({
-            type:'POST',
-            url:'/listing/getcategories/'+selected,
-            data:'_token = <?php echo csrf_token() ?>',
-            success:function(data){
-                $("#attributes").html(data.attributes);
-                //alert(data.attributes);
-            }
-        });
-    });
-    var defaultoptionProvince = '<option selected="selected" value="">Pick a Province...</option>';
-    var defaultoptionCity = '<option selected="selected" value="">Pick a City...</option>';
-
-    $('#country').change(function(e){
-        console.log(e);
-        var selected = e.target.value;
-
-        //$("#province").html(defaultoptionProvince);
-        $("#city").html(defaultoptionCity);
-
-        $.ajax({
-            //type:'POST',
-            //url:'/listing/'+selected+'/getprovinces',
-            type:'GET',
-            url:'/listing/'+selected+'/getprovincescities',
-            success:function(data){
-                //$("#province").html(data.provinces);
-                $("#city").html(data.provincescities);
-            }
-        });
-    });
-    /**
-    $('#province').change(function(e){
-        console.log(e);
-        var selected = e.target.value;
-
-        $("#city").html(defaultoptionCity);
-        $.ajax({
-            type:'POST',
-            url:'/listing/'+$("#country").val()+'/'+selected+'/getcities',
-            data:'_token = <php echo csrf_token() ?>',
-            success:function(data){
-                $("#city").html(data.cities);
-            }
-        });
-    });
-     */
-    $('.category').select2({
-        placeholder: "Pick a Category...",
-        allowClear: true
-    });
-    $('.city').select2({
-        placeholder: "Pick a City...",
-        allowClear: true
-    });
-
-    $('.custom-file-input').on('change', function() {
-        let fileName = $(this).val().split('\\').pop();
-        $(this).siblings('.custom-file-label').addClass("selected").html(fileName);
-    });
-    $('select.category').on('change', function() {
-        if(this.value != ""){
-            $('select.category').parent('.has-error').parent().find('span.select2-selection').removeClass('has-error-input');
-        }else{
-            $('select.category').parent().parent().find('span.select2-selection').addClass('has-error-input');
-        }
-    });
-
-    
-});
-</script>
+@section('content')
 
 <div class="container page-settings">
     <div class="row justify-content-center">
@@ -214,7 +114,111 @@ $(document).ready(function(){
 
 </div>
 
+@endsection
 
+@section('additional-javascript')
 
+<script>
+    $(document).ready(function(){
+
+        if($('#category').val() != ""){
+            var selected = $('#category').val();
+            $.ajax({
+                type:'POST',
+                url:'/listing/getcategories/'+selected,
+                data:'_token = <?php echo csrf_token() ?>',
+                success:function(data){
+                    $("#attributes").html(data.attributes);
+                    //alert(data.attributes);
+                }
+            });
+        }
+        if($('#country').val() != ""){
+            var selected = $('#country').val();
+            $.ajax({
+                type:'GET',
+                url:'/listing/'+selected+'/getprovincescities',
+                success:function(data){
+                    $("#city").html(data.provincescities);
+                }
+            });
+
+        }
+
+        $('#category').change(function(e){
+            console.log(e);
+            var selected = e.target.value;
+            $("#attributes").html("");
+
+            $.ajax({
+                type:'POST',
+                url:'/listing/getcategories/'+selected,
+                data:'_token = <?php echo csrf_token() ?>',
+                success:function(data){
+                    $("#attributes").html(data.attributes);
+                    //alert(data.attributes);
+                }
+            });
+        });
+        var defaultoptionProvince = '<option selected="selected" value="">Pick a Province...</option>';
+        var defaultoptionCity = '<option selected="selected" value="">Pick a City...</option>';
+
+        $('#country').change(function(e){
+            console.log(e);
+            var selected = e.target.value;
+
+            //$("#province").html(defaultoptionProvince);
+            $("#city").html(defaultoptionCity);
+
+            $.ajax({
+                //type:'POST',
+                //url:'/listing/'+selected+'/getprovinces',
+                type:'GET',
+                url:'/listing/'+selected+'/getprovincescities',
+                success:function(data){
+                    //$("#province").html(data.provinces);
+                    $("#city").html(data.provincescities);
+                }
+            });
+        });
+        /**
+        $('#province').change(function(e){
+            console.log(e);
+            var selected = e.target.value;
+
+            $("#city").html(defaultoptionCity);
+            $.ajax({
+                type:'POST',
+                url:'/listing/'+$("#country").val()+'/'+selected+'/getcities',
+                data:'_token = <php echo csrf_token() ?>',
+                success:function(data){
+                    $("#city").html(data.cities);
+                }
+            });
+        });
+        */
+        $('.category').select2({
+            placeholder: "Pick a Category...",
+            allowClear: true
+        });
+        $('.city').select2({
+            placeholder: "Pick a City...",
+            allowClear: true
+        });
+
+        $('.custom-file-input').on('change', function() {
+            let fileName = $(this).val().split('\\').pop();
+            $(this).siblings('.custom-file-label').addClass("selected").html(fileName);
+        });
+        $('select.category').on('change', function() {
+            if(this.value != ""){
+                $('select.category').parent('.has-error').parent().find('span.select2-selection').removeClass('has-error-input');
+            }else{
+                $('select.category').parent().parent().find('span.select2-selection').addClass('has-error-input');
+            }
+        });
+        
+    });
+</script>
 
 @endsection

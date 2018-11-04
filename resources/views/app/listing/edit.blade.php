@@ -1,79 +1,6 @@
 @extends('layouts.main')
 
 @section('content')
-<script>
-$(document).ready(function(){
-
-    var defaultoptionProvince = '<option selected="selected" value="">Pick a Province...</option>';
-    var defaultoptionCity = '<option selected="selected" value="">Pick a City...</option>';
-
-    $('#category').change(function(e){
-        console.log(e);
-        var selected = e.target.value;
-        $("#attributes").html("");
-
-        $.ajax({
-            type:'POST',
-            url:'/listing/getcategories/'+selected,
-            data:'_token = <?php echo csrf_token() ?>',
-            success:function(data){
-                $("#attributes").html(data.attributes);
-                //alert(data.attributes);
-            }
-        });
-    });
-
-    $('#country').change(function(e){
-        console.log(e);
-        var selected = e.target.value;
-
-        //$("#province").html(defaultoptionProvince);
-        $("#city").html(defaultoptionCity);
-
-        $.ajax({
-            //type:'POST',
-            //url:'/listing/'+selected+'/getprovinces',
-            type:'GET',
-            url:'/listing/'+selected+'/getprovincescities',
-            success:function(data){
-                //$("#province").html(data.provinces);
-                $("#city").html(data.provincescities);
-            }
-        });
-    });
-
-/**
-    $('#province').change(function(e){
-            console.log(e);
-            var selected = e.target.value;
-            
-            $("#city").html(defaultoptionCity);
-
-            $.ajax({
-                type:'POST',
-                url:'/listing/'+$("#country").val()+'/'+selected+'/getcities',
-                data:'_token = <?php echo csrf_token() ?>',
-                success:function(data){
-                    $("#city").html(data.cities);
-                }
-            });
-    });
- */
-    $('.category').select2({
-        placeholder: "Pick a Category...",
-        allowClear: true
-    });
-    $('.city').select2({
-        placeholder: "Pick a City...",
-        allowClear: true
-    });
-
-    $('.custom-file-input').on('change', function() {
-        let fileName = $(this).val().split('\\').pop();
-        $(this).siblings('.custom-file-label').addClass("selected").html(fileName);
-    });
-});
-</script>
 
 <div class="container">
     <div class="row justify-content-center">
@@ -210,4 +137,81 @@ $(document).ready(function(){
 
 </div>
 
+@endsection
+
+@section('additional-javascript')
+
+<script>
+    $(document).ready(function(){
+
+        var defaultoptionProvince = '<option selected="selected" value="">Pick a Province...</option>';
+        var defaultoptionCity = '<option selected="selected" value="">Pick a City...</option>';
+
+        $('#category').change(function(e){
+            console.log(e);
+            var selected = e.target.value;
+            $("#attributes").html("");
+
+            $.ajax({
+                type:'POST',
+                url:'/listing/getcategories/'+selected,
+                data:'_token = <?php echo csrf_token() ?>',
+                success:function(data){
+                    $("#attributes").html(data.attributes);
+                    //alert(data.attributes);
+                }
+            });
+        });
+
+        $('#country').change(function(e){
+            console.log(e);
+            var selected = e.target.value;
+
+            //$("#province").html(defaultoptionProvince);
+            $("#city").html(defaultoptionCity);
+
+            $.ajax({
+                //type:'POST',
+                //url:'/listing/'+selected+'/getprovinces',
+                type:'GET',
+                url:'/listing/'+selected+'/getprovincescities',
+                success:function(data){
+                    //$("#province").html(data.provinces);
+                    $("#city").html(data.provincescities);
+                }
+            });
+        });
+
+    /**
+        $('#province').change(function(e){
+                console.log(e);
+                var selected = e.target.value;
+                
+                $("#city").html(defaultoptionCity);
+
+                $.ajax({
+                    type:'POST',
+                    url:'/listing/'+$("#country").val()+'/'+selected+'/getcities',
+                    data:'_token = <?php echo csrf_token() ?>',
+                    success:function(data){
+                        $("#city").html(data.cities);
+                    }
+                });
+        });
+    */
+        $('.category').select2({
+            placeholder: "Pick a Category...",
+            allowClear: true
+        });
+        $('.city').select2({
+            placeholder: "Pick a City...",
+            allowClear: true
+        });
+
+        $('.custom-file-input').on('change', function() {
+            let fileName = $(this).val().split('\\').pop();
+            $(this).siblings('.custom-file-label').addClass("selected").html(fileName);
+        });
+    });
+</script>
 @endsection

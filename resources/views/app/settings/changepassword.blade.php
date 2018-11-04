@@ -1,20 +1,6 @@
 @extends('layouts.main')
 
 @section('content')
-<script>
-$(document).ready(function(){
-
-    $('#updatepwbtn').click(function(){
-
-        if($('#newpassword').val() != $('#confirmpassword').val() ){
-            alert('New Password does not match Confirm Password!');
-            return false;
-        }
-    });
-    
-    
-});
-</script>
 
 <div class="container page-settings">
     <div class="row justify-content-center">
@@ -59,5 +45,22 @@ $(document).ready(function(){
     </div>
 </div>
 
+@endsection
+
+@section('additional-javascript')
+
+<script>
+    $(document).ready(function(){
+
+        $('#updatepwbtn').click(function(){
+
+            if($('#newpassword').val() != $('#confirmpassword').val() ){
+                alert('New Password does not match Confirm Password!');
+                return false;
+            }
+        });
+        
+    });
+</script>
 
 @endsection

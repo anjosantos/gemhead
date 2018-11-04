@@ -1,66 +1,6 @@
 @extends( Auth::check() ? 'layouts.main' : 'layouts.login' )
 
 @section('content')
-<script>
-    $(document).ready(function(){
-
-        var defaultoptionProvince = '<option selected="selected" value="">Pick a Province...</option>';
-        var defaultoptionCity = '<option selected="selected" value="">Pick a City...</option>';
-
-        $('#category').change(function(e){
-            console.log(e);
-            var selected = e.target.value;
-            $("#attributes").html("");
-
-            $.ajax({
-                type:'POST',
-                url:'/listing/getcategories/'+selected,
-                data:'_token = <?php echo csrf_token() ?>',
-                success:function(data){
-                    $("#attributes").html(data.attributes);
-                    //alert(data.attributes);
-                }
-            });
-        });
-
-        $('#country').change(function(e){
-                console.log(e);
-                var selected = e.target.value;
-
-                $("#province").html(defaultoptionProvince);
-                $("#city").html(defaultoptionCity);
-
-                $.ajax({
-                    type:'POST',
-                    url:'/listing/'+selected+'/getprovinces',
-                    data:'_token = <?php echo csrf_token() ?>',
-                    success:function(data){
-                        $("#province").html(data.provinces);
-                    }
-                });
-        });
-
-        $('#province').change(function(e){
-                console.log(e);
-                var selected = e.target.value;
-                
-                $("#city").html(defaultoptionCity);
-
-                $.ajax({
-                    type:'POST',
-                    url:'/listing/'+$("#country").val()+'/'+selected+'/getcities',
-                    data:'_token = <?php echo csrf_token() ?>',
-                    success:function(data){
-                        $("#city").html(data.cities);
-                    }
-                });
-        });
-        $('#shownumberbtn').click(function(e){
-                e.preventDefault();
-                $('#numbercard').show();
-        });
-    });
-</script>
 
 <div class="container ">
     <div class="row justify-content-center">
@@ -148,5 +88,70 @@
         
     </div>
 </div>
+
+@endsection
+
+@section('additional-javascript')
+
+<script>
+    $(document).ready(function(){
+
+        var defaultoptionProvince = '<option selected="selected" value="">Pick a Province...</option>';
+        var defaultoptionCity = '<option selected="selected" value="">Pick a City...</option>';
+
+        $('#category').change(function(e){
+            console.log(e);
+            var selected = e.target.value;
+            $("#attributes").html("");
+
+            $.ajax({
+                type:'POST',
+                url:'/listing/getcategories/'+selected,
+                data:'_token = <?php echo csrf_token() ?>',
+                success:function(data){
+                    $("#attributes").html(data.attributes);
+                    //alert(data.attributes);
+                }
+            });
+        });
+
+        $('#country').change(function(e){
+                console.log(e);
+                var selected = e.target.value;
+
+                $("#province").html(defaultoptionProvince);
+                $("#city").html(defaultoptionCity);
+
+                $.ajax({
+                    type:'POST',
+                    url:'/listing/'+selected+'/getprovinces',
+                    data:'_token = <?php echo csrf_token() ?>',
+                    success:function(data){
+                        $("#province").html(data.provinces);
+                    }
+                });
+        });
+
+        $('#province').change(function(e){
+                console.log(e);
+                var selected = e.target.value;
+                
+                $("#city").html(defaultoptionCity);
+
+                $.ajax({
+                    type:'POST',
+                    url:'/listing/'+$("#country").val()+'/'+selected+'/getcities',
+                    data:'_token = <?php echo csrf_token() ?>',
+                    success:function(data){
+                        $("#city").html(data.cities);
+                    }
+                });
+        });
+        $('#shownumberbtn').click(function(e){
+                e.preventDefault();
+                $('#numbercard').show();
+        });
+    });
+</script>
 
 @endsection

@@ -6,6 +6,8 @@
     <title>Gemhead</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">    
     @include('inc.imports')
+    
+    @yield('additional-css')
     <!-- <link rel="stylesheet" href="/css/signin.css"> -->
 </head>
 <body class="body-login">
@@ -26,5 +28,10 @@
         @include('inc.footer')
     @endif
     @include('inc.imports-end')
+    @yield('javascript-modal')
+    @yield('additional-javascript')
+    @if(Route::currentRouteName() == 'listing.all' || Route::currentRouteName() == 'listing.category')
+        @yield('javascript-mobilesort')
+    @endif
 </body>
 </html>

@@ -1,30 +1,6 @@
 @extends('layouts.main')
 
 @section('content')
-<script>
-$(document).ready(function(){
-
-    setInterval(function(){
-        callUnseenMessages();
-    }, 3000);
-
-    function callUnseenMessages(){
-        $.ajax({
-            type:'GET',
-            url:'/message/getmessages/{{$receiver->id}}/{{$listing->id}}',
-            success:function(data){
-                //alert(data.newmessages);
-                $('#messages').append(data.newmessages);
-            }
-        });
-    
-    }
-    $('#messages').scrollTop($('#messages')[0].scrollHeight);
-    
-});
-</script>
-
-
 
 <div class="container ">
     <div class="row justify-content-center">
@@ -82,5 +58,31 @@ $(document).ready(function(){
     </div>
 </div>
 
+@endsection
+
+@section('additional-javascript')
+
+<script>
+    $(document).ready(function(){
+
+        setInterval(function(){
+            callUnseenMessages();
+        }, 3000);
+
+        function callUnseenMessages(){
+            $.ajax({
+                type:'GET',
+                url:'/message/getmessages/{{$receiver->id}}/{{$listing->id}}',
+                success:function(data){
+                    //alert(data.newmessages);
+                    $('#messages').append(data.newmessages);
+                }
+            });
+        
+        }
+        $('#messages').scrollTop($('#messages')[0].scrollHeight);
+        
+    });
+</script>
 
 @endsection

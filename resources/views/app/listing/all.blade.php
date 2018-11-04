@@ -1,136 +1,6 @@
 @extends( Auth::check() ? 'layouts.main' : 'layouts.login' )
 
 @section('content')
-<script>
-$(document).ready(function(){
-    let searchParams = new URLSearchParams(window.location.search);
-    //ADVANCE FILTER LOGIC
-    var advancefilters = "";
-    $('.ul_advancefilter').each(function(e){
-        if(searchParams.has(this.id)){
-            let param = searchParams.get(this.id);
-            if(param!=""){
-                advancefilters = advancefilters +'&'+this.id+'='+param;
-            }
-        }
-    });
-    $('.advancefilter').change(function(e){
-        var redirection = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'sort' => request('sort'), 'location' => request('location'), 'condition' => request('condition')]); ?>";
-        var newfilters = "";
-
-        $('.ul_advancefilter').each(function(e){
-            var chkArray = [];
-            /* look for all checkboes that have a class 'chk' attached to it and check if it was checked */
-            $("#chk_"+this.id+":checked").each(function() {
-                chkArray.push($(this).val());
-            });
-            /* we join the array separated by the comma */
-            var selected;
-            selected = chkArray.join(',');
-            if(selected != "")
-                newfilters = newfilters +'&'+this.id+'='+selected;
-        });
-
-        location.href = redirection+newfilters;
-        // alert(redirection);
-    });
-
-    //SORT LOGIC
-    $(".sort-btn-group > .btn").click(function(){
-        $(".sort-btn-group > .btn").removeClass("active");
-        $(this).addClass("active");
-        @if(empty($category) == 0)
-            if($(this).attr('id') == "latest_desc"){
-                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'condition' => request('condition')]); ?>"+advancefilters;
-            }else{
-                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'condition' => request('condition'), 'sort' => '']); ?>"+$(this).attr('id')+advancefilters;
-            }
-        @else
-            if($(this).attr('id') == "latest_desc"){
-                location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'condition' => request('condition')]); ?>";
-            }else{
-                location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'condition' => request('condition'), 'sort' => '']); ?>"+$(this).attr('id');
-            }
-        @endif
-    });
-    
-    //LOCATION LOGIC
-    $('#city').select2({
-        placeholder: "Pick a City...",
-        allowClear: true,
-        multiple:true
-    });
-    if(searchParams.has('location')){
-        $("#locationhidden").val("{{request('location')}}");
-        var locationValueSplit = "{{request('location')}}".split(",");
-        $('#city').val(locationValueSplit).select2();
-    }
-    $('#city').change(function(e){
-        var selected = $('#city').val();
-        if(selected.length > 0){
-            @if(empty($category) == 0)
-                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort'), 'location' => '']); ?>"+selected;
-            @else
-                location.href = "<?php echo route('listing.all', ['q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort'), 'location' => '']); ?>"+selected;
-            @endif    
-        }else{
-            @if(empty($category) == 0)
-                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort')]); ?>";
-            @else
-                location.href = "<?php echo route('listing.all', ['q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort')]); ?>";
-            @endif    
-        }
-    });
-
-    //CATEGORY LOGIC
-    $('#selectCategory').change(function(e){
-        var selected = e.target.value;
-        if(selected==""){
-            location.href = "/listing/all"
-        }else{
-            location.href = "/listing/category/"+selected
-        }
-    });
-    
-    //CONDITION LOGIC
-    $('.condition_chkbox').change(function(e){
-        var chkArray = [];
-        if(e.target.value != 0){
-            $("#chk_0").prop('checked', false);
-        }else{
-            $('.condition_chkbox').prop('checked', false);
-            $("#chk_0").prop('checked', true);
-        }
-	
-        /* look for all checkboes that have a class 'chk' attached to it and check if it was checked */
-        $(".condition_chkbox:checked").each(function() {
-            chkArray.push($(this).val());
-        });
-        
-        /* we join the array separated by the comma */
-        var selected;
-        selected = chkArray.join(',') ; 
-        if(selected.length > 0){
-            @if(empty($category) == 0)
-                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'sort' => request('sort'), 'condition' => '']); ?>"+selected;
-            @else
-                location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => request('sort'), 'condition' => '']); ?>"+selected;
-            @endif    
-        }else{
-            @if(empty($category) == 0)
-                location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'sort' => request('sort')]); ?>";
-            @else
-                location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => request('sort')]); ?>";
-            @endif    
-        }
-
-    });
-
-
-});
-</script>
-
-
 
 <div class="container ">
     <div class="row">
@@ -269,3 +139,133 @@ $(document).ready(function(){
 
 @endsection
 
+@section('additional-javascript')
+
+<script>
+    $(document).ready(function(){
+        let searchParams = new URLSearchParams(window.location.search);
+        //ADVANCE FILTER LOGIC
+        var advancefilters = "";
+        $('.ul_advancefilter').each(function(e){
+            if(searchParams.has(this.id)){
+                let param = searchParams.get(this.id);
+                if(param!=""){
+                    advancefilters = advancefilters +'&'+this.id+'='+param;
+                }
+            }
+        });
+        $('.advancefilter').change(function(e){
+            var redirection = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'sort' => request('sort'), 'location' => request('location'), 'condition' => request('condition')]); ?>";
+            var newfilters = "";
+
+            $('.ul_advancefilter').each(function(e){
+                var chkArray = [];
+                /* look for all checkboes that have a class 'chk' attached to it and check if it was checked */
+                $("#chk_"+this.id+":checked").each(function() {
+                    chkArray.push($(this).val());
+                });
+                /* we join the array separated by the comma */
+                var selected;
+                selected = chkArray.join(',');
+                if(selected != "")
+                    newfilters = newfilters +'&'+this.id+'='+selected;
+            });
+
+            location.href = redirection+newfilters;
+            // alert(redirection);
+        });
+
+        //SORT LOGIC
+        $(".sort-btn-group > .btn").click(function(){
+            $(".sort-btn-group > .btn").removeClass("active");
+            $(this).addClass("active");
+            @if(empty($category) == 0)
+                if($(this).attr('id') == "latest_desc"){
+                    location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'condition' => request('condition')]); ?>"+advancefilters;
+                }else{
+                    location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'condition' => request('condition'), 'sort' => '']); ?>"+$(this).attr('id')+advancefilters;
+                }
+            @else
+                if($(this).attr('id') == "latest_desc"){
+                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'condition' => request('condition')]); ?>";
+                }else{
+                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'condition' => request('condition'), 'sort' => '']); ?>"+$(this).attr('id');
+                }
+            @endif
+        });
+        
+        //LOCATION LOGIC
+        $('#city').select2({
+            placeholder: "Pick a City...",
+            allowClear: true,
+            multiple:true
+        });
+        if(searchParams.has('location')){
+            $("#locationhidden").val("{{request('location')}}");
+            var locationValueSplit = "{{request('location')}}".split(",");
+            $('#city').val(locationValueSplit).select2();
+        }
+        $('#city').change(function(e){
+            var selected = $('#city').val();
+            if(selected.length > 0){
+                @if(empty($category) == 0)
+                    location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort'), 'location' => '']); ?>"+selected;
+                @else
+                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort'), 'location' => '']); ?>"+selected;
+                @endif    
+            }else{
+                @if(empty($category) == 0)
+                    location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort')]); ?>";
+                @else
+                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort')]); ?>";
+                @endif    
+            }
+        });
+
+        //CATEGORY LOGIC
+        $('#selectCategory').change(function(e){
+            var selected = e.target.value;
+            if(selected==""){
+                location.href = "/listing/all"
+            }else{
+                location.href = "/listing/category/"+selected
+            }
+        });
+        
+        //CONDITION LOGIC
+        $('.condition_chkbox').change(function(e){
+            var chkArray = [];
+            if(e.target.value != 0){
+                $("#chk_0").prop('checked', false);
+            }else{
+                $('.condition_chkbox').prop('checked', false);
+                $("#chk_0").prop('checked', true);
+            }
+        
+            /* look for all checkboes that have a class 'chk' attached to it and check if it was checked */
+            $(".condition_chkbox:checked").each(function() {
+                chkArray.push($(this).val());
+            });
+            
+            /* we join the array separated by the comma */
+            var selected;
+            selected = chkArray.join(',') ; 
+            if(selected.length > 0){
+                @if(empty($category) == 0)
+                    location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'sort' => request('sort'), 'condition' => '']); ?>"+selected;
+                @else
+                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => request('sort'), 'condition' => '']); ?>"+selected;
+                @endif    
+            }else{
+                @if(empty($category) == 0)
+                    location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'sort' => request('sort')]); ?>";
+                @else
+                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => request('sort')]); ?>";
+                @endif    
+            }
+
+        });
+
+    });
+</script>
+@endsection

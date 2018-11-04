@@ -1,12 +1,5 @@
 @if(empty($modals) == 0)
 	@foreach($modals as $modal)
-		<script>
-			$(document).ready(function(){
-				$("#{{$modal["primaryBtnId"]}}").click(function(){
-					$("#"+$("#{{$modal["form"]}}").val()).submit();
-				});
-			});
-		</script>
 		<!-- Modal -->
 		<div class="modal fade" id="{{$modal["id"]}}" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
 		<div class="modal-dialog" role="document">
@@ -29,4 +22,15 @@
 		</div>
 		</div>
 	@endforeach
+	@section('javascript-modal')
+
+	<script>
+		$(document).ready(function(){
+			$("#{{$modal["primaryBtnId"]}}").click(function(){
+				$("#"+$("#{{$modal["form"]}}").val()).submit();
+			});
+		});
+	</script>
+
+	@endsection
 @endif

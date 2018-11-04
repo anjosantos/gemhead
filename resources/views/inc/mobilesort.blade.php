@@ -65,118 +65,123 @@
     </div>
     <div id="bgoverlay"></div>
 
-    <script>
-        $(document).ready(function(){
-            let searchParams = new URLSearchParams(window.location.search);
+@endif
 
-            $("#mobilesortopenbtn").click(function(){
-                $("#mobilesortsidenav").css("width", "280px");
-                $("#bgoverlay").fadeIn();
-            });
-            $("#mobilesortclosebtn").click(function(){
-                $("#mobilesortsidenav").css("width", "0px");
-                $("#bgoverlay").fadeOut();
-            });
-            $("#bgoverlay").click(function(){
-                $("#mobilesortsidenav").css("width", "0px");
-                $("#main").css("margin-right", "0px");
-                $("#bgoverlay").fadeOut();
-            });
+@section('javascript-mobilesort')
 
-            //CATEGORY LOGIC
-            $('#selectCategoryMobile').change(function(e){
-                var selected = e.target.value;
-                if(selected==""){
-                    location.href = "/listing/all"
-                }else{
-                    location.href = "/listing/category/"+selected
-                }
-            });
+<script>
+    $(document).ready(function(){
+        let searchParams = new URLSearchParams(window.location.search);
 
-            //LOCATION LOGIC
-            $('#citymobile').select2({
-                placeholder: "Pick a City...",
-                allowClear: true,
-                multiple:true
-            });
-            if(searchParams.has('location')){
-                $("#locationhidden").val("{{request('location')}}");
-                var locationValueSplit = "{{request('location')}}".split(",");
-                $('#citymobile').val(locationValueSplit).select2();
+        $("#mobilesortopenbtn").click(function(){
+            $("#mobilesortsidenav").css("width", "280px");
+            $("#bgoverlay").fadeIn();
+        });
+        $("#mobilesortclosebtn").click(function(){
+            $("#mobilesortsidenav").css("width", "0px");
+            $("#bgoverlay").fadeOut();
+        });
+        $("#bgoverlay").click(function(){
+            $("#mobilesortsidenav").css("width", "0px");
+            $("#main").css("margin-right", "0px");
+            $("#bgoverlay").fadeOut();
+        });
+
+        //CATEGORY LOGIC
+        $('#selectCategoryMobile').change(function(e){
+            var selected = e.target.value;
+            if(selected==""){
+                location.href = "/listing/all"
+            }else{
+                location.href = "/listing/category/"+selected
             }
-            $('#citymobile').change(function(e){
-                var selected = $('#citymobile').val();
-                if(selected.length > 0){
-                    @if(empty($category) == 0)
-                        location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort'), 'location' => '']); ?>"+selected;
-                    @else
-                        location.href = "<?php echo route('listing.all', ['q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort'), 'location' => '']); ?>"+selected;
-                    @endif    
-                }else{
-                    @if(empty($category) == 0)
-                        location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort')]); ?>";
-                    @else
-                        location.href = "<?php echo route('listing.all', ['q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort')]); ?>";
-                    @endif    
-                }
+        });
+
+        //LOCATION LOGIC
+        $('#citymobile').select2({
+            placeholder: "Pick a City...",
+            allowClear: true,
+            multiple:true
+        });
+        if(searchParams.has('location')){
+            $("#locationhidden").val("{{request('location')}}");
+            var locationValueSplit = "{{request('location')}}".split(",");
+            $('#citymobile').val(locationValueSplit).select2();
+        }
+        $('#citymobile').change(function(e){
+            var selected = $('#citymobile').val();
+            if(selected.length > 0){
+                @if(empty($category) == 0)
+                    location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort'), 'location' => '']); ?>"+selected;
+                @else
+                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort'), 'location' => '']); ?>"+selected;
+                @endif    
+            }else{
+                @if(empty($category) == 0)
+                    location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort')]); ?>";
+                @else
+                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort')]); ?>";
+                @endif    
+            }
+        });
+        
+
+        //CONDITION LOGIC
+        $('.condition_chkbox_mobile').change(function(e){
+            var chkArray_mobile = [];
+            if(e.target.value != 0){
+                $("#mobile_chk_0").prop('checked', false);
+            }else{
+                $('.condition_chkbox_mobile').prop('checked', false);
+                $("#mobile_chk_0").prop('checked', true);
+            }
+        
+            /* look for all checkboes that have a class 'chk' attached to it and check if it was checked */
+            $(".condition_chkbox_mobile:checked").each(function() {
+                chkArray_mobile.push($(this).val());
             });
             
+            /* we join the array separated by the comma */
+            var selected;
+            selected = chkArray_mobile.join(',') ; 
+            if(selected.length > 0){
+                @if(empty($category) == 0)
+                    location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'sort' => request('sort'), 'condition' => '']); ?>"+selected;
+                @else
+                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => request('sort'), 'condition' => '']); ?>"+selected;
+                @endif    
+            }else{
+                @if(empty($category) == 0)
+                    location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'sort' => request('sort')]); ?>";
+                @else
+                    location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => request('sort')]); ?>";
+                @endif    
+            }
 
-            //CONDITION LOGIC
-            $('.condition_chkbox_mobile').change(function(e){
-                var chkArray_mobile = [];
-                if(e.target.value != 0){
-                    $("#mobile_chk_0").prop('checked', false);
-                }else{
-                    $('.condition_chkbox_mobile').prop('checked', false);
-                    $("#mobile_chk_0").prop('checked', true);
-                }
-            
+        });
+
+        //ADVANCE FILTER LOGIC
+        $('.advancefilter_mobile').change(function(e){
+            var redirection = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'sort' => request('sort'), 'location' => request('location'), 'condition' => request('condition')]); ?>";
+            var newfilters = "";
+
+            $('.ul_advancefilter_mobile').each(function(e){
+                var chkArray = [];
                 /* look for all checkboes that have a class 'chk' attached to it and check if it was checked */
-                $(".condition_chkbox_mobile:checked").each(function() {
-                    chkArray_mobile.push($(this).val());
+                $("#mobile_chk_"+this.id+":checked").each(function() {
+                    chkArray.push($(this).val());
                 });
-                
                 /* we join the array separated by the comma */
                 var selected;
-                selected = chkArray_mobile.join(',') ; 
-                if(selected.length > 0){
-                    @if(empty($category) == 0)
-                        location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'sort' => request('sort'), 'condition' => '']); ?>"+selected;
-                    @else
-                        location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => request('sort'), 'condition' => '']); ?>"+selected;
-                    @endif    
-                }else{
-                    @if(empty($category) == 0)
-                        location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'sort' => request('sort')]); ?>";
-                    @else
-                        location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => request('sort')]); ?>";
-                    @endif    
-                }
-
+                selected = chkArray.join(',');
+                if(selected != "")
+                    newfilters = newfilters +'&'+this.id+'='+selected;
             });
 
-            //ADVANCE FILTER LOGIC
-            $('.advancefilter_mobile').change(function(e){
-                var redirection = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'sort' => request('sort'), 'location' => request('location'), 'condition' => request('condition')]); ?>";
-                var newfilters = "";
-
-                $('.ul_advancefilter_mobile').each(function(e){
-                    var chkArray = [];
-                    /* look for all checkboes that have a class 'chk' attached to it and check if it was checked */
-                    $("#mobile_chk_"+this.id+":checked").each(function() {
-                        chkArray.push($(this).val());
-                    });
-                    /* we join the array separated by the comma */
-                    var selected;
-                    selected = chkArray.join(',');
-                    if(selected != "")
-                        newfilters = newfilters +'&'+this.id+'='+selected;
-                });
-
-                location.href = redirection+newfilters;
-                // alert(redirection);
-            });
+            location.href = redirection+newfilters;
+            // alert(redirection);
         });
-    </script>
-@endif
+    });
+</script>
+
+@endsection
