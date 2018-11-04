@@ -8,12 +8,13 @@
     @include('inc.imports')
     <!-- <link rel="stylesheet" href="/css/signin.css"> -->
 </head>
-<body class="body-login">
-    @if(isset(Auth::user()->email))
+@if(isset(Auth::user()->email))
+    <body>
         @include('inc.nav.navbar-main')
-    @else
+@else
+    <body class="body-login">
         @include('inc.nav.navbar-landing')
-    @endif
+@endif
     
     @include('inc.modal')
     <div class="main container mt-4">

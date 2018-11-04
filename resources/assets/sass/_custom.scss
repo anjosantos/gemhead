@@ -662,9 +662,17 @@ select.form-control {
 
 	.nav-link {
 		font-weight: bold;
+		
+		span {
+			@include transition;
+		}
 
 		&:hover {
 			color: #2fd6bf !important;
+			span {
+				color: #fff !important;
+				background: #7357cc !important;
+			}
 		}
 	}
 }
