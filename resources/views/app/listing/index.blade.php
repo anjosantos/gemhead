@@ -1,7 +1,7 @@
 @extends('layouts.main')
 
 @section('content')
-
+@if(count($listings) > 0)
 <div class="container ">
     <div class="row justify-content-center">
         <div class="col-sm-9">
@@ -12,7 +12,7 @@
             <hr>
         </div>
     </div>
-@if(count($listings) > 0)
+
     <div class="row justify-content-center">
         <div class="col-sm-9">
             <div class="row">
@@ -70,6 +70,18 @@
         </div>
     </div>
 
+</div>
+@else
+<div class="container">
+    <div class="row justify-content-center mb-5">
+        <div class="col-sm-8 text-center mt-4">
+            <img src="/storage/images/landing/create.svg" class="img-fluid" width="400px">
+            <h1 class="mt-4">Create your first gem!</h1>
+            <p>Post what you're looking for and let sellers find you.</p>
+            <a href="/listing/create" class="btn btn-primary">Create New Listing</a>
+
+        </div>
+    </div>
 </div>
 @endif
 
