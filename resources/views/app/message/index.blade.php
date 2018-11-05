@@ -29,25 +29,7 @@
                         </div>
                     @endif
                     <div id="guestmessages">
-                        @foreach($messagesFromGuests as $message)
-
-                            <div class="card convos mb-3">
-                                <div class="row m-0">
-                                    <div class="item-thumbnail" style="background: url(/storage/images/{{$message->listing->image}}) center center; background-size: cover;">
-                                    </div>
-                                    <div class="col-9 card-body">
-                                        <h6>{{$message->listing->title}}</h6>
-                                        <h5>{{$message->contact}}</h5> 
-                                        <p>{{$message->message}}</p>
-                                        <div class="date">
-                                            <span>{{$message->created_at}}</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            
-                        @endforeach
+                        @include('app.message.ajax.index_guestmessages')
                     </div>
                 </div>
 
@@ -58,32 +40,34 @@
                             <h4 class="mt-4">You don't have any messages yet!</h4>
                         </div>
                     @endif
-                    @foreach($convos as $convo)
-                        <div id="card_{{$convo->listener->id}}_{{$convo->listing_id}}" class="card convos mb-3">
-                            <a href="/message/conversation/{{$convo->listener->id}}/{{ $convo->listing_id }}">
-                                <div class="row m-0">
-                                    <div class="item-thumbnail" style="background: url(/storage/images/{{$convo->listing->image}}) center center; background-size: cover;">
-                                    </div>
-                                    <div class="col-9 card-body">
-                                        <h6>{{$convo->listing->title}}</h6>
-                                        <h5>{{$convo->listener->name}}
-                                            @if($convo->count>0)
-                                                <span id="badge_{{$convo->listener->id}}_{{$convo->listing_id}}" class="badge badge-danger">
-                                                    {{$convo->count}}
-                                                </span>
-                                            @endif
-                                        </h5>
-                                        <!-- <p>{{$convo->listener->name}}</p> -->
-                                        <div class="date">
-                                            <p>{{$convo->listener->updated_at}}</p>
+                    <div id="conversation_cards">
+                        @foreach($convos as $convo)
+                            <div id="card_{{$convo->listener->id}}_{{$convo->listing_id}}" class="card convos mb-3">
+                                <a href="/message/conversation/{{$convo->listener->id}}/{{ $convo->listing_id }}">
+                                    <div class="row m-0">
+                                        <div class="item-thumbnail" style="background: url(/storage/images/{{$convo->listing->image}}) center center; background-size: cover;">
                                         </div>
-                                        
+                                        <div class="col-9 card-body">
+                                            <h6>{{$convo->listing->title}}</h6>
+                                            <h5>{{$convo->listener->name}}
+                                                @if($convo->count>0)
+                                                    <span id="badge_{{$convo->listener->id}}_{{$convo->listing_id}}" class="badge badge-danger">
+                                                        {{$convo->count}}
+                                                    </span>
+                                                @endif
+                                            </h5>
+                                            <!-- <p>{{$convo->listener->name}}</p> -->
+                                            <div class="date">
+                                                <p>{{$convo->listener->updated_at}}</p>
+                                            </div>
+                                            
+                                        </div>
                                     </div>
-                                </div>
-                            </a>
+                                </a>
 
-                        </div>
-                    @endforeach
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
             </div>
         </div>
@@ -112,7 +96,7 @@
                         success:function(data){
                             if(data.count>0 && $('#badge_'+userid+'_'+lid).html() != data.count){
                                 $('#'+id).html(data.count);
-                                $('#card_'+userid+'_'+lid).remove().prependTo('#cards');
+                                $('#card_'+userid+'_'+lid).remove().prependTo('#cards').hide().fadeIn('slow');
                                 //$('#card_'+userid).detach();
                                 //$('#card_'+userid).prependTo('#cards');
                             }
@@ -131,7 +115,7 @@
                     for(x in cards){
                         //alert(globalcards.indexOf(cards[x].id) > -1);
                         var withinGlobal = false;
-                        $('#cards div.card').each(function (index, value) { 
+                        $('#conversation_cards div.card').each(function (index, value) { 
                             var id = $(this).attr('id');
                             var userid = id.split("_")[1];
                             var lid = id.split("_")[2];
@@ -141,7 +125,13 @@
                             }
                         });
                         if(withinGlobal == false){
-                            $('#cards').prepend('<div id="card_'+cards[x].listener.id+'_'+cards[x].listing_id+'" class="card"><div class="card-body"><a href="/message/conversation/'+cards[x].listener.id+'/'+cards[x].listing_id+'"><h4 class="card-title">'+cards[x].listener.name+' ('+cards[x].listing.title+')<span id="badge_'+cards[x].listener.id+'_'+cards[x].listing_id+'" class="badge badge-danger">'+cards[x].count+'</span></h4></a></div></div>');
+                            $('#noMessagesAlert').fadeOut(300, function() { 
+                                $(this).remove(); 
+                                setTimeout(function(){ $('#conversation_cards').prepend(cards[x].html).hide().fadeIn('slow'); }, 1000);
+                            });
+                            if($('#noMessagesAlert').length == 0){
+                                $('#conversation_cards').prepend(cards[x].html).hide().fadeIn('slow');
+                            }
                         }
                     }
                 }
@@ -151,10 +141,15 @@
                 type:'GET',
                 url:'/message/getmessagesguest/{{Auth::user()->id}}',
                 success:function(data){
-                    if(data.newmessages != ""){
-                        $('#guestNoMessagesAlert').fadeOut(300, function() { $(this).remove(); });
+                    if(data != ""){
+                        $('#guestNoMessagesAlert').fadeOut(300, function() { 
+                            $(this).remove(); 
+                            setTimeout(function(){ $('#guestmessages').prepend(data).hide().fadeIn('slow'); }, 1000);
+                        });
+                        if($('#guestNoMessagesAlert').length == 0){
+                            $('#guestmessages').prepend(data).hide().fadeIn('slow');
+                        }
                     }
-                    $('#guestmessages').prepend(data.newmessages);
                 }
             });
         }, 3000);

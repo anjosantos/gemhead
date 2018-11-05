@@ -412,6 +412,7 @@ class MessagesController extends Controller
                     }
                     $card['listener'] = $listener;
                     $card['listing'] = Listing::find($card->listing_id);
+                    $card['html'] = view('app.message.ajax.index_conversationcard')->with('convo', $card)->render();
 
                 }else{
 
@@ -431,21 +432,13 @@ class MessagesController extends Controller
         $htmlNewMessages = "";
         foreach($messagesForYou as $message){
 
-            //message html first bread
-            $htmlNewMessages = $htmlNewMessages.'<div class="card">';
-            $htmlNewMessages = $htmlNewMessages.'<div class="card-body">';
-            
-            //message html burger
-            $htmlNewMessages = $htmlNewMessages.'<h4 class="card-title">'.$message->contact.'</h4>';
-            $htmlNewMessages = $htmlNewMessages.'<p class="card-text lead">'.$message->message.'</p>';
-
-            //message html bottom bread
-            $htmlNewMessages = $htmlNewMessages.'</div></div>';            
-
             $message->seen = true;
             $message->save();
-        }
-        return response()->json(array('newmessages'=> $htmlNewMessages), 200);
 
+            $convo = Conversation::find($message->conversation_id);
+            $message["listing"] = Listing::find($convo->listing_id);
+        }
+        return view('app.message.ajax.index_guestmessages')->with('messagesFromGuests', $messagesForYou);
+        //return response()->json(array('newmessages'=> $htmlNewMessages), 200);
     }
 }
