@@ -29,7 +29,7 @@
                         </div>
                     @endif
                     <div id="guestmessages">
-                        @include('app.message.ajax.index_guestmessages')
+                        @include('app.message.ajax.guestmessages')
                     </div>
                 </div>
 

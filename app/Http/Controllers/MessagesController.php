@@ -339,23 +339,24 @@ class MessagesController extends Controller
         }
 
         $messagesForYou = Message::where([['r_user_id', '=', $userId],['conversation_id', '=', $conversation->id],['seen', '=', 0]])->get();
-        $htmlNewMessages = "";
+        // $htmlNewMessages = "";
         foreach($messagesForYou as $message){
 
             //message html first bread
-            $htmlNewMessages = $htmlNewMessages.'<div class="card">';
-            $htmlNewMessages = $htmlNewMessages.'<div class="card-body bg-info">';
+            // $htmlNewMessages = $htmlNewMessages.'<div class="card">';
+            // $htmlNewMessages = $htmlNewMessages.'<div class="card-body bg-info">';
             
             //message html burger
-            $htmlNewMessages = $htmlNewMessages.'<p class="lead">'.$message->message.'</p>';
+            // $htmlNewMessages = $htmlNewMessages.'<p class="lead">'.$message->message.'</p>';
 
             //message html bottom bread
-            $htmlNewMessages = $htmlNewMessages.'</div></div>';            
+            // $htmlNewMessages = $htmlNewMessages.'</div></div>';            
 
             $message->seen = true;
             $message->save();
         }
-        return response()->json(array('newmessages'=> $htmlNewMessages), 200);
+        return view('app.message.ajax.messagebubble')->with('messages', $messagesForYou);
+        //return response()->json(array('newmessages'=> $htmlNewMessages), 200);
 
     }
     public function getMessagesCount(){
@@ -412,7 +413,7 @@ class MessagesController extends Controller
                     }
                     $card['listener'] = $listener;
                     $card['listing'] = Listing::find($card->listing_id);
-                    $card['html'] = view('app.message.ajax.index_conversationcard')->with('convo', $card)->render();
+                    $card['html'] = view('app.message.ajax.conversationcard')->with('convo', $card)->render();
 
                 }else{
 
@@ -438,7 +439,7 @@ class MessagesController extends Controller
             $convo = Conversation::find($message->conversation_id);
             $message["listing"] = Listing::find($convo->listing_id);
         }
-        return view('app.message.ajax.index_guestmessages')->with('messagesFromGuests', $messagesForYou);
+        return view('app.message.ajax.guestmessages')->with('messagesFromGuests', $messagesForYou);
         //return response()->json(array('newmessages'=> $htmlNewMessages), 200);
     }
 }

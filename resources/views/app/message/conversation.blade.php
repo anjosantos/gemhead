@@ -74,8 +74,12 @@
                 type:'GET',
                 url:'/message/getmessages/{{$receiver->id}}/{{$listing->id}}',
                 success:function(data){
-                    //alert(data.newmessages);
-                    $('#messages').append(data.newmessages);
+                    if(data != ""){
+                        $('#messages').append(data);
+                        setTimeout(function(){ 
+                            $('#messages').animate({scrollTop:$('#messages')[0].scrollHeight}, 500, 'swing', function() { });
+                        }, 100);
+                    }
                 }
             });
         
