@@ -135,7 +135,6 @@ class ListingsController extends Controller
             $parameters['location'] = request('location');
         }
         
-        $conditionvalue_rqt = [0];
         if(request()->has('condition') && request('condition') != ''){
             $parameters['condition'] = request('condition');
         }
@@ -360,7 +359,6 @@ class ListingsController extends Controller
             $parameters['location'] = request('location');
         }
         
-        $conditionvalue_rqt = [0];
         if(request()->has('condition') && request('condition') != ''){
             $parameters['condition'] = request('condition');
         }
