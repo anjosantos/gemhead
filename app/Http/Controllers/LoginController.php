@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Log;
 use Auth;
+use Config;
 
 class LoginController extends Controller
 {
@@ -41,6 +43,14 @@ class LoginController extends Controller
     }
 
     function logout(){
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.NONE');
+        $log->action = Config::get('constants.action.LOGOUT');
+        $log->description = 'User Logged out - '.Auth::user();
+        $log->save();
+
         Auth::logout();
         return redirect('login');
     }

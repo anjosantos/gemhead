@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Auth;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use App\Log;
+use Auth;
+use Config;
 
 class LoginController extends Controller
 {
@@ -47,6 +50,14 @@ class LoginController extends Controller
     protected function authenticated( Request $request, $user ) {
 
         if($user->verified){
+            //Logs
+            $log = new Log;
+            $log->user_id = $user->id;
+            $log->table = Config::get('constants.table.NONE');
+            $log->action = Config::get('constants.action.LOGIN');
+            $log->description = 'User Logged in - '.$user;
+            $log->save();
+
              return redirect()->intended($this->redirectPath()); 
         }
     

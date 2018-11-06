@@ -41,6 +41,8 @@ return [
         'DEACTIVATE' => 'Deactivate',
         'ADD_ATTRIBUTE' => 'Add Attribute',
         'REMOVE_ATTRIBUTE' => 'Remove Attribute',
+        'LOGIN' => 'Login',
+        'LOGOUT' => 'Logout',
     ],
     'default' => [
         'COUNTRY' => 'Philippines'
