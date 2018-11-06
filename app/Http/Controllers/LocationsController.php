@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Location;
+use App\Log;
 use App\Http\Traits\AppUtil;
+use Auth;
+use Config;
 
 class LocationsController extends Controller
 {
@@ -62,6 +65,14 @@ class LocationsController extends Controller
         $location->city = $request->input('city');
         $location->save();
 
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.LOCATION');
+        $log->action = Config::get('constants.action.CREATE');
+        $log->description = 'Create Location - '.$location;
+        $log->save();
+
         return redirect('/location')->with('success','Location Created');
     }
 
@@ -107,10 +118,19 @@ class LocationsController extends Controller
 
         //Update new Location
         $location = Location::find($id);
+        $old_location = clone $location;
         $location->country = $request->input('country');
         $location->province = $request->input('province');
         $location->city = $request->input('city');
         $location->save();
+
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.LOCATION');
+        $log->action = Config::get('constants.action.UPDATE');
+        $log->description = 'Update Location - FROM: '.$old_location.' TO: '.$location;
+        $log->save();
 
         return redirect('/location')->with('success','Location Updated');
     }
@@ -125,6 +145,15 @@ class LocationsController extends Controller
     {
         $this->checkIfAdmin();
         $location = Location::find($id);
+
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.LOCATION');
+        $log->action = Config::get('constants.action.DELETE');
+        $log->description = 'Delete Location - '.$location;
+        $log->save();
+
         $location->delete();
 
         return redirect('/location')->with('success','Location Deleted');
