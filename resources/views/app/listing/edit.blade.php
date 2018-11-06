@@ -13,11 +13,11 @@
                 <div class="col-sm-6 buttonTitle">
                     @if($listing->status == "inactive")
                         {!! Form::open(['url' => '/listing/activate/'.$listing->id, 'method' => 'GET', 'id' => 'formActivateListing'.$listing->id, 'class'=>'btns']) !!}
-                            <button type="button" class="btn btn-outline-md-default" data-toggle="modal" data-target="#modalActivateListing" onclick="document.getElementById('modalActivateListingForm').value = 'formActivateListing{{$listing->id}}'"><i class="material-icons">unarchive</i> <span>Restore</span></button>
+                            <button type="button" class="btn btn-outline-md-default" data-toggle="modal" data-target="#modalActivateListing" onclick="document.getElementById('modalActivateListingForm').value = 'formActivateListing{{$listing->id}}'"><i class="material-icons">unarchive</i> <span>Activate</span></button>
                         {!! Form::close() !!}
                     @elseif($listing->status == "active")
                         {!! Form::open(['url' => '/listing/deactivate/'.$listing->id, 'method' => 'GET', 'id' => 'formDeactivateListing'.$listing->id, 'class'=>'btns']) !!}
-                            <button type="button" class="btn btn-outline-md-default" data-toggle="modal" data-target="#modalDeactivateListing" onclick="document.getElementById('modalDeactivateListingForm').value = 'formDeactivateListing{{$listing->id}}'"><i class="material-icons">archive</i> <span>Archive</span></button>
+                            <button type="button" class="btn btn-outline-md-default" data-toggle="modal" data-target="#modalDeactivateListing" onclick="document.getElementById('modalDeactivateListingForm').value = 'formDeactivateListing{{$listing->id}}'"><i class="material-icons">archive</i> <span>Deactivate</span></button>
                         {!! Form::close() !!}
                     @endif
                     {!! Form::open(['url' => '/listing/delete/'.$listing->id, 'method' => 'GET', 'id' => 'formDeleteListing'.$listing->id, 'class'=>'btns']) !!}
