@@ -45,6 +45,7 @@ return [
         'LOGOUT' => 'Logout',
         'REGISTER' => 'Register',
         'VERIFY' => 'Verify',
+        'REQUEST' => 'Request',
     ],
     'default' => [
         'COUNTRY' => 'Philippines'
