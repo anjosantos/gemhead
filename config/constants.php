@@ -27,7 +27,8 @@ return [
         'LISTING' => 'Listing',
         'LOCATION' => 'Location',
         'CONVERSATION' => 'Conversation',
-        'MESSAGE' => 'Message'
+        'MESSAGE' => 'Message',
+        'USER' => 'User'
     ],
     'action' => [
         'CREATE' => 'Create',

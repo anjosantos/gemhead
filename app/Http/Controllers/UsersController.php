@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Jobs\SendVerificationEmail;
 use App\User;
+use App\Log;
 use Hash;
 use Auth;
+use Config;
 
 
 class UsersController extends Controller
@@ -94,10 +96,18 @@ class UsersController extends Controller
         ]);
 
         $user = User::find($id);
+        $user_old = clone $user;
         $user->name = $request->input('name');
         $user->number = $request->input('number');
-        $user->updateemail = '';
         $user->save();
+
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.USER');
+        $log->action = Config::get('constants.action.UPDATE');
+        $log->description = 'Update User - FROM: '.$user_old.' TO: '.$user;
+        $log->save();   
 
         return redirect()->route('settings.index')->with('success', 'Name Updated');
     }
@@ -121,6 +131,14 @@ class UsersController extends Controller
             $user->updateemail = $request->input('email');
             $user->email_token = base64_encode($request->input('email'));
             $user->save();
+
+             //Logs
+             $log = new Log;
+             $log->user_id = Auth::user()->id;
+             $log->table = Config::get('constants.table.USER');
+             $log->action = Config::get('constants.action.UPDATE');
+             $log->description = 'Update Email Request - FROM: '.$user->email.' TO: '.$request->input('email');
+             $log->save();   
 
             dispatch(new SendVerificationEmail($user));
 
