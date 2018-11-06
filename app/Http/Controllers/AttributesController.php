@@ -141,8 +141,7 @@ class AttributesController extends Controller
     {
         $this->checkIfAdmin();
         $attribute = Attribute::find($id);
-        $attribute->delete();
-
+        
         //Logs
         $log = new Log;
         $log->user_id = Auth::user()->id;
@@ -150,6 +149,8 @@ class AttributesController extends Controller
         $log->action = Config::get('constants.action.DELETE');
         $log->description = 'Delete Attribute - '.$attribute;
         $log->save();
+        
+        $attribute->delete();
 
         return redirect('/attribute')->with('success','Attribute Deleted');
     }
