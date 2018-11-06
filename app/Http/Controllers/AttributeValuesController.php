@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\AttributeValue;
+use App\Log;
 use App\Http\Traits\AppUtil;
+use Auth;
+use Config;
 
 class AttributeValuesController extends Controller
 {
@@ -51,6 +54,15 @@ class AttributeValuesController extends Controller
         $av->attribute_id = $request->input('id');
         $av->value = $request->input('value');
         $av->save();
+
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.ATTRIBUTE_VALUES');
+        $log->action = Config::get('constants.action.CREATE');
+        $log->description = 'Create Attribute Values - '.$av;
+        $log->save();
+
         return redirect('/attribute/'.$request->input('id'))->with('success','Value Added');
     }
 
@@ -98,7 +110,15 @@ class AttributeValuesController extends Controller
     {
         $this->checkIfAdmin();
         $attributevalue = AttributeValue::find($id);
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.ATTRIBUTE_VALUES');
+        $log->action = Config::get('constants.action.DELETE');
+        $log->description = 'Delete Attribute Values - '.$attributevalue;
+        $log->save();
         $attributevalue->delete();
+
 
         return redirect(url()->previous())->with('success','Value Deleted');
     }
