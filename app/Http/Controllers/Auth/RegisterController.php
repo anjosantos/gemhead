@@ -10,7 +10,9 @@ use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use App\Jobs\SendVerificationEmail;
-
+use App\Log;
+use Auth;
+use Config;
 
 class RegisterController extends Controller
 {
@@ -67,7 +69,8 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        return User::create([
+
+        $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'number' => $data['number'],
@@ -76,6 +79,16 @@ class RegisterController extends Controller
             'updateemail' => '',
             'isadmin' => false,
         ]);
+
+        //Logs
+        $log = new Log;
+        $log->user_id = $user->id;
+        $log->table = Config::get('constants.table.USER');
+        $log->action = Config::get('constants.action.REGISTER');
+        $log->description = 'User Register - '.$user;
+        $log->save();
+
+        return $user;
     }
 
      /**
@@ -105,6 +118,14 @@ class RegisterController extends Controller
         $user = User::where('email_token', $token)->first();
         $user->verified = 1;
 
+        //Logs
+        $log = new Log;
+        $log->user_id = $user->id;
+        $log->table = Config::get('constants.table.USER');
+        $log->action = Config::get('constants.action.VERIFY');
+        $log->description = 'User Verified - '.$user;
+        $log->save();
+
         if($user->save()){
             return view('app.email.emailconfirm', ['user' => $user]);
         }
@@ -117,9 +138,19 @@ class RegisterController extends Controller
      */
     public function updateemail($token)
     {
+        Auth::logout();
         $user = User::where('email_token', $token)->first();
+        $user_old = clone $user;
         $user->email = $user->updateemail;
         $user->updateemail = '';
+
+         //Logs
+         $log = new Log;
+         $log->user_id = $user->id;
+         $log->table = Config::get('constants.table.USER');
+         $log->action = Config::get('constants.action.UPDATE');
+         $log->description = 'Update Email confirmed - FROM:'.$user_old->email." TO:".$user->email;
+         $log->save();
 
         if($user->save()){
             return view('app.email.updateemailconfirm', ['user' => $user]);

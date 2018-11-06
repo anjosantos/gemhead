@@ -43,6 +43,8 @@ return [
         'REMOVE_ATTRIBUTE' => 'Remove Attribute',
         'LOGIN' => 'Login',
         'LOGOUT' => 'Logout',
+        'REGISTER' => 'Register',
+        'VERIFY' => 'Verify',
     ],
     'default' => [
         'COUNTRY' => 'Philippines'
