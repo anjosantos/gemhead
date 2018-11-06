@@ -413,7 +413,7 @@ class ListingsController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Request $request)
     {
         // $categories = Category::pluck('name', 'id');
         $categories = Category::orderBy('subname', 'ASC')->get();
@@ -424,12 +424,17 @@ class ListingsController extends Controller
             get();
         $default = Config::get('constants.default.COUNTRY');
         $conditions = Config::get('constants.conditions');
+        $title = "";
+        if($request->input('title') != null){
+            $title = $request->input('title');
+        }
         return view('app.listing.create')
             ->with('default', $default)
             ->with('categories', $categories)
             ->with('locations', $locations)
             ->with('conditions', $conditions)
-            ->with('countries', $countries);
+            ->with('countries', $countries)
+            ->with('title', $title);
     }
 
     /**
