@@ -38,10 +38,16 @@ class ListingsController extends Controller
         $userId = Auth::id();
         $categories = Category::orderBy('subname', 'ASC')->pluck('subname', 'id');
         $locations = Location::pluck('city', 'id');
-        $alllocations = Location::orderBy('country', 'ASC')->
+        $country = Config::get('constants.default.COUNTRY');
+        $alllocations = Location::where('country', '=', $country)->
             orderBy('province', 'ASC')->
             orderBy('city', 'ASC')->
             get();
+        $provinces = Location::groupBy('province')->where('country', '=', $country)->pluck('province');
+        $alllocationsHtml = view('app.listing.ajax.locationselect')
+            ->with('provinces', $provinces)
+            ->with('locations', $alllocations)
+            ->render();
         $descOrAsc = '';
 
         $page = Input::get('page', 1);
@@ -151,7 +157,7 @@ class ListingsController extends Controller
 
         return view('app.listing.all')
         ->with('locations', $locations)
-        ->with('alllocations', $alllocations)
+        ->with('alllocationsHtml', $alllocationsHtml)
         ->with('categories', $categories)
         ->with('listings', $listings)
         // ->with('count', $count)
@@ -172,10 +178,16 @@ class ListingsController extends Controller
         $category = Category::find($cid);
         $userId = Auth::id();
         $categories = Category::orderBy('subname', 'ASC')->pluck('subname', 'id');
-        $alllocations = Location::orderBy('country', 'ASC')->
+        $country = Config::get('constants.default.COUNTRY');
+        $alllocations = Location::where('country', '=', $country)->
             orderBy('province', 'ASC')->
             orderBy('city', 'ASC')->
             get();
+        $provinces = Location::groupBy('province')->where('country', '=', $country)->pluck('province');
+        $alllocationsHtml = view('app.listing.ajax.locationselect')
+            ->with('provinces', $provinces)
+            ->with('locations', $alllocations)
+            ->render();
         $descOrAsc = '';
         
         $page = Input::get('page', 1);
@@ -342,7 +354,7 @@ class ListingsController extends Controller
         ->with('cid', $cid)
         ->with('categories', $categories)
         ->with('category', $category)
-        ->with('alllocations', $alllocations)
+        ->with('alllocationsHtml', $alllocationsHtml)
         ->with('listings', $listings)
         // ->with('count', $count)
         ->with('conditions', $conditions)
@@ -410,7 +422,7 @@ class ListingsController extends Controller
             orderBy('province', 'ASC')->
             orderBy('city', 'ASC')->
             get();
-        $default = "Philippines";
+        $default = Config::get('constants.default.COUNTRY');
         $conditions = Config::get('constants.conditions');
         return view('app.listing.create')
             ->with('default', $default)
@@ -885,22 +897,11 @@ class ListingsController extends Controller
             orderBy('province', 'ASC')->
             orderBy('city', 'ASC')->
             get();
-        $provinceshtml = '<option selected="selected" value="">Pick a Province...</option>';
-        //$provinceshtml =  '';
-        $province = ""; 
-        $isProvEnd = false;
-        foreach ($locations as $location) {
-            if($province != $location->province){
-                if($isProvEnd == true){
-                    $provinceshtml = $provinceshtml . '</optgroup>';
-                }
-                $provinceshtml = $provinceshtml . '<optgroup label="'.$location->province.'">';
-                $isProvEnd = true; 
-                $province = $location->province; 
-            }
-            $provinceshtml = $provinceshtml . '<option value="'.$location->id.'">'.$location->city.'</option>';
-        }
-        return response()->json(array('provincescities'=> $provinceshtml), 200);
+        $provinces = Location::groupBy('province')->where('country', '=', $country)->pluck('province');
+        return view('app.listing.ajax.locationselect')
+            ->with('provinces', $provinces)
+            ->with('locations', $locations);
+        //return response()->json(array('provincescities'=> $provinceshtml), 200);
     }
     public function getCategories(){
         $categoryID = Route::input('category');

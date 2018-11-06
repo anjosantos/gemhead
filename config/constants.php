@@ -18,5 +18,8 @@ return [
         '0' => 'Any',
         '1' => 'Used',
         '2' => 'Brand New'
+    ],
+    'default' => [
+        'COUNTRY' => 'Philippines'
     ]
 ];
