@@ -9,9 +9,11 @@ use App\Conversation;
 use App\User;
 use App\Listing;
 use App\Category;
+use App\Log;
 use App\AttributeListing;
 use Auth;
 use DB;
+use Config;
 
 class MessagesController extends Controller
 {
@@ -124,6 +126,15 @@ class MessagesController extends Controller
                 $conversation->user_id = $user_id;
                 $conversation->r_user_id = $rid;
                 $conversation->save();
+
+                //Logs
+                $log_convo = new Log;
+                $log_convo->user_id = $user_id;
+                $log_convo->table = Config::get('constants.table.CONVERSATION');
+                $log_convo->action = Config::get('constants.action.CREATE');
+                $log_convo->description = 'Create Conversation - '.$conversation;
+                $log_convo->save();
+
             }else{
                 $conversation = $conversations2->first();
                 $conversation->touch();
@@ -139,6 +150,14 @@ class MessagesController extends Controller
             $conversation->r_user_id = $rid;
             $conversation->save();
 
+            //Logs
+            $log_convo = new Log;
+            $log_convo->user_id = $user_id;
+            $log_convo->table = Config::get('constants.table.CONVERSATION');
+            $log_convo->action = Config::get('constants.action.CREATE');
+            $log_convo->description = 'Create Conversation - '.$conversation;
+            $log_convo->save();
+            
         }
         //Create new Message
         $message->conversation_id = $conversation->id;
@@ -147,6 +166,15 @@ class MessagesController extends Controller
         $message->r_user_id = $rid;
         $message->message = $request->input('message');
         $message->save();
+        
+        //Logs
+        
+        $log_message = new Log;
+        $log_message->user_id = $user_id;
+        $log_message->table = Config::get('constants.table.MESSAGE');
+        $log_message->action = Config::get('constants.action.CREATE');
+        $log_message->description = 'Create Message - '.$message;
+        $log_message->save();
 
         if(isset(Auth::user()->email)){
             return redirect('/message/conversation/'.$rid.'/'.$lid);

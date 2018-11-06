@@ -25,7 +25,9 @@ return [
         'ATTRIBUTE_VALUES' => 'Attribute Values',
         'CATEGORY' => 'Category',
         'LISTING' => 'Listing',
-        'LOCATION' => 'Location'
+        'LOCATION' => 'Location',
+        'CONVERSATION' => 'Conversation',
+        'MESSAGE' => 'Message'
     ],
     'action' => [
         'CREATE' => 'Create',
