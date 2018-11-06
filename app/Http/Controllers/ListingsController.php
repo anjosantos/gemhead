@@ -605,7 +605,7 @@ class ListingsController extends Controller
         $log->user_id = Auth::user()->id;
         $log->table = Config::get('constants.table.LISTING');
         $log->action = Config::get('constants.action.CREATE');
-        $log->description = 'Create Gem';
+        $log->description = 'Create Gem - '.$listing;
         $log->save();
 
         return redirect('/listing/'.$listing->id)->with('success','Listing Created')->with('rules',$rules);
@@ -673,7 +673,7 @@ class ListingsController extends Controller
         }
         $log->table = Config::get('constants.table.LISTING');
         $log->action = Config::get('constants.action.READ');
-        $log->description = 'Viewed Listing';
+        $log->description = 'Viewed Listing - '.$listing;
         $log->save();
 
         if(($listing->status != Config::get('constants.activity_status.ACTIVE')) && ((isset(Auth::user()->email) && Auth::user()->id != $listing->user_id) || (!isset(Auth::user()->email)))  ){
@@ -945,7 +945,7 @@ class ListingsController extends Controller
         }
         $log->table = Config::get('constants.table.LISTING');
         $log->action = Config::get('constants.action.UPDATE');
-        $log->description = 'Update Listing';
+        $log->description = 'Update Listing - '.$listing;
         $log->save();
 
         return redirect('/listing/'.$id)->with('success','Listing Updated');
@@ -1066,7 +1066,7 @@ class ListingsController extends Controller
         $log->user_id = Auth::user()->id;
         $log->table = Config::get('constants.table.LISTING');
         $log->action = Config::get('constants.action.ACTIVATE');
-        $log->description = 'Activate Listing';
+        $log->description = 'Activate Listing - '.$listing;
         $log->save();
 
         return redirect('/listing')->with('success','Listing Activated');     
@@ -1088,7 +1088,7 @@ class ListingsController extends Controller
         $log->user_id = Auth::user()->id;
         $log->table = Config::get('constants.table.LISTING');
         $log->action = Config::get('constants.action.DEACTIVATE');
-        $log->description = 'Deactivate Listing';
+        $log->description = 'Deactivate Listing - '.$listing;
         $log->save();
 
         return redirect('/listing')->with('success','Listing Deactivated');   
@@ -1110,7 +1110,7 @@ class ListingsController extends Controller
         $log->user_id = Auth::user()->id;
         $log->table = Config::get('constants.table.LISTING');
         $log->action = Config::get('constants.action.DELETE');
-        $log->description = 'Delete Listing';
+        $log->description = 'Delete Listing - '.$listing;
         $log->save();
 
         return redirect('/listing')->with('success','Listing Deleted');   
