@@ -230,7 +230,7 @@
                             <tr>
                                 <td style="padding: 30px 20px 20px; font-family: 'Muli', sans-serif; font-size: 16px; line-height: 20px; color: #24044A;">
                                     <h1 style="margin: 0 0 10px 0; font-family: 'Muli', sans-serif; font-size: 25px; line-height: 30px; color: #24044A; font-weight: bold;">Confirm your email to continue using Gemhead</h1>
-                                    <p style="margin: 0 0 20px;">Hello! Once you've confirmed your email address, you'll now be able to post what you're looking.</p>
+                                    <p style="margin: 0 0 20px;">Hello! Once you've confirmed your email address, you'll now be able to use this as your new email.</p>
                                 </td>
                             </tr>
                             <tr>
