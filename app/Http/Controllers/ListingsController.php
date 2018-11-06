@@ -428,12 +428,28 @@ class ListingsController extends Controller
         if($request->input('title') != null){
             $title = $request->input('title');
         }
+
+        $alerts = [];
+
+        $budgetNumeric["id"] = "alertBudgetNumeric";
+        $budgetNumeric["title"] = "Alert";
+        $budgetNumeric["body"] = "Budget should be numeric!";
+        $budgetNumeric["primaryBtn"] = "Ok";
+        array_push($alerts, $budgetNumeric);
+        
+        $cityRequired["id"] = "alertCityRequired";
+        $cityRequired["title"] = "Alert";
+        $cityRequired["body"] = "City (Preferred Meetups) field is required!";
+        $cityRequired["primaryBtn"] = "Ok";
+        array_push($alerts, $cityRequired);
+
         return view('app.listing.create')
             ->with('default', $default)
             ->with('categories', $categories)
             ->with('locations', $locations)
             ->with('conditions', $conditions)
             ->with('countries', $countries)
+            ->with('alerts', $alerts)
             ->with('title', $title);
     }
 
@@ -449,7 +465,6 @@ class ListingsController extends Controller
         $rules = [
             'title' => 'required',
             'condition' => 'required',
-            'budget' => 'required',
             'category' => 'required',
             'image' => 'image|nullable|max:1999',
             'country' => 'required',
@@ -496,8 +511,17 @@ class ListingsController extends Controller
         $listing->location_id = $request->input('city');
         $listing->title = $request->input('title');
         $listing->condition = $request->input('condition');
-        $listing->budget = $request->input('budget');
-        $listing->description = $request->input('description');
+
+        if($request->input('budget') == ""){
+            $listing->budget = 0;
+        } else {
+            $listing->budget = $request->input('budget');
+        }
+        if($request->input('description') == ""){
+            $listing->description = "None";
+        } else {
+            $listing->description = $request->input('description');
+        }
         $listing->views = 0;
         $listing->clicks = 0;
         $listing->status = Config::get('constants.activity_status.ACTIVE');

@@ -22,7 +22,7 @@
             <!--      Wizard container        -->
             <div class="wizard-container">
                 <div class="card wizard-card" data-color="orange" id="wizardProfile">
-                    {!! Form::open(['action' => 'ListingsController@store', 'method' => 'POST', 'enctype' => 'multipart/form-data']) !!}
+                    {!! Form::open(['action' => 'ListingsController@store', 'method' => 'POST', 'enctype' => 'multipart/form-data', 'id' => 'createListingForm']) !!}
                 <!--        You can switch " data-color="purple" "  with one of the next bright colors: "green", "orange", "red", "blue"       -->
 
 						<div class="wizard-navigation">
@@ -219,6 +219,21 @@
             }else{
                 $('select.category').parent().parent().find('span.select2-selection').addClass('has-error-input');
             }
+        });
+
+        $('#createListingForm').on('submit', function(){
+            if($("#budget").val() != ""){
+                if(!$.isNumeric($("#budget").val())){
+                    $('#alertBudgetNumeric').modal('show');
+                    return false;
+                }
+            }
+            
+            if($("#city").val() == ""){
+                $('#alertCityRequired').modal('show');
+                return false;
+            }
+
         });
         
     });

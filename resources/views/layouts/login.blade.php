@@ -19,6 +19,7 @@
 @endif
     
     @include('inc.modal')
+    @include('inc.alerts')
     <div class="main container mt-4">
         <div class="row">
         
