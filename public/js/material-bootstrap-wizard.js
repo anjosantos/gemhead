@@ -40,7 +40,7 @@ $(document).ready(function(){
 
         errorPlacement: function(error, element) {
             $(element).parent('div').addClass('has-error');
-            $(element).parent().parent('.category-parent').find('span.select2-selection').addClass('has-error-input');
+            $(element).parent().parent().parent('.category-parent').find('span.select2-selection').addClass('has-error-input');
          }
 	});
 
