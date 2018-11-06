@@ -19,6 +19,20 @@ return [
         '1' => 'Used',
         '2' => 'Brand New'
     ],
+    'table' => [
+        'NONE' => 'None',
+        'LISTING' => 'Listing'
+    ],
+    'action' => [
+        'CREATE' => 'Create',
+        'READ' => 'Read',
+        'UPDATE' => 'Update',
+        'DELETE' => 'Delete',
+        'SEARCHALL' => 'Search All',
+        'SEARCHCAT' => 'Search Category',
+        'ACTIVATE' => 'Activate',
+        'DEACTIVATE' => 'Deactivate',
+    ],
     'default' => [
         'COUNTRY' => 'Philippines'
     ]

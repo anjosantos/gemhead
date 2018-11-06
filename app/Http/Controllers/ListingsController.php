@@ -59,8 +59,10 @@ class ListingsController extends Controller
         $mobilesort = true;
         $conditions = Config::get('constants.conditions');
         $first = true;
+        $parameters = [];
 
         if(request()->has('q') && request('q') != ''){
+            $parameters['q'] = request('q');
             $que = request('q');
             $queries = explode(' ', $que);
             foreach($queries as $q){
@@ -125,9 +127,23 @@ class ListingsController extends Controller
             }
         }
 
+        if(request()->has('category') && request('category') != ''){
+            $parameters['category'] = request('category');
+        }
+
+        if(request()->has('location') && request('location') != ''){
+            $parameters['location'] = request('location');
+        }
+        
+        $conditionvalue_rqt = [0];
+        if(request()->has('condition') && request('condition') != ''){
+            $parameters['condition'] = request('condition');
+        }
+        
         
         $sortvalue_rqt = "latest_desc";
         if(request()->has('sort') && request('sort') != ''){
+            $parameters['sort'] = request('sort');
             $sortValue = request('sort');
             $sortvalue_rqt = $sortValue;
             $sortValueSplit = explode('_', $sortValue);
@@ -141,6 +157,18 @@ class ListingsController extends Controller
         if(request()->has('page') && request('page') != ''){
             $page = request('page');
         }
+
+        //Logs
+        $log = new Log;
+        if(isset(Auth::user()->email)){
+            $log->user_id = Auth::user()->id;
+        } else {
+            $log->user_id = "0";
+        }
+        $log->table = Config::get('constants.table.LISTING');
+        $log->action = Config::get('constants.action.SEARCHALL');
+        $log->description = 'Search All - '.json_encode($parameters);
+        $log->save();
 
         
         $paginator = new UnionPaginator();
@@ -211,8 +239,10 @@ class ListingsController extends Controller
             ]);
 
         $first = true;
+        $parameters = [];
 
         if(request()->has('q') && request('q') != ''){
+            $parameters['q'] = request('q');
             $que = request('q');
             $queries = explode(' ', $que);
             foreach($queries as $q){
@@ -225,6 +255,7 @@ class ListingsController extends Controller
                 foreach ($attributes as $attribute) {
                     if(request()->has(strtolower(str_replace(' ', '_', $attribute->name)))){
                         $choice = request(strtolower(str_replace(' ', '_', $attribute->name)));
+                        $parameters[strtolower(str_replace(' ', '_', $attribute->name))] = $choice;
                         if($choice != ""){
                             $choiceValueSplit = explode(',', $choice);
                             // array_push($attributesvalue_rqt, [ => $choiceValueSplit]);
@@ -320,10 +351,24 @@ class ListingsController extends Controller
                 }
             }
         }
+
+        if(request()->has('category') && request('category') != ''){
+            $parameters['category'] = request('category');
+        }
+
+        if(request()->has('location') && request('location') != ''){
+            $parameters['location'] = request('location');
+        }
+        
+        $conditionvalue_rqt = [0];
+        if(request()->has('condition') && request('condition') != ''){
+            $parameters['condition'] = request('condition');
+        }
             
         
         $sortvalue_rqt = "latest_desc";
         if(request()->has('sort') && request('sort') != ''){
+            $parameters['sort'] = request('sort');
             $sortValue = request('sort');
             $sortvalue_rqt = $sortValue;
             $sortValueSplit = explode('_', $sortValue);
@@ -337,6 +382,18 @@ class ListingsController extends Controller
         if(request()->has('page') && request('page') != ''){
             $page = request('page');
         }        
+
+        //Logs
+        $log = new Log;
+        if(isset(Auth::user()->email)){
+            $log->user_id = Auth::user()->id;
+        } else {
+            $log->user_id = "0";
+        }
+        $log->table = Config::get('constants.table.LISTING');
+        $log->action = Config::get('constants.action.SEARCHCAT');
+        $log->description = 'Search Category('.$category->subname.') - '.json_encode($parameters);
+        $log->save();
 
         $paginator = new UnionPaginator();
         $response = $paginator
@@ -546,9 +603,9 @@ class ListingsController extends Controller
         //Logs
         $log = new Log;
         $log->user_id = Auth::user()->id;
-        $log->table = 'Listing';
-        $log->action = 'Create';
-        $log->description = 'Create Description';
+        $log->table = Config::get('constants.table.LISTING');
+        $log->action = Config::get('constants.action.CREATE');
+        $log->description = 'Create Gem';
         $log->save();
 
         return redirect('/listing/'.$listing->id)->with('success','Listing Created')->with('rules',$rules);
@@ -607,6 +664,18 @@ class ListingsController extends Controller
             $listing->views = $listingCurrentViews;
             $listing->save();
         }
+        //Logs
+        $log = new Log;
+        if(isset(Auth::user()->email)){
+            $log->user_id = Auth::user()->id;
+        } else {
+            $log->user_id = "0";
+        }
+        $log->table = Config::get('constants.table.LISTING');
+        $log->action = Config::get('constants.action.READ');
+        $log->description = 'Viewed Listing';
+        $log->save();
+
         if(($listing->status != Config::get('constants.activity_status.ACTIVE')) && ((isset(Auth::user()->email) && Auth::user()->id != $listing->user_id) || (!isset(Auth::user()->email)))  ){
             return redirect('/error');
         }else{
@@ -867,6 +936,18 @@ class ListingsController extends Controller
             
         }  
 
+        //Logs
+        $log = new Log;
+        if(isset(Auth::user()->email)){
+            $log->user_id = Auth::user()->id;
+        } else {
+            $log->user_id = "0";
+        }
+        $log->table = Config::get('constants.table.LISTING');
+        $log->action = Config::get('constants.action.UPDATE');
+        $log->description = 'Update Listing';
+        $log->save();
+
         return redirect('/listing/'.$id)->with('success','Listing Updated');
     }
 
@@ -980,6 +1061,14 @@ class ListingsController extends Controller
         $listing->status = Config::get('constants.activity_status.ACTIVE');
         $listing->save();
 
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.LISTING');
+        $log->action = Config::get('constants.action.ACTIVATE');
+        $log->description = 'Activate Listing';
+        $log->save();
+
         return redirect('/listing')->with('success','Listing Activated');     
     }
     public function deactivate(){
@@ -994,6 +1083,14 @@ class ListingsController extends Controller
         $listing->status = Config::get('constants.activity_status.INACTIVE');
         $listing->save();
 
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.LISTING');
+        $log->action = Config::get('constants.action.DEACTIVATE');
+        $log->description = 'Deactivate Listing';
+        $log->save();
+
         return redirect('/listing')->with('success','Listing Deactivated');   
     }
     public function delete(){
@@ -1007,6 +1104,14 @@ class ListingsController extends Controller
         }
         $listing->status = Config::get('constants.activity_status.DELETED');
         $listing->save();
+
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.LISTING');
+        $log->action = Config::get('constants.action.DELETE');
+        $log->description = 'Delete Listing';
+        $log->save();
 
         return redirect('/listing')->with('success','Listing Deleted');   
     }
