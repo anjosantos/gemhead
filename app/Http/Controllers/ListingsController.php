@@ -897,6 +897,7 @@ class ListingsController extends Controller
 
         //Update new Listing
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($id);
+        $listing_old = clone $listing;
         if(empty($listing) == 1){
             return redirect('/listing')->with('error','No Listing Found.');   
         }
@@ -945,7 +946,7 @@ class ListingsController extends Controller
         }
         $log->table = Config::get('constants.table.LISTING');
         $log->action = Config::get('constants.action.UPDATE');
-        $log->description = 'Update Listing - '.$listing;
+        $log->description = 'Update Listing - FROM: '.$listing_old.' TO: '.$listing;
         $log->save();
 
         return redirect('/listing/'.$id)->with('success','Listing Updated');

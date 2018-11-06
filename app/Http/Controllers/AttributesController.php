@@ -116,6 +116,7 @@ class AttributesController extends Controller
 
         //Update new Attribute
         $attribute = Attribute::find($id);
+        $attribute_old = clone $attribute;
         $attribute->name = $request->input('name');
         $attribute->type = $request->input('type');
         $attribute->save();
@@ -125,7 +126,7 @@ class AttributesController extends Controller
         $log->user_id = Auth::user()->id;
         $log->table = Config::get('constants.table.ATTRIBUTE');
         $log->action = Config::get('constants.action.UPDATE');
-        $log->description = 'Update Attribute - '.$attribute;
+        $log->description = 'Update Attribute - FROM: '.$attribute_old.' TO: '.$attribute;
         $log->save();
 
         return redirect('/attribute/'.$id)->with('success','Attribute Created');
