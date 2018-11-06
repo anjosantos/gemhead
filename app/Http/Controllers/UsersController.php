@@ -136,7 +136,7 @@ class UsersController extends Controller
              $log = new Log;
              $log->user_id = Auth::user()->id;
              $log->table = Config::get('constants.table.USER');
-             $log->action = Config::get('constants.action.UPDATE');
+             $log->action = Config::get('constants.action.REQUEST');
              $log->description = 'Update Email Request - FROM: '.$user->email.' TO: '.$request->input('email');
              $log->save();   
 
