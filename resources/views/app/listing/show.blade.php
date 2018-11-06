@@ -3,13 +3,25 @@
 @section('content')
 
 <div class="container ">
-    <div class="row justify-content-center">
-        <div class="col-md-9">
-            <div class="card card-nohover card-body card-light mb-3">
-                <p class="m-0">Someone is looking for this item, send them a message to know that you're selling this :)</p>
+    @if(Auth::user()!=null)
+        @if(Auth::user()->id != $listing->user_id)
+            <div class="row justify-content-center">
+                <div class="col-md-9">
+                    <div class="card card-nohover card-body card-light mb-3">
+                        <p class="m-0">Someone is looking for this item, send them a message to know that you're selling this :)</p>
+                    </div>
+                </div>
+            </div>
+        @endif
+    @else
+        <div class="row justify-content-center">
+            <div class="col-md-9">
+                <div class="card card-nohover card-body card-light mb-3">
+                    <p class="m-0">Someone is looking for this item, send them a message to know that you're selling this :)</p>
+                </div>
             </div>
         </div>
-    </div>
+    @endif
     <div class="row justify-content-center mb-5">
         <div class="col-md-5 order-md-5">
             <div class="card card-nohover item-show mb-3">
