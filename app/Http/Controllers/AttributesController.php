@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Attribute;
 use App\AttributeValue;
+use App\Log;
 use App\Http\Traits\AppUtil;
+use Auth;
+use Config;
 
 class AttributesController extends Controller
 {
@@ -61,6 +64,14 @@ class AttributesController extends Controller
         $attribute->type = $request->input('type');
         $attribute->save();
 
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.ATTRIBUTE');
+        $log->action = Config::get('constants.action.CREATE');
+        $log->description = 'Create Attribute - '.$attribute;
+        $log->save();
+
         return redirect('/attribute')->with('success','Attribute Created');
     }
 
@@ -109,6 +120,14 @@ class AttributesController extends Controller
         $attribute->type = $request->input('type');
         $attribute->save();
 
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.ATTRIBUTE');
+        $log->action = Config::get('constants.action.UPDATE');
+        $log->description = 'Update Attribute - '.$attribute;
+        $log->save();
+
         return redirect('/attribute/'.$id)->with('success','Attribute Created');
     }
 
@@ -123,6 +142,14 @@ class AttributesController extends Controller
         $this->checkIfAdmin();
         $attribute = Attribute::find($id);
         $attribute->delete();
+
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.ATTRIBUTE');
+        $log->action = Config::get('constants.action.DELETE');
+        $log->description = 'Delete Attribute - '.$attribute;
+        $log->save();
 
         return redirect('/attribute')->with('success','Attribute Deleted');
     }

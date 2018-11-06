@@ -21,6 +21,7 @@ return [
     ],
     'table' => [
         'NONE' => 'None',
+        'ATTRIBUTE' => 'Attribute',
         'LISTING' => 'Listing'
     ],
     'action' => [
