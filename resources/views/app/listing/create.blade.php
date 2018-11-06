@@ -149,17 +149,19 @@
         $('#category').change(function(e){
             console.log(e);
             var selected = e.target.value;
-            $("#attributes").html("");
-
-            $.ajax({
-                type:'POST',
-                url:'/listing/getcategories/'+selected,
-                data:'_token = <?php echo csrf_token() ?>',
-                success:function(data){
-                    $("#attributes").html(data.attributes);
-                    //alert(data.attributes);
-                }
-            });
+            $("#attributes").fadeOut();
+            setTimeout(function(){ 
+                $("#attributes").html(""); 
+                $.ajax({
+                    type:'POST',
+                    url:'/listing/getcategories/'+selected,
+                    data:'_token = <?php echo csrf_token() ?>',
+                    success:function(data){
+                        $("#attributes").html(data.attributes).hide().fadeIn('slow');
+                        //alert(data.attributes);
+                    }
+                });
+            }, 300);
         });
         var defaultoptionProvince = '<option selected="selected" value="">Pick a Province...</option>';
         var defaultoptionCity = '<option selected="selected" value="">Pick a City...</option>';
