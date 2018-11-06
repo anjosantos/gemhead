@@ -7,7 +7,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Category;
 use App\Attribute;
+use App\Log;
 use App\Http\Traits\AppUtil;
+use Auth;
+use Config;
 
 class CategoriesController extends Controller
 {
@@ -63,6 +66,14 @@ class CategoriesController extends Controller
         $category->subname = $request->input('subname');
         $category->save();
 
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.CATEGORY');
+        $log->action = Config::get('constants.action.CREATE');
+        $log->description = 'Create Category - '.$category;
+        $log->save();
+
         return redirect('/category')->with('success','Category Created');
     }
 
@@ -111,9 +122,18 @@ class CategoriesController extends Controller
 
         //Update new Category
         $category = Category::find($id);
+        $old_category = clone $category;
         $category->name = $request->input('name');
         $category->subname = $request->input('subname');
         $category->save();
+
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.CATEGORY');
+        $log->action = Config::get('constants.action.UPDATE');
+        $log->description = 'Update Category - FROM: '.$old_category.' TO: '.$category;
+        $log->save();
 
         return redirect('/category')->with('success','Category Updated');
     }
@@ -128,6 +148,15 @@ class CategoriesController extends Controller
     {
         $this->checkIfAdmin();
         $category = Category::find($id);
+
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.CATEGORY');
+        $log->action = Config::get('constants.action.DELETE');
+        $log->description = 'Delete Category - '.$category;
+        $log->save();
+
         $category->delete();
 
         return redirect('/category')->with('success','Category Deleted');
@@ -138,6 +167,15 @@ class CategoriesController extends Controller
         $aid = Route::input('aid');
         $category = Category::find($cid);
         $category->attributes()->attach($aid);
+
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.CATEGORY');
+        $log->action = Config::get('constants.action.ADD_ATTRIBUTE');
+        $log->description = 'Add Attribute('.$aid.') to Category - '.$category;
+        $log->save();
+
         return redirect('/category/'.$cid)->with('success','Attribute added from Category');
     }
     public function removeAttribute(){
@@ -146,6 +184,15 @@ class CategoriesController extends Controller
         $aid = Route::input('aid');
         $category = Category::find($cid);
         $category->attributes()->detach($aid);
+
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.CATEGORY');
+        $log->action = Config::get('constants.action.REMOVE_ATTRIBUTE');
+        $log->description = 'Remove Attribute('.$aid.') from Category - '.$category;
+        $log->save();
+
         return redirect('/category/'.$cid)->with('success','Attribute removed from Category');
     }
 }

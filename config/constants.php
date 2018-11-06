@@ -23,6 +23,7 @@ return [
         'NONE' => 'None',
         'ATTRIBUTE' => 'Attribute',
         'ATTRIBUTE_VALUES' => 'Attribute Values',
+        'CATEGORY' => 'Category',
         'LISTING' => 'Listing'
     ],
     'action' => [
@@ -34,6 +35,8 @@ return [
         'SEARCHCAT' => 'Search Category',
         'ACTIVATE' => 'Activate',
         'DEACTIVATE' => 'Deactivate',
+        'ADD_ATTRIBUTE' => 'Add Attribute',
+        'REMOVE_ATTRIBUTE' => 'Remove Attribute',
     ],
     'default' => [
         'COUNTRY' => 'Philippines'
