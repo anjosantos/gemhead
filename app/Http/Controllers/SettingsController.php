@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use App\Log;
 use Auth;
+use Config;
 
 class SettingsController extends Controller
 {
@@ -128,6 +130,15 @@ class SettingsController extends Controller
         // if($user->password != Hash::make($request->input('oldpassword'))){
         if(Hash::check($request->input('oldpassword'), $user->password)){
             $user->password = Hash::make($request->input('newpassword'));
+            
+            //Logs
+            $log = new Log;
+            $log->user_id = Auth::user()->id;
+            $log->table = Config::get('constants.table.USER');
+            $log->action = Config::get('constants.action.UPDATE');
+            $log->description = 'Update User Password';
+            $log->save();   
+            
             $user->save();
             return redirect('/settings')->with('user', $user)->with('success', 'Successfully changed password');
         }else{
