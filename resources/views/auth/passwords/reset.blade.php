@@ -32,7 +32,7 @@
 
                             <div class="w-100"></div>
 
-                            <div class="<div class="w-100"></div>">
+                            <div class="col-md-8 mb-3">
                                 <label for="password" class="col-form-label">{{ __('Password') }}</label>
                                 <input id="password" type="password" class="form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" name="password" required>
 
@@ -44,10 +44,9 @@
                             </div>
 
                             <div class="w-100"></div>
+                            <div class="col-md-8 mb-3">
+                                <label for="password-confirm" class="col-form-label">{{ __('Confirm Password') }}</label>
 
-                            <label for="password-confirm" class="col-form-label">{{ __('Confirm Password') }}</label>
-
-                            <div class="<div class="w-100"></div>">
                                 <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required>
                             </div>
                             
