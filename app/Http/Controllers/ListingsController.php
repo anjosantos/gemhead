@@ -428,7 +428,10 @@ class ListingsController extends Controller
     public function index()
     {
         $userId = Auth::id();
-        $listings = Listing::where([['user_id', '=', $userId],['status', '!=', Config::get('constants.activity_status.DELETED')]])->paginate(6);
+        $listings = Listing::where([['user_id', '=', $userId],['status', '!=', Config::get('constants.activity_status.DELETED')]])
+            ->orderBy('status', 'asc')
+            ->orderBy('updated_at', 'desc')
+            ->paginate(6);
         $modals = [];
 
         $modalActivate["id"] = "modalActivateListing";
