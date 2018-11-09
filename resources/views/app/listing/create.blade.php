@@ -9,7 +9,7 @@
 <div class="container page-settings">
     <div class="row justify-content-center">
         <div class="col-sm-6">
-            <h2>Create New Listing</h2>
+            <h2>Create New Gem</h2>
         </div>
         <div class="w-100"></div>
         <div class="col-sm-6">

@@ -48,7 +48,7 @@
                                                 <button type="button" class="btn-delete" data-toggle="modal" data-target="#modalDeleteListing" onclick="document.getElementById('modalDeleteListingForm').value = 'formDeleteListing{{$listing->id}}'"><i class="material-icons">delete</i></button>
                                             {!! Form::close() !!}
                                         </div>
-                                        <a href="/listing/{{$listing->id}}" class="item-view">View Listing</a>
+                                        <a href="/listing/{{$listing->id}}" class="item-view">View Gem</a>
                                     </div>
                                 </div>
                             </div>
@@ -78,7 +78,7 @@
             <img src="/images/create.svg" class="img-fluid" width="400px">
             <h1 class="mt-4">Create your first gem!</h1>
             <p>Post what you're looking for and let sellers find you.</p>
-            <a href="/listing/create" class="btn btn-primary">Create New Listing</a>
+            <a href="/listing/create" class="btn btn-primary">Create New Gem</a>
 
         </div>
     </div>

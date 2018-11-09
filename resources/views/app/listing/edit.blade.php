@@ -7,7 +7,7 @@
         <div class="col-md-9">
             <div class="row">
                 <div class="col-sm-6">
-                    <h2>Edit Listing</h2>
+                    <h2>Edit Gem</h2>
                 </div>
                 
                 <div class="col-sm-6 buttonTitle">
