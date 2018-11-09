@@ -20,17 +20,10 @@
     
     @include('inc.modal')
     @include('inc.alerts')
-    <div class="main container mt-4">
-        <div class="row">
-        
-            <div class="col-lg-12">
-            @include('inc.messages')
-                @yield('content')
-            </div>
-        </div>
-    </div>
+    @include('inc.messages')
+    @yield('content')
 
-    @if(Route::currentRouteName() == 'listing.show')
+    @if(Route::currentRouteName() == 'listing.show' || Route::currentRouteName() == 'message.create')
         @include('inc.footer')
     @endif
     @include('inc.imports-end')

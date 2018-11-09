@@ -28,7 +28,7 @@
         </div>
 
         <div class="col-md-5">
-            <div class="card">
+            <div class="card mb-5">
                 <div class="card-body">
                     <h3 class="mb-0">Send Message</h3>
                 </div>
@@ -46,7 +46,7 @@
                             @endif
                             <div class="col-md-12 mb-3">
                                 {{Form::label('message', 'Message', ['class'=>'col-form-label'])}}
-                                {{Form::textarea('message', '', ['class' => 'form-control', 'placeholder' => 'Enter Message', 'required' => true])}}
+                                {{Form::textarea('message', '', ['class' => 'form-control', 'placeholder' => 'Hi, I have this item. Are you interested in buying? Thanks!', 'required' => true])}}
                             </div>
 
                             <div class="col-md-8 text-center mt-4">
