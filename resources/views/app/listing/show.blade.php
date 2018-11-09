@@ -65,6 +65,15 @@
                         </div>
                     </div>
                 </div>
+                @if(isset(Auth::user()->email) && Auth::user()->id == $listing->user_id)
+                    <div class="text-center bottomBtn">
+                        <hr class="m-0">
+                            <div class="col">
+                                <a href="/listing/{{$listing->id}}/edit" class="btn btn-white no-boxshadow"><i class="material-icons">edit</i> Edit Details</a>
+                            </div>
+                    </div>
+                @endif
+
             </div>
         </div>
 
@@ -82,21 +91,17 @@
                             <p class="card-text">{{$listing->user->number}}</p>
                         </div>
                     </div>
-                    <div class="text-center bottomBtn">
-                        <hr class="m-0">
-                        @if(isset(Auth::user()->email) && Auth::user()->id == $listing->user_id)
-                            <div class="col">
-                                <a href="/listing/{{$listing->id}}/edit" class="btn btn-white no-boxshadow"><i class="material-icons">edit</i> Edit Details</a>
-                            </div>
-                        @else
-                            @if(isset(Auth::user()->email))
-                                <a href="#" id="shownumberbtn" class="btn btn-white no-boxshadow"><i class="material-icons">call</i> Show Number</a>
-                                <a href="/message/sendmessage/{{$listing->user_id}}/{{$listing->id}}" class="btn btn-primary no-boxshadow">Message</a>
-                            @else
-                                <a href="/message/sendmessage/guest/{{$listing->user_id}}/{{$listing->id}}" class="btn btn-primary no-boxshadow">Message</a>
-                            @endif
-                        @endif
-                    </div>
+                    @if(!isset(Auth::user()->email) || (isset(Auth::user()->email) && Auth::user()->id != $listing->user_id))
+                        <div class="text-center bottomBtn">
+                            <hr class="m-0">
+                                @if(isset(Auth::user()->email))
+                                    <a href="#" id="shownumberbtn" class="btn btn-white no-boxshadow"><i class="material-icons">call</i> Show Number</a>
+                                    <a href="/message/sendmessage/{{$listing->user_id}}/{{$listing->id}}" class="btn btn-primary no-boxshadow">Message</a>
+                                @else
+                                    <a href="/message/sendmessage/guest/{{$listing->user_id}}/{{$listing->id}}" class="btn btn-primary no-boxshadow">Message</a>
+                                @endif
+                        </div>
+                    @endif
                 </div>
             </div>
             
