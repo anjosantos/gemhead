@@ -36,16 +36,16 @@
 
                                             @if($listing->status == Config::get('constants.activity_status.INACTIVE'))
                                                 {!! Form::open(['url' => '/listing/activate/'.$listing->id, 'method' => 'GET', 'id' => 'formActivateListing'.$listing->id]) !!}
-                                                    <button type="button" class="btn-archive" data-toggle="modal" data-target="#modalActivateListing" onclick="document.getElementById('modalActivateListingForm').value = 'formActivateListing{{$listing->id}}'"><i class="material-icons">unarchive</i></button>
+                                                    <button type="button" class="btn-archive" data-toggle="modal" data-target="#modalActivateListing" onclick="document.getElementById('modalActivateListingForm').value = 'formActivateListing{{$listing->id}}'"><i class="material-icons" data-toggle="tooltip" data-placement="bottom" title="Activate">unarchive</i></button>
                                                 {!! Form::close() !!}
                                             @elseif($listing->status == Config::get('constants.activity_status.ACTIVE'))
                                                 {!! Form::open(['url' => '/listing/deactivate/'.$listing->id, 'method' => 'GET', 'id' => 'formDeactivateListing'.$listing->id]) !!}
-                                                    <button type="button" class="btn-archive" data-toggle="modal" data-target="#modalDeactivateListing" onclick="document.getElementById('modalDeactivateListingForm').value = 'formDeactivateListing{{$listing->id}}'"><i class="material-icons">archive</i></button>
+                                                    <button type="button" class="btn-archive" data-toggle="modal" data-target="#modalDeactivateListing" onclick="document.getElementById('modalDeactivateListingForm').value = 'formDeactivateListing{{$listing->id}}'"><i class="material-icons" data-toggle="tooltip" data-placement="bottom" title="Deactivate">archive</i></button>
                                                 {!! Form::close() !!}
 
                                             @endif
                                             {!! Form::open(['url' => '/listing/delete/'.$listing->id, 'method' => 'GET', 'id' => 'formDeleteListing'.$listing->id]) !!}
-                                                <button type="button" class="btn-delete" data-toggle="modal" data-target="#modalDeleteListing" onclick="document.getElementById('modalDeleteListingForm').value = 'formDeleteListing{{$listing->id}}'"><i class="material-icons">delete</i></button>
+                                                <button type="button" class="btn-delete" data-toggle="modal" data-target="#modalDeleteListing" onclick="document.getElementById('modalDeleteListingForm').value = 'formDeleteListing{{$listing->id}}'"><i class="material-icons" data-toggle="tooltip" data-placement="bottom" title="Delete">delete</i></button>
                                             {!! Form::close() !!}
                                         </div>
                                         <a href="/listing/{{$listing->id}}" class="item-view">View Gem</a>
@@ -55,6 +55,18 @@
                             
                             <div class="card-body">
                                 <h4 class="card-title"><a href="/listing/{{$listing->id}}">{{$listing->title}}</a></h4>
+
+                                <div class="row">
+                                    <div class="col item-details">
+                                        <h6 class="mb-1">Budget</h6>
+                                        <p>₱ {{$listing->budget}}</p>
+                                    </div>
+                                    <div class="col item-details">
+                                        <h6 class="mb-1">Condition</h6>
+                                        <p>{{Config::get('constants.conditions.'.($listing->condition))}}</p>
+                                    </div>
+                                </div>
+                                
                                 <p class="card-text lead">{{$listing->category->name}}</p>
                             </div>
                         </div>

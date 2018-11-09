@@ -44,7 +44,7 @@ Route::get('/listing/delete/{lid}','ListingsController@delete');
 
 Route::resource('message', 'MessagesController');
 Route::get('/message/sendmessage/{rid}/{lid}','MessagesController@sendMessage');
-Route::get('/message/sendmessage/guest/{rid}/{lid}','MessagesController@sendMessageFromGuest');
+Route::get('/message/sendmessage/guest/{rid}/{lid}','MessagesController@sendMessageFromGuest')->name('message.create');
 Route::get('/message/conversation/{rid}/{lid}','MessagesController@conversation');
 Route::get('/message/getmessages/{rid}/{lid}','MessagesController@getMessages');
 Route::get('/message/getmessagescount/{uid}','MessagesController@getAllMessagesCount');

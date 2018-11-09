@@ -46,7 +46,7 @@
                             </div>
                             <div class="col mb-3">
                                 <h6>Budget:</h6>
-                                <p class="card-text">{{$listing->budget}}</p>
+                                <p class="card-text">₱ {{$listing->budget}}</p>
                             </div>
                             <div class="w-100"></div>
                             <div id="attributes">  
