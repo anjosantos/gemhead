@@ -1192,11 +1192,11 @@ header {
 	    color: #867f90;
 	    display: inline;
 	    &.active {
-	    	background: $green;
+	    	background: $cyan;
 	    	color: #fff;
 	    }
 	    &.inactive {
-	    	background: $red;
+	    	background: $light-purple;
 	    	color: #fff;
 	    }
 	}

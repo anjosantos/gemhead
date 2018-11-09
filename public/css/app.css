@@ -11860,13 +11860,13 @@ header .btn-primary {
 
 .item .lead.active,
 .item-show .lead.active {
-  background: #17C37B;
+  background: #1ad7bf;
   color: #fff;
 }
 
 .item .lead.inactive,
 .item-show .lead.inactive {
-  background: #EF3E4A;
+  background: #B7ADCF;
   color: #fff;
 }
 
