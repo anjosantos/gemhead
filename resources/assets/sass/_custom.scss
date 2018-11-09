@@ -709,6 +709,8 @@ select.form-control {
 	}
 
 	.nav-link {
+		position: relative;
+
 		@media (max-width: 767px) {
 			padding: 1rem;
 		}
@@ -892,9 +894,10 @@ body.body-login .navbar-home,
 }
 
 .badge {
-	position: relative;
-    top: -15px;
-    right: 15px;
+	position: absolute;
+    top: 4px;
+    left: initial;
+    right: 3px;
     font-size: 11px;
     border-radius: 8px;
     padding: 2px 4px 3px;
@@ -902,7 +905,9 @@ body.body-login .navbar-home,
     min-width: 16px;
 
     @media (max-width: 767px) {
-    	right: 0px;
+    	left: 94px;
+		top: 10px;
+		right: initial;
     }
 }
 
