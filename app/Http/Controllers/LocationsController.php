@@ -30,7 +30,9 @@ class LocationsController extends Controller
     {
         $this->checkIfAdmin();
         $locations = Location::paginate(10);
-        return view('app.location.index')->with('locations', $locations);
+        return view('app.location.index')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('locations', $locations);
     }
 
     /**
@@ -73,7 +75,9 @@ class LocationsController extends Controller
         $log->description = 'Create Location - '.$location;
         $log->save();
 
-        return redirect('/location')->with('success','Location Created');
+        return redirect('/location')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Location Created');
     }
 
     /**
@@ -86,7 +90,9 @@ class LocationsController extends Controller
     {
         $this->checkIfAdmin();
         $location = Location::find($id);
-        return view('app.location.show')->with('location', $location);
+        return view('app.location.show')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('location', $location);
     }
 
     /**
@@ -132,7 +138,9 @@ class LocationsController extends Controller
         $log->description = 'Update Location - FROM: '.$old_location.' TO: '.$location;
         $log->save();
 
-        return redirect('/location')->with('success','Location Updated');
+        return redirect('/location')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Location Updated');
     }
 
     /**
@@ -156,6 +164,8 @@ class LocationsController extends Controller
 
         $location->delete();
 
-        return redirect('/location')->with('success','Location Deleted');
+        return redirect('/location')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Location Deleted');
     }
 }

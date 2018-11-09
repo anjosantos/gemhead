@@ -2,43 +2,56 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Traits\AppUtil;
 use Illuminate\Http\Request;
 use Config;
 use App\Listing;
 
 class PagesController extends Controller
 {
+    use AppUtil;
     public function getLanding(){
         $listings = new Listing;
         $listings = $listings->where('status', Config::get('constants.activity_status.ACTIVE'));
         $listings = $listings->orderBy('created_at', 'desc')->get();
-        return view('landing')->with('listings', $listings);
+        return view('landing')
+            ->with('messageCount', $this->getNumberUnreadMessages())    
+            ->with('listings', $listings);
     }
     public function getHowitworks(){
-        return view('misc.howitworks');
+        return view('misc.howitworks')
+            ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getAbout(){
-        return view('misc.about');
+        return view('misc.about')
+            ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getHome(){
-        return view('app.listing.all');
+        return view('app.listing.all')
+            ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getLogin(){
-        return view('login');
+        return view('login')
+            ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getRegister(){
-        return view('register');
+        return view('register')
+            ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getTerms(){
-        return view('misc.terms');
+        return view('misc.terms')
+            ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getDataprivacy(){
-        return view('misc.dataprivacy');
+        return view('misc.dataprivacy')
+            ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getLocation(){
-        return view('app.location');
+        return view('app.location')
+            ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getError(){
-        return view('errors.error');
+        return view('errors.error')
+            ->with('messageCount', $this->getNumberUnreadMessages());
     }
 }

@@ -31,7 +31,9 @@ class AttributesController extends Controller
     {
         $this->checkIfAdmin();
         $attributes = Attribute::paginate(10);
-        return view('app.attribute.index')->with('attributes', $attributes);
+        return view('app.attribute.index')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('attributes', $attributes);
     }
 
     /**
@@ -72,7 +74,9 @@ class AttributesController extends Controller
         $log->description = 'Create Attribute - '.$attribute;
         $log->save();
 
-        return redirect('/attribute')->with('success','Attribute Created');
+        return redirect('/attribute')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Attribute Created');
     }
 
     /**
@@ -85,7 +89,9 @@ class AttributesController extends Controller
     {
         $this->checkIfAdmin();
         $attribute = Attribute::find($id);
-        return view('app.attribute.show')->with('attribute', $attribute);
+        return view('app.attribute.show')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('attribute', $attribute);
     }
 
     /**
@@ -129,7 +135,9 @@ class AttributesController extends Controller
         $log->description = 'Update Attribute - FROM: '.$attribute_old.' TO: '.$attribute;
         $log->save();
 
-        return redirect('/attribute/'.$id)->with('success','Attribute Created');
+        return redirect('/attribute/'.$id)
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Attribute Created');
     }
 
     /**
@@ -153,6 +161,8 @@ class AttributesController extends Controller
         
         $attribute->delete();
 
-        return redirect('/attribute')->with('success','Attribute Deleted');
+        return redirect('/attribute')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Attribute Deleted');
     }
 }

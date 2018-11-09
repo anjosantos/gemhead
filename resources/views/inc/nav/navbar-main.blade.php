@@ -20,9 +20,11 @@
                 <a class="nav-link" href="/message" data-toggle="tooltip" data-placement="bottom" title="Messages">
                     <i class="material-icons">forum</i> 
                     <span class="d-md-none" style="vertical-align: super;">Messages</span>
-                    <div id="badge_1" class="badge badge-danger">
-                        2
-                    </div>
+                    @if(empty($messageCount) == 0 && $messageCount > 0)
+                        <div id="badge_1" class="badge badge-danger">
+                            {{ $messageCount }}
+                        </div>
+                    @endif
                 </a>
                 
             </li>

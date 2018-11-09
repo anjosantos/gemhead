@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Traits\AppUtil;
 use App\Log;
 use Auth;
 use Config;
 
 class SettingsController extends Controller
 {
+    use AppUtil;
     /**
      * Create a new controller instance.
      *
@@ -38,7 +40,10 @@ class SettingsController extends Controller
         $modalUpdateEmail["closeBtn"] = "Cancel";
         array_push($modals, $modalUpdateEmail);
 
-        return view('app.settings.index')->with('user', $user)->with('modals', $modals);;
+        return view('app.settings.index')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('user', $user)
+            ->with('modals', $modals);;
     }
 
     /**
@@ -109,7 +114,9 @@ class SettingsController extends Controller
 
     public function getChangePassword(){
         $user = Auth::user();
-        return view('app.settings.changepassword')->with('user', $user);
+        return view('app.settings.changepassword')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('user', $user);
     }
     
     /**
@@ -140,9 +147,14 @@ class SettingsController extends Controller
             $log->save();   
             
             $user->save();
-            return redirect('/settings')->with('user', $user)->with('success', 'Successfully changed password');
+            return redirect('/settings')
+                ->with('messageCount', $this->getNumberUnreadMessages())
+                ->with('user', $user)
+                ->with('success', 'Successfully changed password');
         }else{
-            return redirect('/settings/changepassword')->with('error', 'Wrong Old Password');
+            return redirect('/settings/changepassword')
+                ->with('messageCount', $this->getNumberUnreadMessages())
+                ->with('error', 'Wrong Old Password');
         }
     }
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Jobs\SendVerificationEmail;
+use App\Http\Traits\AppUtil;
 use App\User;
 use App\Log;
 use Hash;
@@ -13,6 +14,7 @@ use Config;
 
 class UsersController extends Controller
 {
+    use AppUtil;
     /**
      * Create a new controller instance.
      *
@@ -45,7 +47,8 @@ class UsersController extends Controller
         $user->isadmin = false;
         $user->password = Hash::make($request->input('password'));
         $user->save();
-        return redirect('/login');
+        return redirect('/login')
+            ->with('messageCount', $this->getNumberUnreadMessages());
     }
 
     /**
@@ -109,7 +112,9 @@ class UsersController extends Controller
         $log->description = 'Update User - FROM: '.$user_old.' TO: '.$user;
         $log->save();   
 
-        return redirect()->route('settings.index')->with('success', 'Name Updated');
+        return redirect()->route('settings.index')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success', 'Name Updated');
     }
 
     /**
@@ -143,9 +148,12 @@ class UsersController extends Controller
             dispatch(new SendVerificationEmail($user));
 
             // Auth::logout();
-            return redirect()->route('settings.index');
+            return redirect()->route('settings.index')
+                ->with('messageCount', $this->getNumberUnreadMessages());
         }else{
-            return redirect()->route('settings.index')->with('error', 'Error with entered email.');
+            return redirect()->route('settings.index')
+                ->with('messageCount', $this->getNumberUnreadMessages())
+                ->with('error', 'Error with entered email.');
         }
     }
 

@@ -6,9 +6,11 @@ use Illuminate\Http\Request;
 use App\Log;
 use Auth;
 use Config;
+use App\Http\Traits\AppUtil;
 
 class LoginController extends Controller
 {
+    use AppUtil;
     /**
      * Create a new controller instance.
      *
@@ -39,7 +41,8 @@ class LoginController extends Controller
     }
 
     function successLogin(){
-        return redirect('/listing');
+        return redirect('/listing')
+            ->with('messageCount', $this->getNumberUnreadMessages());
     }
 
     function logout(){

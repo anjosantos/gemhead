@@ -15,9 +15,11 @@ use Illuminate\Support\Facades\Input;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Pagination\Paginator;
 use App\Utility\UnionPaginator;
+use App\Http\Traits\AppUtil;
 
 class ListingsController extends Controller
 {
+    use AppUtil;
     /**
      * Create a new controller instance.
      *
@@ -183,6 +185,7 @@ class ListingsController extends Controller
         // );
 
         return view('app.listing.all')
+        ->with('messageCount', $this->getNumberUnreadMessages())
         ->with('locations', $locations)
         ->with('alllocationsHtml', $alllocationsHtml)
         ->with('categories', $categories)
@@ -406,6 +409,7 @@ class ListingsController extends Controller
         // $listings = $listings->paginate(9)->appends($requests);
 
         return view('app.listing.all')
+        ->with('messageCount', $this->getNumberUnreadMessages())
         ->with('cid', $cid)
         ->with('categories', $categories)
         ->with('category', $category)
@@ -462,6 +466,7 @@ class ListingsController extends Controller
         array_push($modals, $modalDelete);
 
         return view('app.listing.index')
+            ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('listings', $listings)
             ->with('modals', $modals);
     }
@@ -502,6 +507,7 @@ class ListingsController extends Controller
         array_push($alerts, $cityRequired);
 
         return view('app.listing.create')
+            ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('default', $default)
             ->with('categories', $categories)
             ->with('locations', $locations)
@@ -609,7 +615,10 @@ class ListingsController extends Controller
         $log->description = 'Create Gem - '.$listing;
         $log->save();
 
-        return redirect('/listing/'.$listing->id)->with('success','Listing Created')->with('rules',$rules);
+        return redirect('/listing/'.$listing->id)
+            ->with('messageCount', $this->getNumberUnreadMessages())    
+            ->with('success','Listing Created')
+            ->with('rules',$rules);
     }
 
     /**
@@ -681,6 +690,7 @@ class ListingsController extends Controller
             return redirect('/error');
         }else{
             return view('app.listing.show')
+            ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('listing', $listing)
             ->with('categories', $categories)
             ->with('countries', $countries)
@@ -830,6 +840,7 @@ class ListingsController extends Controller
         }
 
         return view('app.listing.edit')
+            ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('listing', $listing)
             ->with('categories', $categories)
             ->with('countries', $countries)
@@ -950,7 +961,9 @@ class ListingsController extends Controller
         $log->description = 'Update Listing - FROM: '.$listing_old.' TO: '.$listing;
         $log->save();
 
-        return redirect('/listing/'.$id)->with('success','Listing Updated');
+        return redirect('/listing/'.$id)
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Listing Updated');
     }
 
     /**
@@ -979,7 +992,9 @@ class ListingsController extends Controller
             return redirect('/listing')->with('error','Unauthorized Page');
         }
 
-        return redirect('/listing')->with('success','Listing Deleted');
+        return redirect('/listing')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Listing Deleted');
     }
     public function getProvinces(){
         $country = Route::input('country');
@@ -1071,7 +1086,9 @@ class ListingsController extends Controller
         $log->description = 'Activate Listing - '.$listing;
         $log->save();
 
-        return redirect('/listing')->with('success','Listing Activated');     
+        return redirect('/listing')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Listing Activated');     
     }
     public function deactivate(){
         $lid = Route::input('lid');
@@ -1093,7 +1110,9 @@ class ListingsController extends Controller
         $log->description = 'Deactivate Listing - '.$listing;
         $log->save();
 
-        return redirect('/listing')->with('success','Listing Deactivated');   
+        return redirect('/listing')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Listing Deactivated');   
     }
     public function delete(){
         $lid = Route::input('lid');
@@ -1115,6 +1134,8 @@ class ListingsController extends Controller
         $log->description = 'Delete Listing - '.$listing;
         $log->save();
 
-        return redirect('/listing')->with('success','Listing Deleted');   
+        return redirect('/listing')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Listing Deleted');   
     }
 }

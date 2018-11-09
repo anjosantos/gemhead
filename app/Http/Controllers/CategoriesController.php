@@ -33,7 +33,9 @@ class CategoriesController extends Controller
     {
         $this->checkIfAdmin();
         $categories = Category::paginate(10);
-        return view('app.category.index')->with('categories', $categories);
+        return view('app.category.index')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('categories', $categories);
     }
 
     /**
@@ -74,7 +76,9 @@ class CategoriesController extends Controller
         $log->description = 'Create Category - '.$category;
         $log->save();
 
-        return redirect('/category')->with('success','Category Created');
+        return redirect('/category')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Category Created');
     }
 
     /**
@@ -91,7 +95,10 @@ class CategoriesController extends Controller
         $notattributes = DB::table('attributes')->whereNotIn('attributes.id', $notattributesids)->get();
 
 
-        return view('app.category.show')->with('category', $category)->with('notattributes', $notattributes);
+        return view('app.category.show')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('category', $category)
+            ->with('notattributes', $notattributes);
     }
 
     /**
@@ -135,7 +142,9 @@ class CategoriesController extends Controller
         $log->description = 'Update Category - FROM: '.$old_category.' TO: '.$category;
         $log->save();
 
-        return redirect('/category')->with('success','Category Updated');
+        return redirect('/category')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Category Updated');
     }
 
     /**
@@ -159,7 +168,9 @@ class CategoriesController extends Controller
 
         $category->delete();
 
-        return redirect('/category')->with('success','Category Deleted');
+        return redirect('/category')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Category Deleted');
     }
     public function addAttribute(){
         $this->checkIfAdmin();
@@ -176,7 +187,9 @@ class CategoriesController extends Controller
         $log->description = 'Add Attribute('.$aid.') to Category - '.$category;
         $log->save();
 
-        return redirect('/category/'.$cid)->with('success','Attribute added from Category');
+        return redirect('/category/'.$cid)
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Attribute added from Category');
     }
     public function removeAttribute(){
         $this->checkIfAdmin();
@@ -193,6 +206,8 @@ class CategoriesController extends Controller
         $log->description = 'Remove Attribute('.$aid.') from Category - '.$category;
         $log->save();
 
-        return redirect('/category/'.$cid)->with('success','Attribute removed from Category');
+        return redirect('/category/'.$cid)
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Attribute removed from Category');
     }
 }

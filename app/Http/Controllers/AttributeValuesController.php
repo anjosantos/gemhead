@@ -63,7 +63,9 @@ class AttributeValuesController extends Controller
         $log->description = 'Create Attribute Values - '.$av;
         $log->save();
 
-        return redirect('/attribute/'.$request->input('id'))->with('success','Value Added');
+        return redirect('/attribute/'.$request->input('id'))
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Value Added');
     }
 
     /**
@@ -120,6 +122,8 @@ class AttributeValuesController extends Controller
         $attributevalue->delete();
 
 
-        return redirect(url()->previous())->with('success','Value Deleted');
+        return redirect(url()->previous())
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Value Deleted');
     }
 }

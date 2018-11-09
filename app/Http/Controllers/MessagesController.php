@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Traits\AppUtil;
 use App\Message;
 use App\Conversation;
 use App\User;
@@ -17,6 +18,7 @@ use Config;
 
 class MessagesController extends Controller
 {
+    use AppUtil;
     /**
      * Create a new controller instance.
      *
@@ -86,6 +88,7 @@ class MessagesController extends Controller
         }
 
         return view('app.message.index')
+            ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('messagesFromGuests', $messagesFromGuests)
             ->with('convos', $convos);
     }
@@ -177,7 +180,8 @@ class MessagesController extends Controller
         $log_message->save();
 
         if(isset(Auth::user()->email)){
-            return redirect('/message/conversation/'.$rid.'/'.$lid);
+            return redirect('/message/conversation/'.$rid.'/'.$lid)
+                ->with('messageCount', $this->getNumberUnreadMessages());
         }else{
             //Guest
             return redirect('/listing/'.$lid)->with('success', 'Message Sent');
@@ -277,8 +281,14 @@ class MessagesController extends Controller
         }
 
 
-        return view('app.message.create')->with('rid', $rid)->with('lid', $lid)->with('isguest', false)->with('listing', $listing)
-            ->with('categories', $category)->with('attributeshtml', $attributeshtml);
+        return view('app.message.create')
+            ->with('messageCount', $this->getNumberUnreadMessages())    
+            ->with('rid', $rid)
+            ->with('lid', $lid)
+            ->with('isguest', false)
+            ->with('listing', $listing)
+            ->with('categories', $category)
+            ->with('attributeshtml', $attributeshtml);
     }
     public function sendMessageFromGuest(){
         $rid = Route::input('rid');
@@ -319,7 +329,14 @@ class MessagesController extends Controller
             }
         }
 
-        return view('app.message.create')->with('rid', $rid)->with('lid', $lid)->with('isguest', $isguest)->with('listing', $listing)->with('categories', $category)->with('attributeshtml', $attributeshtml);
+        return view('app.message.create')
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('rid', $rid)
+            ->with('lid', $lid)
+            ->with('isguest', $isguest)
+            ->with('listing', $listing)
+            ->with('categories', $category)
+            ->with('attributeshtml', $attributeshtml);
     }
     public function conversation(){
         $userId = Auth::user()->id;
@@ -347,6 +364,7 @@ class MessagesController extends Controller
         $ifBuyer = $conversation->user_id == $userId;
 
         return view('app.message.conversation')
+            ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('receiver', $receiver)
             ->with('listing', $listing)
             ->with('ifBuyer', $ifBuyer)
