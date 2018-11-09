@@ -207,6 +207,32 @@ button {
 	}
 }
 
+.btn-icon {
+	height: 38px !important;
+    min-width: 50px !important;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 39px;
+    margin: 0 5px;
+    padding: 0;
+    display: inline-block !important;
+
+    &.default {
+    	background: transparent;
+    	border: 2px solid $light-purple;
+    	color: $light-purple;
+    }
+    &.danger {
+    	background: $red !important;
+    	color: #fff;
+    }
+
+    .material-icons {
+    	font-size: 26px !important;
+    	line-height: 32px;
+    }
+}
+
 .btn-link {
 	color: $purple;
 	&:hover {
@@ -1520,5 +1546,13 @@ header {
 	font-size: 12px;
 	a {
 		color: $purple;
+	}
+}
+
+
+
+table {
+	form {
+		display: inline-block;
 	}
 }
