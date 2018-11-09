@@ -11931,6 +11931,12 @@ header .btn-primary {
   }
 }
 
+.convos .badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
 .convo-message {
   height: 600px;
   overflow-y: auto;
