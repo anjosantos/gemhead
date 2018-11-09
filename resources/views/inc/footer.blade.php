@@ -3,7 +3,7 @@
 		<div class="row">
 			<div class="col-sm-4 details">
 				<a href="/" class="nav-link">GEMHEAD</a>
-				<p>Gemhead is a listing platform where people can post what they're looking for — which we call gems, and share it on their social media. We let sellers find these gems and sell their items.</p>
+				<p>Gemhead is a listing platform where people can post what they're looking for — which we call gems, and share it on their social media. We give sellers the opportunity to speak to these gemheads (interested buyers), hoping to have a win-win situation for both parties.</p>
 			</div>
 			<div class="col-sm-8 links">
 				<div class="links">
