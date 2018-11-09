@@ -405,6 +405,11 @@ class MessagesController extends Controller
         //return response()->json(array('newmessages'=> $htmlNewMessages), 200);
 
     }
+    public function getAllMessagesCount(){
+        $uid = Route::input('uid');
+        $count = Message::where([['r_user_id', '=', $uid],['seen', '=', 0]])->get()->count();
+        return response()->json(array('count'=> $count), 200);
+    }
     public function getMessagesCount(){
         $uid = Route::input('uid'); //This is your chatfriend
         $lid = Route::input('lid'); 

@@ -21,7 +21,7 @@
                     <i class="material-icons">forum</i> 
                     <span class="d-md-none" style="vertical-align: super;">Messages</span>
                     @if(empty($messageCount) == 0 && $messageCount > 0)
-                        <div id="badge_1" class="badge badge-danger">
+                        <div id="nav_msg_count_badge" class="badge badge-danger">
                             {{ $messageCount }}
                         </div>
                     @endif
@@ -53,3 +53,23 @@
     </ul>
     </div>
 </nav>
+
+@section('javascript-message-counter')
+
+<script>
+    $(document).ready(function(){
+        setInterval(function(){
+            $.ajax({
+                type:'GET',
+                url:'/message/getmessagescount/{{Auth::user()->id}}/',
+                success:function(data){
+                    if(data.count>0 && $('#nav_msg_count_badge').html() != data.count){
+                        $('#nav_msg_count_badge').html(data.count);
+                    }
+                }
+            });
+        }, 3000);
+    });
+</script>
+
+@endsection

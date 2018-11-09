@@ -34,6 +34,7 @@
         @include('inc.footer')
     @endif
     @include('inc.imports-end')
+    @yield('javascript-message-counter')
     @yield('javascript-modal')
     @yield('additional-javascript')
     @if(Route::currentRouteName() == 'listing.all' || Route::currentRouteName() == 'listing.category')

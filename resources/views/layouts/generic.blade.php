@@ -22,6 +22,7 @@
     
 
 @include('inc.footer')
+@yield('javascript-message-counter')
 @include('inc.imports-end')
 </body>
 </html>

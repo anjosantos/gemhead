@@ -14,8 +14,12 @@ trait AppUtil{
     }
 
     function getNumberUnreadMessages(){
-        $userId = Auth::user()->id;
-        $count = Message::where([['r_user_id', '=', $userId],['seen', '=', 0]])->get()->count();
+        if(Auth::user() != null){
+            $userId = Auth::user()->id;
+            $count = Message::where([['r_user_id', '=', $userId],['seen', '=', 0]])->get()->count();
+        } else {
+            $count = 0;
+        }
         return $count;
     }
 }
