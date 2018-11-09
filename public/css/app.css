@@ -10962,7 +10962,7 @@ select.form-control {
 }
 
 .input-group {
-  border: 1px solid #e7e1f5;
+  border: 2px solid #e7e1f5;
   border-radius: 0.25rem;
   background: #fff;
   color: #24044A;
@@ -10971,7 +10971,7 @@ select.form-control {
 
 .input-group .form-control {
   background: none;
-  border: none;
+  border: none !important;
 }
 
 .input-group .form-control:focus {
@@ -10986,7 +10986,7 @@ select.form-control {
 
 .input-group .btn-white {
   min-width: 65px;
-  border: 1px solid #e7e1f5;
+  border-left: 2px solid #e7e1f5;
 }
 
 .input-group .btn-white .material-icons {
@@ -11473,6 +11473,23 @@ body.body-login .navbar-home .nav-link,
 
 .page-item .page-link:hover {
   background: #f0eef5;
+}
+
+.badge {
+  position: relative;
+  top: -15px;
+  right: 15px;
+  font-size: 11px;
+  border-radius: 8px;
+  padding: 2px 4px 3px;
+  line-height: 1;
+  min-width: 16px;
+}
+
+@media (max-width: 767px) {
+  .badge {
+    right: 0px;
+  }
 }
 
 /*---------- HEADER ---------*/

@@ -17,7 +17,14 @@
                 <a class="nav-link" href="/listing" data-toggle="tooltip" data-placement="bottom" title="Wishlist"><i class="material-icons">star</i> <span class="d-md-none" style="vertical-align: super;">Wishlist</span></a>
             </li>
             <li class="{{strpos(Request::path(), 'message') === 0 ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
-                <a class="nav-link" href="/message" data-toggle="tooltip" data-placement="bottom" title="Messages"><i class="material-icons">forum</i> <span class="d-md-none" style="vertical-align: super;">Messages</span></a>
+                <a class="nav-link" href="/message" data-toggle="tooltip" data-placement="bottom" title="Messages">
+                    <i class="material-icons">forum</i> 
+                    <span class="d-md-none" style="vertical-align: super;">Messages</span>
+                    <div id="badge_1" class="badge badge-danger">
+                        2
+                    </div>
+                </a>
+                
             </li>
         @if(Auth::user()->isadmin == 1)
             <li class="{{strpos(Request::path(), 'location') === 0 ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
