@@ -369,6 +369,12 @@ select.form-control {
 	background-color: $purple !important;
 }
 
+.select2-search__field {
+	&::placeholder {
+	    color: #d0c9e0 !important;
+	}
+}
+
 .form-control {
 	color: #24044A;
 	&:focus {
@@ -1117,7 +1123,7 @@ header {
 	}
 
 	.card {
-		height: 275px;
+		height: 333px;
 	}
 
 	.card-title {
@@ -1127,6 +1133,15 @@ header {
 	.item-thumbnail {
 		height: 170px;
 		overflow: hidden;
+	}
+
+	.item-details {
+		.material-icons {
+			font-size: 20px;
+		    position: relative;
+		    top: 4px;
+		    color: #B7ADCF;
+		}
 	}
 }
 
@@ -1139,10 +1154,10 @@ header {
     left: 8px;
     color: #fff;
     &.active {
-    	background: $green;
+    	background: $cyan;
     }
     &.inactive {
-    	background: $red;
+    	background: $light-purple;
     }
 }
 

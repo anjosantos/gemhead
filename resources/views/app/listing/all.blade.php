@@ -116,6 +116,18 @@
                                     
                                     <div class="card-body">
                                         <h4 class="card-title">{{$listing->title}}</h4>
+                                        
+                                        <div class="row">
+                                            <div class="col item-details">
+                                                <h6 class="mb-1">Budget</h6>
+                                                <p>₱ {{$listing->budget}}</p>
+                                            </div>
+                                            <div class="col item-details">
+                                                <h6 class="mb-1">Condition</h6>
+                                                <p>{{Config::get('constants.conditions.'.($listing->condition))}}</p>
+                                            </div>
+                                        </div>
+
                                         <p class="card-text lead">{{$listing->category->name}}</p>
                                     </div>
                                 </div>
