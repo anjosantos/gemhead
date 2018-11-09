@@ -10728,6 +10728,10 @@ button:focus {
   }
 }
 
+.buttonTitle form {
+  display: inline-block;
+}
+
 @media (max-width: 767px) {
   .buttonTitle {
     text-align: left;

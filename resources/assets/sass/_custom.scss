@@ -262,6 +262,11 @@ button {
 			}*/
 		}
 	}
+
+	form {
+		display: inline-block;
+	}
+	
 	@media (max-width: 767px) {
 		text-align: left;
 	}

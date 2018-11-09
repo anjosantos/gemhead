@@ -1,35 +1,48 @@
 @extends('layouts.main')
 
 @section('content')
-<a class="btn btn-default" href="{{ url()->previous() }}">Go Back</a>
-<h1>Location ID: {{$location->id}}</h1>
-{!! Form::open(['action' => ['LocationsController@update', $location->id], 'method' => 'POST']) !!}
-    <div class="form-group">
-        {{Form::label('country', 'Country')}}
-        {{Form::text('country', $location->country, ['class' => 'form-control'])}}
-    </div>
-    <div class="form-group">
-        {{Form::label('province', 'Province')}}
-        {{Form::text('province', $location->province, ['class' => 'form-control'])}}
-    </div>
-    <div class="form-group">
-        {{Form::label('city', 'City')}}
-        {{Form::text('city', $location->city, ['class' => 'form-control'])}}
-    </div>
-    {{Form::hidden('_method','PUT')}}
-    <div>
-        {{Form::submit('Update Location', ['class' => 'btn btn-primary'])}}
-    </div>
-{!! Form::close() !!}
-<div>
-    {!! Form::open(['action' => ['LocationsController@destroy', $location->id], 'method' => 'POST', 'class' => 'pull-right']) !!}
-        {{Form::hidden('_method','DELETE')}}
-        {{Form::submit('Delete', ['class' => 'btn btn-danger'])}}
-    {!! Form::close() !!}
-</div>
-@endsection
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h2>#{{$location->id}}</h2>
+                </div>
+                
+                <div class="col-sm-6 buttonTitle">
+                    <a class="btn btn-outline-md-default" href="{{ url()->previous() }}"><i class="material-icons">arrow_back</i> Back</a>
+                    {!! Form::open(['action' => ['LocationsController@destroy', $location->id], 'method' => 'POST', 'class' => 'pull-right']) !!}
+                        {{Form::hidden('_method','DELETE')}}
+                        <button type="button" class="btn btn-outline-md-default"><i class="material-icons">delete</i> <span>Delete</span></button>
+                    {!! Form::close() !!}
+                </div>
+                <div class="col-sm-12">
+                    <hr>
+                </div>
+            </div>
 
-@section('sidebar')
-    @parent
-    <p>This is appended to sidebar</p>
+            <div class="card card-nohover card-body">              
+                {!! Form::open(['action' => ['LocationsController@update', $location->id], 'method' => 'POST']) !!}
+                    <div class="form-group">
+                        {{Form::label('country', 'Country', ['class' => 'col-form-label'])}}
+                        {{Form::text('country', $location->country, ['class' => 'form-control'])}}
+                    </div>
+                    <div class="form-group">
+                        {{Form::label('province', 'Province', ['class' => 'col-form-label'])}}
+                        {{Form::text('province', $location->province, ['class' => 'form-control'])}}
+                    </div>
+                    <div class="form-group">
+                        {{Form::label('city', 'City', ['class' => 'col-form-label'])}}
+                        {{Form::text('city', $location->city, ['class' => 'form-control'])}}
+                    </div>
+                    {{Form::hidden('_method','PUT')}}
+                    <div class="text-center mb-3">
+                        {{Form::submit('Update Location', ['class' => 'btn btn-primary'])}}
+                    </div>
+                {!! Form::close() !!}
+            </div>
+        </div>
+    </div>
+</div>
+
 @endsection
