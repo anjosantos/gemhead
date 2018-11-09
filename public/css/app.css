@@ -10666,6 +10666,33 @@ button:focus {
   top: 5px;
 }
 
+.btn-icon {
+  height: 38px !important;
+  min-width: 50px !important;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 39px;
+  margin: 0 5px;
+  padding: 0;
+  display: inline-block !important;
+}
+
+.btn-icon.default {
+  background: transparent;
+  border: 2px solid #B7ADCF;
+  color: #B7ADCF;
+}
+
+.btn-icon.danger {
+  background: #EF3E4A !important;
+  color: #fff;
+}
+
+.btn-icon .material-icons {
+  font-size: 26px !important;
+  line-height: 32px;
+}
+
 .btn-link {
   color: #5839b8;
 }
@@ -10699,6 +10726,10 @@ button:focus {
 				display: none;
 			}*/
   }
+}
+
+.buttonTitle form {
+  display: inline-block;
 }
 
 @media (max-width: 767px) {
@@ -11860,13 +11891,13 @@ header .btn-primary {
 
 .item .lead.active,
 .item-show .lead.active {
-  background: #17C37B;
+  background: #1ad7bf;
   color: #fff;
 }
 
 .item .lead.inactive,
 .item-show .lead.inactive {
-  background: #EF3E4A;
+  background: #B7ADCF;
   color: #fff;
 }
 
@@ -12208,5 +12239,9 @@ header .btn-primary {
 
 .register-terms a {
   color: #5839b8;
+}
+
+table form {
+  display: inline-block;
 }
 
