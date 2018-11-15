@@ -18,6 +18,7 @@ class LoginController extends Controller
      */
     public function __construct()
     {
+        $this->middleware('testauth');
         $this->middleware('auth');
     }
     function checkLogin(Request $request){

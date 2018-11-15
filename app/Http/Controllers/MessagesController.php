@@ -26,6 +26,7 @@ class MessagesController extends Controller
      */
     public function __construct()
     {
+        $this->middleware('testauth');
         $this->middleware('auth')->except('sendMessageFromGuest', 'store');
     }
     /**

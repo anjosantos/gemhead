@@ -27,6 +27,7 @@ class ListingsController extends Controller
      */
     public function __construct()
     {
+        $this->middleware('testauth');
         $this->middleware('auth')->except('show', 'getAll', 'getAllCategory');
     }
 

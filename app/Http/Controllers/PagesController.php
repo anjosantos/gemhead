@@ -10,6 +10,11 @@ use App\Listing;
 class PagesController extends Controller
 {
     use AppUtil;
+    public function __construct()
+    {
+        $this->middleware('testauth')->except('getTestAuth', 'authenticateTestAuth');
+    }
+
     public function getLanding(){
         $listings = new Listing;
         $listings = $listings->where('status', Config::get('constants.activity_status.ACTIVE'));
@@ -53,5 +58,29 @@ class PagesController extends Controller
     public function getError(){
         return view('errors.error')
             ->with('messageCount', $this->getNumberUnreadMessages());
+    }
+    public function getTestAuth(){
+        return view('testauth')
+            ->with('messageCount', $this->getNumberUnreadMessages());
+    }
+    public function authenticateTestAuth(Request $request){
+        $rules = [
+            'password' => 'required',
+        ];
+        $this->validate($request, $rules);
+        $password_to_website = Config::get('constants.password.ALPHA');
+        $password = request('password');
+
+        if ($password && $password === $password_to_website) {
+            session(['auth_test_password' => true]);
+            $listings = new Listing;
+            $listings = $listings->where('status', Config::get('constants.activity_status.ACTIVE'));
+            $listings = $listings->orderBy('created_at', 'desc')->get();
+            return view('landing')
+                ->with('messageCount', $this->getNumberUnreadMessages())    
+                ->with('listings', $listings);
+        } else {
+            return $this->getTestAuth()->with('error','Wrong Alpha Testing Password');
+        }
     }
 }

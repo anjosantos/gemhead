@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'password' => [
+        'ALPHA' => 'im@GEMHEAD!'
+    ],
     'attribute_types' => [
         'OPTIONS' => 0,
         'NUMERIC' => 1,

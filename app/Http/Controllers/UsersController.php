@@ -22,6 +22,7 @@ class UsersController extends Controller
      */
     public function __construct()
     {
+        $this->middleware('testauth');
         $this->middleware('auth');
     }
     /**

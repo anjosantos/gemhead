@@ -18,9 +18,7 @@
         @include('inc.nav.navbar-landing')
     @endif
     <header>
-        @if(Request::is('/'))
-            @include('inc.hero')    
-        @endif
+        @include('inc.hero')    
     </header>
     <div class="main container mt-5 mb-5">
         @yield('content')

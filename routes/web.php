@@ -21,6 +21,8 @@ Route::get('/listing/category/{cid}', 'ListingsController@getAllCategory')->name
 Route::get('/login', 'PagesController@getLogin');
 Route::get('/register', 'PagesController@getRegister');
 Route::get('/error', 'PagesController@getError');
+Route::get('/testauth', 'PagesController@getTestAuth');
+Route::post('/testauth', 'PagesController@authenticateTestAuth')->name('testauth');
 
 Route::post('/register/submit', 'UsersController@create');
 Route::get('/verifyemail/{token}', 'Auth\RegisterController@verify');
