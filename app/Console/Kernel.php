@@ -34,6 +34,10 @@ class Kernel extends ConsoleKernel
             }
         });
         //->daily();
+
+        $schedule->command('queue:work --tries=3')
+            ->cron('* * * * *')
+            ->withoutOverlapping();
     }
 
     /**
