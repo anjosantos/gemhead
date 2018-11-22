@@ -11236,6 +11236,15 @@ select.form-control {
   padding: 16px;
 }
 
+.card-body-m {
+  padding: 32px;
+}
+
+.card-body-m p {
+  font-size: 18px;
+  line-height: 30px;
+}
+
 .card-title {
   font-size: 16px;
 }
@@ -12223,6 +12232,10 @@ header .btn-primary {
 
 .public-page {
   height: 340px !important;
+}
+
+.page-about {
+  height: 300px !important;
 }
 
 .register-terms {
