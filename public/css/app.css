@@ -10898,9 +10898,13 @@ select.form-control {
   right: 20px;
 }
 
-.select2-container .select2-selection--single,
-.select2-selection--multiple {
+.select2-container .select2-selection--single {
   height: 50px !important;
+  border: 1px solid #e7e1f5 !important;
+}
+
+.select2-container .select2-selection--multiple {
+  min-height: 50px !important;
   border: 1px solid #e7e1f5 !important;
 }
 
@@ -11164,6 +11168,10 @@ select.form-control {
   border-bottom: none;
 }
 
+.searchFilters-desktop .search-location-container ul li {
+  margin-bottom: 0px;
+}
+
 .searchSort-desktop .card-title {
   padding: 0.75rem;
   margin: 0;
@@ -11339,6 +11347,10 @@ select.form-control {
   background: #1a719a;
   width: 1px;
   margin: 0 20px 0 30px;
+}
+
+.navbar-nav .nav-link {
+  position: relative;
 }
 
 @media (max-width: 767px) {
@@ -11523,9 +11535,10 @@ body.body-login .navbar-home .nav-link,
 }
 
 .badge {
-  position: relative;
-  top: -15px;
-  right: 15px;
+  position: absolute;
+  top: 4px;
+  left: initial;
+  right: 3px;
   font-size: 11px;
   border-radius: 8px;
   padding: 2px 4px 3px;
@@ -11535,7 +11548,9 @@ body.body-login .navbar-home .nav-link,
 
 @media (max-width: 767px) {
   .badge {
-    right: 0px;
+    left: 94px;
+    top: 10px;
+    right: initial;
   }
 }
 
