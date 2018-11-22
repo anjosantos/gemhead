@@ -20,7 +20,7 @@
     @include('inc.mobilesort')
     @include('inc.modal')
     @include('inc.alerts')
-    @include('inc.messages')
+    @include('inc.messages', ['layout' => "login"])
     @yield('content')
 
     @if(Route::currentRouteName() == 'listing.show' || Route::currentRouteName() == 'message.create')

@@ -1,6 +1,10 @@
 <div class="main container mt-4">
     <div class="row justify-content-center">
+    @if($layout == "main")
         <div class="col-md-9">
+    @else
+        <div class="col-md-6">
+    @endif
             @if(count($errors) > 0)
                 @foreach($errors->all() as $error)
                     <div class="alert alert-danger alert-dismissible fade show" role="alert">
@@ -31,15 +35,15 @@
             @endif
 
         </div>
-        <div class="col-md-6">
-            @if(isset($errortestauth))
+        @if(isset($errortestauth))
+            <div class="col-md-6">
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
                     {{$errortestauth}}
                     <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-            @endif
-        </div>
+            </div>
+        @endif
     </div>
 </div>

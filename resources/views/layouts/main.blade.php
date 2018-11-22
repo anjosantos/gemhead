@@ -22,7 +22,7 @@
         @include('inc.alerts')
         <div class="main container mt-4 " style="margin-bottom: 100px;">        
             <div class="row justify-content-center">
-                @include('inc.messages')
+                @include('inc.messages', ['layout' => "main"])
                 @yield('content')
             </div>
         </div>
