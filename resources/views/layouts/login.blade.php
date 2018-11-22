@@ -17,7 +17,7 @@
     <body class="body-login">
         @include('inc.nav.navbar-landing')
 @endif
-    
+    @include('inc.mobilesort')
     @include('inc.modal')
     @include('inc.alerts')
     @include('inc.messages')
