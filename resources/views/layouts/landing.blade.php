@@ -13,14 +13,14 @@
     <meta property="og:url" content="https://metatags.io/">
     <meta property="og:title" content="Gemhead — Post what you're looking for ">
     <meta property="og:description" content="Gemhead is a listing platform where people can post what they're looking for. We give sellers the opportunity to speak to these interested buyers, hoping to have a win-win situation for both parties.">
-    <meta property="og:image" content="https://metatags.io/assets/meta-tags-16a33a6a8531e519cc0936fbba0ad904e52d35f34a46c97a2c9f6f7dd7d336f2.png">
+    <meta property="og:image" content="/images/gemhead-thumbnail.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://metatags.io/">
     <meta property="twitter:title" content="Gemhead — Post what you're looking for ">
     <meta property="twitter:description" content="Gemhead is a listing platform where people can post what they're looking for. We give sellers the opportunity to speak to these interested buyers, hoping to have a win-win situation for both parties.">
-    <meta property="twitter:image" content="https://metatags.io/assets/meta-tags-16a33a6a8531e519cc0936fbba0ad904e52d35f34a46c97a2c9f6f7dd7d336f2.png">
+    <meta property="twitter:image" content="/images/gemhead-thumbnail.jpg">
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
