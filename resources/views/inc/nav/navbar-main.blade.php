@@ -61,7 +61,7 @@
         setInterval(function(){
             $.ajax({
                 type:'GET',
-                url:'/message/getmessagescount/{{Auth::user()->id}}/',
+                url:'/message/getmessagescount/{{Auth::user()->id}}',
                 success:function(data){
                     if(data.count>0 && $('#nav_msg_count_badge').html() != data.count){
                         $('#nav_msg_count_badge').html(data.count);
