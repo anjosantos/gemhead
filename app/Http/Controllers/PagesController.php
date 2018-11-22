@@ -80,7 +80,7 @@ class PagesController extends Controller
                 ->with('messageCount', $this->getNumberUnreadMessages())    
                 ->with('listings', $listings);
         } else {
-            return $this->getTestAuth()->with('error','Wrong Alpha Testing Password');
+            return $this->getTestAuth()->with('errortestauth','Wrong Alpha Testing Password');
         }
     }
 }
