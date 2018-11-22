@@ -20,11 +20,9 @@
                 <a class="nav-link" href="/message" data-toggle="tooltip" data-placement="bottom" title="Messages">
                     <i class="material-icons">forum</i> 
                     <span class="d-md-none" style="vertical-align: super;">Messages</span>
-                    @if(empty($messageCount) == 0 && $messageCount > 0)
-                        <div id="nav_msg_count_badge" class="badge badge-danger">
-                            {{ $messageCount }}
-                        </div>
-                    @endif
+                    <div id="nav_msg_count_badge" class="badge badge-danger" style="{{ $messageCount > 0 ? '' : 'display:none' }}">
+                        {{ $messageCount == 0 ? "" : $messageCount }}
+                    </div>
                 </a>
                 
             </li>
@@ -65,6 +63,7 @@
                 success:function(data){
                     if(data.count>0 && $('#nav_msg_count_badge').html() != data.count){
                         $('#nav_msg_count_badge').html(data.count);
+                        $('#nav_msg_count_badge').show();
                     }
                 }
             });
