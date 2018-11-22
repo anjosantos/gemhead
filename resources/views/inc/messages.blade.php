@@ -35,6 +35,8 @@
             @endif
 
         </div>
+    </div>
+    <div class="row justify-content-center">
         @if(isset($errortestauth))
             <div class="col-md-6">
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
