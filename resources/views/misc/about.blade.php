@@ -14,7 +14,7 @@
 
 <div class="main container mt-5 mb-5">
 	<div class="row justify-content-center"> 
-		<div class="col-md-9">
+		<div class="col-lg-9">
 			<div class="row">
 				<div class="col-sm-12">
 					<div class="card card-nohover card-body card-body-m mb-4">
@@ -43,7 +43,7 @@
 					<h3>Our Team</h3>
 					<hr>
 				</div>
-				<div class="col-sm-4 mb-3">
+				<div class="col-lg-4 mb-3">
 					<div class="card card-body">
 						<div class="avatar">
 							<img src="/images/gemhead-anjo.jpg" class="img-fluid" alt="Gemhead Founder & Lead Developer - Anjo Santos">
@@ -58,7 +58,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-sm-4 mb-3">
+				<div class="col-lg-4 mb-3">
 					<div class="card card-body">
 						<div class="avatar">
 							<img src="/images/gemhead-kervin.jpg" class="img-fluid" alt="Gemhead Co-Founder & UI/UX Designer - Kervin Tan">
@@ -74,7 +74,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-sm-4 mb-3">
+				<div class="col-lg-4 mb-3">
 					<div class="card card-body">
 						<div class="avatar">
 							<img src="/images/gemhead-arwi.png" class="img-fluid" alt="Gemhead Co-Founder & Marketing Head - Arwin Valle">
