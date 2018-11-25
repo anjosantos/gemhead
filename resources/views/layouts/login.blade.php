@@ -3,8 +3,9 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Gemhead</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">    
+    @include('inc.seo')
+    <link rel="shortcut icon" href="/images/gemhead-icon.png" type="image/png">
     @include('inc.imports')
     
     @yield('additional-css')
