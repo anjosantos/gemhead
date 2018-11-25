@@ -186,6 +186,9 @@ class ListingsController extends Controller
         // );
 
         return view('app.listing.all')
+        ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+        ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+        ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
         ->with('messageCount', $this->getNumberUnreadMessages())
         ->with('locations', $locations)
         ->with('alllocationsHtml', $alllocationsHtml)
@@ -410,6 +413,9 @@ class ListingsController extends Controller
         // $listings = $listings->paginate(9)->appends($requests);
 
         return view('app.listing.all')
+        ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+        ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+        ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
         ->with('messageCount', $this->getNumberUnreadMessages())
         ->with('cid', $cid)
         ->with('categories', $categories)
@@ -467,6 +473,9 @@ class ListingsController extends Controller
         array_push($modals, $modalDelete);
 
         return view('app.listing.index')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('listings', $listings)
             ->with('modals', $modals);
@@ -508,6 +517,9 @@ class ListingsController extends Controller
         array_push($alerts, $cityRequired);
 
         return view('app.listing.create')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('default', $default)
             ->with('categories', $categories)
@@ -617,6 +629,9 @@ class ListingsController extends Controller
         $log->save();
 
         return redirect('/listing/'.$listing->id)
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())    
             ->with('success','Listing Created')
             ->with('rules',$rules);
@@ -691,6 +706,9 @@ class ListingsController extends Controller
             return redirect('/error');
         }else{
             return view('app.listing.show')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('listing', $listing)
             ->with('categories', $categories)
@@ -841,6 +859,9 @@ class ListingsController extends Controller
         }
 
         return view('app.listing.edit')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('listing', $listing)
             ->with('categories', $categories)
@@ -963,6 +984,9 @@ class ListingsController extends Controller
         $log->save();
 
         return redirect('/listing/'.$id)
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Listing Updated');
     }
@@ -994,6 +1018,9 @@ class ListingsController extends Controller
         }
 
         return redirect('/listing')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Listing Deleted');
     }
@@ -1088,6 +1115,9 @@ class ListingsController extends Controller
         $log->save();
 
         return redirect('/listing')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Listing Activated');     
     }
@@ -1112,6 +1142,9 @@ class ListingsController extends Controller
         $log->save();
 
         return redirect('/listing')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Listing Deactivated');   
     }
@@ -1136,6 +1169,9 @@ class ListingsController extends Controller
         $log->save();
 
         return redirect('/listing')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Listing Deleted');   
     }

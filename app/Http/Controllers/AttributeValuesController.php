@@ -65,6 +65,9 @@ class AttributeValuesController extends Controller
         $log->save();
 
         return redirect('/attribute/'.$request->input('id'))
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Value Added');
     }
@@ -124,6 +127,9 @@ class AttributeValuesController extends Controller
 
 
         return redirect(url()->previous())
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Value Deleted');
     }

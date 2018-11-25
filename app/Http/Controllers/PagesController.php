@@ -20,47 +20,80 @@ class PagesController extends Controller
         $listings = $listings->where('status', Config::get('constants.activity_status.ACTIVE'));
         $listings = $listings->orderBy('created_at', 'desc')->get();
         return view('landing')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())    
             ->with('listings', $listings);
     }
     public function getHowitworks(){
         return view('misc.howitworks')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))      
             ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getAbout(){
         return view('misc.about')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))      
             ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getHome(){
         return view('app.listing.all')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getLogin(){
         return view('login')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getRegister(){
         return view('register')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getTerms(){
         return view('misc.terms')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getDataprivacy(){
         return view('misc.dataprivacy')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getLocation(){
         return view('app.location')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getError(){
         return view('errors.error')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getTestAuth(){
         return view('testauth')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function authenticateTestAuth(Request $request){
@@ -77,6 +110,9 @@ class PagesController extends Controller
             $listings = $listings->where('status', Config::get('constants.activity_status.ACTIVE'));
             $listings = $listings->orderBy('created_at', 'desc')->get();
             return view('landing')
+                ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+                ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+                ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
                 ->with('messageCount', $this->getNumberUnreadMessages())    
                 ->with('listings', $listings);
         } else {

@@ -33,6 +33,9 @@ class AttributesController extends Controller
         $this->checkIfAdmin();
         $attributes = Attribute::paginate(10);
         return view('app.attribute.index')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('attributes', $attributes);
     }
@@ -76,6 +79,9 @@ class AttributesController extends Controller
         $log->save();
 
         return redirect('/attribute')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Attribute Created');
     }
@@ -91,6 +97,9 @@ class AttributesController extends Controller
         $this->checkIfAdmin();
         $attribute = Attribute::find($id);
         return view('app.attribute.show')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('attribute', $attribute);
     }
@@ -137,6 +146,9 @@ class AttributesController extends Controller
         $log->save();
 
         return redirect('/attribute/'.$id)
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Attribute Created');
     }
@@ -163,6 +175,9 @@ class AttributesController extends Controller
         $attribute->delete();
 
         return redirect('/attribute')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Attribute Deleted');
     }

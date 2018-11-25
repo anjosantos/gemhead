@@ -49,6 +49,9 @@ class UsersController extends Controller
         $user->password = Hash::make($request->input('password'));
         $user->save();
         return redirect('/login')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages());
     }
 
@@ -114,6 +117,9 @@ class UsersController extends Controller
         $log->save();   
 
         return redirect()->route('settings.index')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success', 'Name Updated');
     }
@@ -150,9 +156,15 @@ class UsersController extends Controller
 
             // Auth::logout();
             return redirect()->route('settings.index')
+                ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+                ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+                ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
                 ->with('messageCount', $this->getNumberUnreadMessages());
         }else{
             return redirect()->route('settings.index')
+                ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+                ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+                ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
                 ->with('messageCount', $this->getNumberUnreadMessages())
                 ->with('error', 'Error with entered email.');
         }

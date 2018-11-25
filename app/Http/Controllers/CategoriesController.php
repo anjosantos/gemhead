@@ -35,6 +35,9 @@ class CategoriesController extends Controller
         $this->checkIfAdmin();
         $categories = Category::paginate(10);
         return view('app.category.index')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('categories', $categories);
     }
@@ -78,6 +81,9 @@ class CategoriesController extends Controller
         $log->save();
 
         return redirect('/category')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Category Created');
     }
@@ -97,6 +103,9 @@ class CategoriesController extends Controller
 
 
         return view('app.category.show')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('category', $category)
             ->with('notattributes', $notattributes);
@@ -144,6 +153,9 @@ class CategoriesController extends Controller
         $log->save();
 
         return redirect('/category')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Category Updated');
     }
@@ -170,6 +182,9 @@ class CategoriesController extends Controller
         $category->delete();
 
         return redirect('/category')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Category Deleted');
     }
@@ -189,6 +204,9 @@ class CategoriesController extends Controller
         $log->save();
 
         return redirect('/category/'.$cid)
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Attribute added from Category');
     }
@@ -208,6 +226,9 @@ class CategoriesController extends Controller
         $log->save();
 
         return redirect('/category/'.$cid)
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Attribute removed from Category');
     }

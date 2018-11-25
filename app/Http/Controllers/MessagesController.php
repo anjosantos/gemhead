@@ -89,6 +89,9 @@ class MessagesController extends Controller
         }
 
         return view('app.message.index')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('messagesFromGuests', $messagesFromGuests)
             ->with('convos', $convos);
@@ -182,10 +185,18 @@ class MessagesController extends Controller
 
         if(isset(Auth::user()->email)){
             return redirect('/message/conversation/'.$rid.'/'.$lid)
+                ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+                ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+                ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
                 ->with('messageCount', $this->getNumberUnreadMessages());
-        }else{
-            //Guest
-            return redirect('/listing/'.$lid)->with('success', 'Message Sent');
+            }else{
+                //Guest
+                return redirect('/listing/'.$lid)
+                ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+                ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+                ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+                ->with('messageCount', $this->getNumberUnreadMessages())
+                ->with('success', 'Message Sent');
         }
         
     }
@@ -283,6 +294,9 @@ class MessagesController extends Controller
 
 
         return view('app.message.create')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())    
             ->with('rid', $rid)
             ->with('lid', $lid)
@@ -331,6 +345,9 @@ class MessagesController extends Controller
         }
 
         return view('app.message.create')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('rid', $rid)
             ->with('lid', $lid)
@@ -365,6 +382,9 @@ class MessagesController extends Controller
         $ifBuyer = $conversation->user_id == $userId;
 
         return view('app.message.conversation')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('receiver', $receiver)
             ->with('listing', $listing)

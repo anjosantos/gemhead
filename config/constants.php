@@ -52,5 +52,27 @@ return [
     ],
     'default' => [
         'COUNTRY' => 'Philippines'
+    ],
+    'seo' => [
+        'DEFAULT' => [
+            'PRIMARY' => [
+                'TITLE' => 'Gemhead — Post what you\'re looking for',
+                'DESCRIPTION' => 'Gemhead is a listing platform where people can post what they\'re looking for. We give sellers the opportunity to speak to these interested buyers, hoping to have a win-win situation for both parties.'
+            ],
+            'OG' => [
+                'TYPE' => 'website',
+                'URL' => 'https://metatags.io/',
+                'TITLE' => 'Gemhead — Post what you\'re looking for',
+                'DESCRIPTION' => 'Gemhead is a listing platform where people can post what they\'re looking for. We give sellers the opportunity to speak to these interested buyers, hoping to have a win-win situation for both parties.',
+                'IMAGE' => '/images/gemhead-thumbnail.jpg',
+            ],
+            'TWITTER' => [
+                'CARD' => 'summary_large_image',
+                'URL' => 'https://metatags.io/',
+                'TITLE' => 'Gemhead — Post what you\'re looking for',
+                'DESCRIPTION' => 'Gemhead is a listing platform where people can post what they\'re looking for. We give sellers the opportunity to speak to these interested buyers, hoping to have a win-win situation for both parties.',
+                'IMAGE' => '/images/gemhead-thumbnail.jpg',
+            ]
+        ],
     ]
 ];

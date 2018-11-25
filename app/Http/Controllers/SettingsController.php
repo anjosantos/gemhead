@@ -42,6 +42,9 @@ class SettingsController extends Controller
         array_push($modals, $modalUpdateEmail);
 
         return view('app.settings.index')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('user', $user)
             ->with('modals', $modals);;
@@ -116,6 +119,9 @@ class SettingsController extends Controller
     public function getChangePassword(){
         $user = Auth::user();
         return view('app.settings.changepassword')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('user', $user);
     }
@@ -149,11 +155,17 @@ class SettingsController extends Controller
             
             $user->save();
             return redirect('/settings')
+                ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+                ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+                ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
                 ->with('messageCount', $this->getNumberUnreadMessages())
                 ->with('user', $user)
                 ->with('success', 'Successfully changed password');
         }else{
             return redirect('/settings/changepassword')
+                ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+                ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+                ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
                 ->with('messageCount', $this->getNumberUnreadMessages())
                 ->with('error', 'Wrong Old Password');
         }
