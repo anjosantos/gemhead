@@ -1572,6 +1572,48 @@ header {
 .page-about {
 	height: 300px !important;
 }
+.team {
+	.avatar {
+		width: 120px;
+	    height: 120px;
+	    background: #B7ADCF;
+	    border-radius: 50%;
+	    margin: 10px auto 20px;
+	    text-align: center;
+	    overflow: hidden;
+	}
+	.text {
+		text-align: center;
+	}
+
+	@media (max-width: 767px) {
+		.avatar {
+			width: 80px;
+			height: 80px;
+			margin: 0;
+		}
+		.text {
+			text-align: left;
+			position: absolute;
+			left: 110px;
+			p {
+				margin-bottom: 5px;
+			}
+		}
+	}
+}
+.howitworks {
+	.avatar {
+		width: 100%;
+		height: 180px;
+	    margin: 0 auto;
+	    @media (max-width: 767px) {
+	    	width: 80%;
+	    	height: 200px;
+	    }
+	}
+}
+
 
 .register-terms {
 	font-size: 12px;
