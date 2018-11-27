@@ -30,6 +30,19 @@ class RegisterController extends Controller
     use RegistersUsers;
 
     /**
+     * Show the application registration form.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function showRegistrationForm()
+    {
+        return view('auth.register')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'));
+    }
+
+    /**
      * Where to redirect users after registration.
      *
      * @var string
@@ -104,7 +117,10 @@ class RegisterController extends Controller
 
         dispatch(new SendVerificationEmail($user));
 
-        return view('app.email.verification');
+        return view('app.email.verification')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'));
     }
 
     /**
@@ -127,7 +143,10 @@ class RegisterController extends Controller
         $log->save();
 
         if($user->save()){
-            return view('app.email.emailconfirm', ['user' => $user]);
+            return view('app.email.emailconfirm', ['user' => $user])
+                ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+                ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+                ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'));
         }
     }
     /**
@@ -153,7 +172,10 @@ class RegisterController extends Controller
          $log->save();
 
         if($user->save()){
-            return view('app.email.updateemailconfirm', ['user' => $user]);
+            return view('app.email.updateemailconfirm', ['user' => $user])
+                ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+                ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+                ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'));
         }
     }
 }

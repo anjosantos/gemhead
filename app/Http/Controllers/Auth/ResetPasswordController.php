@@ -26,6 +26,27 @@ class ResetPasswordController extends Controller
     use ResetsPasswords;
 
     /**
+     * Display the password reset view for the given token.
+     *
+     * If no token is present, display the link request form.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  string|null  $token
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function showResetForm(Request $request, $token = null)
+    {
+        return view('auth.passwords.reset')
+            ->with(
+                ['token' => $token, 'email' => $request->email]
+            )
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'));
+        ;
+    }
+
+    /**
      * Reset the given user's password.
      *
      * @param  \Illuminate\Http\Request  $request

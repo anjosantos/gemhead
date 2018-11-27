@@ -25,6 +25,19 @@ class LoginController extends Controller
     use AuthenticatesUsers;
 
     /**
+     * Show the application's login form.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function showLoginForm()
+    {
+        return view('auth.login')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'));
+    }
+
+    /**
      * Where to redirect users after login.
      *
      * @var string
@@ -68,6 +81,9 @@ class LoginController extends Controller
         $request->session()->regenerate();
     
         return redirect()->back()
+                        ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+                        ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+                        ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
                          ->withInput($request->except('password'))
                          ->withError('Please activate your account.');
     }
