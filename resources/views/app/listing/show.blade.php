@@ -32,7 +32,7 @@
                     @elseif($listing->status == "active")
                         <p class="lead active">Active</p>
                     @endif
-                    <p class="lead">{{$listing->category->name}}</p>
+                    <p class="lead">{{$listing->category->subname}}</p>
                 </div>
                 <hr class="m-0">
                 <div class="card-body">

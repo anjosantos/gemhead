@@ -67,7 +67,7 @@
                                     </div>
                                 </div>
                                 
-                                <p class="card-text lead">{{$listing->category->name}}</p>
+                                <p class="card-text lead">{{$listing->category->subname}}</p>
                             </div>
                         </div>
                     </div>
