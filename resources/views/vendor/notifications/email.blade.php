@@ -218,7 +218,7 @@
                 <!-- Email Header : BEGIN -->
                 <tr style="background: #2a008e; background: linear-gradient(135deg, #2a008e 0%, #26d0ce 100%);">
                     <td style="padding: 20px; text-align: left">
-                        <img src="https://amethyst.gemhead.app/images/gemhead-logo.png" width="200" height="50" alt="gemhead logo" border="0" style="height: auto; font-family: 'Muli', sans-serif; font-size: 15px; line-height: 15px; color: #555555;">
+                        <img src="{{Config::get('app.url')}}/images/gemhead-logo.png" width="200" height="50" alt="gemhead logo" border="0" style="height: auto; font-family: 'Muli', sans-serif; font-size: 15px; line-height: 15px; color: #555555;">
                     </td>
                 </tr>
                 <!-- Email Header : END -->

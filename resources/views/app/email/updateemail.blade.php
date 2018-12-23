@@ -218,7 +218,7 @@
                 <!-- Email Header : BEGIN -->
                 <tr style="background: #2a008e; background: linear-gradient(135deg, #2a008e 0%, #26d0ce 100%);">
                     <td style="padding: 20px; text-align: left">
-                        <img src="https://amethyst.gemhead.app/images/gemhead-logo.png" width="200" height="50" alt="gemhead logo" border="0" style="height: auto; font-family: 'Muli', sans-serif; font-size: 15px; line-height: 15px; color: #555555;">
+                        <img src="{{Config::get('app.url')}}/images/gemhead-logo.png" width="200" height="50" alt="gemhead logo" border="0" style="height: auto; font-family: 'Muli', sans-serif; font-size: 15px; line-height: 15px; color: #555555;">
                     </td>
                 </tr>
                 <!-- Email Header : END -->
@@ -239,7 +239,7 @@
                                     <table align="left" role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin: auto;">
                                         <tr>
                                             <td class="button-td button-td-primary" style="border-radius: 4px; background: #2fd6bf;">
-                                                 <a class="button-a button-a-primary" href="gem.test/updateemail/{{$email_token}}" style="background: #2fd6bf; border: 1px solid #2fd6bf; font-family: 'Muli', sans-serif; font-size: 16px; line-height: 50px; text-decoration: none; padding: 0 20px; color: #ffffff; display: block; border-radius: 4px; min-width: 160px; text-align: center; font-weight: bold;">Confirm Email</a>
+                                                 <a class="button-a button-a-primary" href="{{Config::get('app.url')}}/updateemail/{{$email_token}}" style="background: #2fd6bf; border: 1px solid #2fd6bf; font-family: 'Muli', sans-serif; font-size: 16px; line-height: 50px; text-decoration: none; padding: 0 20px; color: #ffffff; display: block; border-radius: 4px; min-width: 160px; text-align: center; font-weight: bold;">Confirm Email</a>
                                             </td>
                                         </tr>
                                     </table>
