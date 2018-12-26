@@ -29,7 +29,7 @@
                             <button onclick="location.href='/category/{{$category->id}}';" class="btn btn-icon default" data-toggle="tooltip" data-placement="bottom" title="Edit"><i class="material-icons">edit</i></button>
                             {!! Form::open(['action' => ['CategoriesController@destroy', $category->id], 'method' => 'POST', 'class' => 'pull-right']) !!}
                                 {{Form::hidden('_method','DELETE')}}
-                                <button type="button" class="btn btn-icon danger""><i class="material-icons" data-toggle="tooltip" data-placement="bottom" title="Delete">delete_forever</i></button>
+                                <button type="submit" class="btn btn-icon danger""><i class="material-icons" data-toggle="tooltip" data-placement="bottom" title="Delete">delete_forever</i></button>
                             {!! Form::close() !!}
                         </td>
                         </tr>
