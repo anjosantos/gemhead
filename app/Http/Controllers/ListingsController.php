@@ -186,9 +186,9 @@ class ListingsController extends Controller
         // );
 
         return view('app.listing.all')
-        ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-        ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-        ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+        ->with('seoprimary', Config::get('constants.seo.ALLGEMS.PRIMARY'))  
+        ->with('seoopengraph', Config::get('constants.seo.ALLGEMS.OG'))  
+        ->with('seotwitter', Config::get('constants.seo.ALLGEMS.TWITTER'))  
         ->with('messageCount', $this->getNumberUnreadMessages())
         ->with('locations', $locations)
         ->with('alllocationsHtml', $alllocationsHtml)

@@ -29,23 +29,23 @@ class PagesController extends Controller
     }
     public function getHowitworks(){
         return view('misc.howitworks')
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))      
+            ->with('seoprimary', Config::get('constants.seo.HOWITWORKS.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.HOWITWORKS.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.HOWITWORKS.TWITTER'))      
             ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getAbout(){
         return view('misc.about')
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))      
+            ->with('seoprimary', Config::get('constants.seo.ABOUT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.ABOUT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.ABOUT.TWITTER'))      
             ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getHome(){
         return view('app.listing.all')
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.ALLGEMS.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.ALLGEMS.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.ALLGEMS.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages());
     }
     public function getLogin(){

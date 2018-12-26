@@ -1,5 +1,5 @@
     <!-- Primary Meta Tags -->
-    <title>Gemhead — Post what you're looking for</title>
+    <title>{{ $seoprimary['TITLE'] }}</title>
     <meta name="title" content="{{ $seoprimary['TITLE'] }}">
     <meta name="description" content="{{ $seoprimary['DESCRIPTION'] }}">
     
