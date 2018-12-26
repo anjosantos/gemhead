@@ -674,12 +674,12 @@ class ListingsController extends Controller
                 $attributeshtml = $attributeshtml . '<div class="col mb-3">
                 <h6>'.$attribute->name.'</h6>';
                 if($attribute->type == 0){
-                    $attributeshtml = $attributeshtml . '<p class="card-text">'.$attribute->name.'</p>';
+                    $attributeshtml = $attributeshtml . '<p class="card-text">'.$attributelisting->choice.'</p>';
                     
                     $attributeshtml = $attributeshtml . '</select>';
                 
                 }else{
-                    $attributeshtml = $attributeshtml . '<p class="card-text">'.$attribute->name.'</p>';               
+                    $attributeshtml = $attributeshtml . '<p class="card-text">'.$attributelisting->choice.'</p>';               
                 }
                 $attributeshtml = $attributeshtml . '</div>';
             }
