@@ -22,20 +22,20 @@
 						<li>
 							<h2>1. General</h2>
 							<p>
-								These Terms and Conditions ("Agreement") governs the use of the services ("Service") that are made available by Website.com Solutions Inc. 
-								("Website.com", "we" or "us").  These Terms and Conditions represent the whole agreement and understanding between Website.com 
+								These Terms and Conditions ("Agreement") governs the use of the services ("Service") that are made available by Gemhead.app. 
+								("Gemhead.app", "we" or "us").  These Terms and Conditions represent the whole agreement and understanding between Gemhead.app 
 								and the individual or entity who subscribes to our service ("Subscriber" or "you").
 							</p>
 							<p>
 								PLEASE READ THIS AGREEMENT CAREFULLY.  By submitting your application and by your use of the Service, you agree to comply with 
-								all of the terms and conditions set out in this Agreement.  Website.com may terminate your account at any time, with or without notice, 
-								for conduct that is in breach of this Agreement, for conduct that Website.com believes is harmful to its business, or for conduct where the 
+								all of the terms and conditions set out in this Agreement.  Gemhead.app may terminate your account at any time, with or without notice, 
+								for conduct that is in breach of this Agreement, for conduct that Gemhead.app believes is harmful to its business, or for conduct where the 
 								use of the Service is harmful to any other party.
 							</p>
 							<p>
-								Website.com may, in its sole discretion, change or modify this Agreement at any time, with or without notice.  Such changes or modifications 
+								Gemhead.app may, in its sole discretion, change or modify this Agreement at any time, with or without notice.  Such changes or modifications 
 								shall be made effective for all Subscribers upon posting of the modified Agreement to this web address (URL): 
-								<a href="//www.website.com/terms-and-conditions/">http://www.website.com/terms-and-conditions/</a>. 
+								<a href="https://gemhead.app/terms">https://gemhead.app/terms</a>. 
 								You are responsible to read this document from time to time to ensure that your use of the Service remains in compliance with this Agreement.
 							</p>
 						</li>
@@ -43,43 +43,43 @@
 						<li>
 							<h2>2. Services</h2>
 							<p>
-								Website.com offers Subscribers domain name registration, website hosting, and email hosting services for the duration of the service term 
-								purchased from Website.com.
+								Gemhead.app offers Subscribers domain name registration, website hosting, and email hosting services for the duration of the service term 
+								purchased from Gemhead.app.
 							</p>
 							<p>
-								Services are provided on the basis of facility and equipment availability. Website.com reserves the right to modify, change, or discontinue any aspect of the Services at any time.
+								Services are provided on the basis of facility and equipment availability. Gemhead.app reserves the right to modify, change, or discontinue any aspect of the Services at any time.
 							</p>
 							<p>
 								Access to the web and email servers is terminated upon expiry of the Service.
 							</p>
 							<p>
-								Details regarding your account can be found in your account control panel (<a href="https://www.website.com/sign-in/">https://www.website.com/sign-in/</a>)
+								Details regarding your account can be found in your account control panel (<a href="https://gemhead.app/login">https://gemhead.app/login</a>)
 							</p>
 						</li>
 						
 						<li>
 							<h2>3. Web Hosting</h2>
 							<p>
-								All Website.com web hosting accounts will display a "Coming Soon" web page by default when activated.  This page informs visitors that 
-								the Subscriber has recently setup their account with Website.com.  The "Coming Soon" default index web page may be removed by the Subscriber 
+								All Gemhead.app web hosting accounts will display a "Coming Soon" web page by default when activated.  This page informs visitors that 
+								the Subscriber has recently setup their account with Gemhead.app.  The "Coming Soon" default index web page may be removed by the Subscriber 
 								at any time once they have access to the web server.  The "Coming Soon" web page may include, but without limitation to, the following:
 								</p><ol>
-									<li>Links to additional products and services offered by Website.com.</li>
+									<li>Links to additional products and services offered by Gemhead.app.</li>
 									<li>Advertisements for products and services offered by third-parties.</li>
 									<li>An internet search engine interface.</li>
 								</ol>	
 							<p></p>
 							<p>
-								All web page error requests (such as 403 errors or 404 errors) will direct traffic to a default Website.com error page.  This error page informs 
+								All web page error requests (such as 403 errors or 404 errors) will direct traffic to a default Gemhead.app error page.  This error page informs 
 								visitors that the web page they are looking for cannot be found, and may include, but without limitation to, the following:
 								</p><ol>
-									<li>Links to additional products and services offered by Website.com.</li>
+									<li>Links to additional products and services offered by Gemhead.app.</li>
 									<li>Advertisements for products and services offered by third-parties.</li>
 									<li>An internet search engine interface.</li>
 								</ol>
 							<p></p>
 							<p>
-								At its sole discretion, Website.com may place advertisements or other commercial content on your website, emails or anywhere it deems fit.
+								At its sole discretion, Gemhead.app may place advertisements or other commercial content on your website, emails or anywhere it deems fit.
 							</p>
 							<p>
 								Depending on which hosting plan you choose, you may request to change the billing term of your hosting service through your account control panel.  
@@ -87,17 +87,17 @@
 								features for your hosting plan will be billed according to the term that you have requested.
 							</p>
 							<p>
-								If your hosting plan includes a free domain name, you will be required to pay a fee to reimburse Website.com for the domain name registration 
+								If your hosting plan includes a free domain name, you will be required to pay a fee to reimburse Gemhead.app for the domain name registration 
 								upon changing to another hosting plan or a billing term that does not include a free domain name.  The amount of this fee will vary depending on 
 								the domain extension and on the registration term.
 							</p>
 							<p>
-								All Website.com web hosting services, including service trials and promotional hosting offers, and their billing terms may be prorated and adjusted 
+								All Gemhead.app web hosting services, including service trials and promotional hosting offers, and their billing terms may be prorated and adjusted 
 								to expire on the last day of a month.
 							</p>
 							<p>
 								All service trials and promotion offers are considered to be delivered in full upon the completion of the service term stated on the trial or offer 
-								invoice found in your account control panel.  Website.com is not obligated to provide reimbursement for any proration or service term adjustment on service 
+								invoice found in your account control panel.  Gemhead.app is not obligated to provide reimbursement for any proration or service term adjustment on service 
 								trials or promotional offers.
 							</p>
 							<p>
@@ -113,51 +113,51 @@
 						<li>
 							<h2>4. Website Builder</h2>
 							<p>
-								Website.com provides Subscribers with a non-exclusive, non-transferable, limited license to use the Website Builder. The Website Builder is 
-								developed and owned by Website.com, and any reproduction, modification, creation of derivative works from or redistribution of the 
+								Gemhead.app provides Subscribers with a non-exclusive, non-transferable, limited license to use the Website Builder. The Website Builder is 
+								developed and owned by Gemhead.app, and any reproduction, modification, creation of derivative works from or redistribution of the 
 								Website Builder is expressly prohibited.  The Website Builder, its structure, sequence, organization and source code are considered trade 
-								secrets of Website.com and are protected by trade secret laws.
+								secrets of Gemhead.app and are protected by trade secret laws.
 							</p>
 							<p>
-								Website.com does not claim ownership and is not responsible for any of the information, code, data, text, software, music, sounds, photographs, 
+								Gemhead.app does not claim ownership and is not responsible for any of the information, code, data, text, software, music, sounds, photographs, 
 								pictures, graphics, videos, messages, files or other materials ("User Content") submitted using the Website Builder. Subscriber is entirely responsible 
 								for all User Content uploaded, posted, emailed or otherwise transmitted via the Website Builder.
 							</p>
 							<p>
-								You further acknowledge and agree that all User Content is non-transferable and non-transportable.  Website.com will not assist any Subscribers 
+								You further acknowledge and agree that all User Content is non-transferable and non-transportable.  Gemhead.app will not assist any Subscribers 
 								with any reproduction, recovery, or distribution of any User Content.  Upon service cancellation or termination for any reason, access to the 
 								Website Builder, including all User Content, third party content, and user information uploaded, posted, emailed, or otherwise transmitted via 
-								the Website Builder, will be removed by Website.com.
+								the Website Builder, will be removed by Gemhead.app.
 							</p>
 							<p>
-								Website.com makes no representations or warranties, either expressed or implied, with respect to the images offered through the Website 
+								Gemhead.app makes no representations or warranties, either expressed or implied, with respect to the images offered through the Website 
 								Builder (the "Images").
 							</p>
 							<p>
-								In the event of a dispute regarding any Image obtained via the Website Builder, you hereby release Website.com, its officers, directors, owners, 
+								In the event of a dispute regarding any Image obtained via the Website Builder, you hereby release Gemhead.app, its officers, directors, owners, 
 								agents, and employees from claims, demands, and damages, actual and consequential, of every kind and nature, known and unknown, suspected 
-								and unsuspected, disclosed and undisclosed, arising out of or in any connection with such disputes.  Website.com is not a party to, and shall not 
+								and unsuspected, disclosed and undisclosed, arising out of or in any connection with such disputes.  Gemhead.app is not a party to, and shall not 
 								be involved in or responsible for, transactions, agreements, and/or disputes between you and any third party.
 							</p>
 							<p>
-								You may only use the Images on your website, while the website maintains an active service subscription with Website.com.
+								You may only use the Images on your website, while the website maintains an active service subscription with Gemhead.app.
 							</p>
 						</li>
 						
 						<li>
 							<h2>5. Email</h2>
 							<p>
-								Website.com's email service provides customers with the capability to send and receive email via the Internet.  Website.com retains the right, at 
+								Gemhead.app's email service provides customers with the capability to send and receive email via the Internet.  Gemhead.app retains the right, at 
 								our sole discretion, to restrict the volume of messages transmitted or received by you in order to maintain the quality of our email services to other 
 								Subscribers and to protect our computer systems.
 							</p>
 							<p>
-								As an owner and operator of the equipment and other resources utilized to provide services, Website.com has the legal right to block electronic 
+								As an owner and operator of the equipment and other resources utilized to provide services, Gemhead.app has the legal right to block electronic 
 								communications from other entities on the Internet.
 							</p>
 							<p>
-								Website.com relies on the support of its sponsors and advertisers to help offset the cost of the Services offered to its Subscribers.  You acknowledge 
-								that as part of your Website.com Service, advertisement sponsored email newsletters may be sent to Subscribers and Website.com email service email 
+								Gemhead.app relies on the support of its sponsors and advertisers to help offset the cost of the Services offered to its Subscribers.  You acknowledge 
+								that as part of your Gemhead.app Service, advertisement sponsored email newsletters may be sent to Subscribers and Gemhead.app email service email 
 								accounts.
 							</p>
 						</li>
@@ -165,7 +165,7 @@
 						<li>
 							<h2>6. Definition of Unlimited Usage</h2>
 							<p>
-								What "Unlimited" means: Website.com does not set an arbitrary limit on the amount of resources an account can use.
+								What "Unlimited" means: Gemhead.app does not set an arbitrary limit on the amount of resources an account can use.
 							</p>
 							<p>
 								What "Unlimited" DOES NOT mean: The accounts are not intended to support the greater web hosting needs of large enterprises or to be used as 
@@ -178,8 +178,8 @@
 								Server.
 							</p>
 							<p>
-								Website.com's "Unlimited" services are provisioned in a shared hosting environment.  Any account found to be adversely affecting the performance 
-								of other Subscriber accounts by excessively using network bandwidth, server storage, memory or CPU resources, will be flagged by Website.com 
+								Gemhead.app's "Unlimited" services are provisioned in a shared hosting environment.  Any account found to be adversely affecting the performance 
+								of other Subscriber accounts by excessively using network bandwidth, server storage, memory or CPU resources, will be flagged by Gemhead.app 
 								administrators and anti-abuse controls.  These Subscribers will then be asked to consider Virtual Private Server (VPS) or Dedicated Server services.  
 								Serious offenses will result in the account service suspension or termination, with or without notice.
 							</p>
@@ -188,16 +188,16 @@
 						<li>
 							<h2>7. Domain Name Registration</h2>
 							<p>
-								Website.com offers domain name registration and renewal services in partnership with ICANN accredited registrars In2net Network Inc, Tucows, 
-								and Network Solutions.  Website.com processes registration and renewal services through these respective registrars at its discretion.
+								Gemhead.app offers domain name registration and renewal services in partnership with ICANN accredited registrars In2net Network Inc, Tucows, 
+								and Network Solutions.  Gemhead.app processes registration and renewal services through these respective registrars at its discretion.
 							</p>
 							<p>
 								You acknowledge and agree that you may not transfer the domain name registration to another domain name registrar during the first 60 days of 
-								the initial registration, or within 60 days of any successful transfer or renewal of the registration.  Website.com is authorized to deny any such transfer 
+								the initial registration, or within 60 days of any successful transfer or renewal of the registration.  Gemhead.app is authorized to deny any such transfer 
 								requests.
 							</p>
 							<p>
-								You acknowledge and agree that Website.com may, but is not obligated to, place your domain name in a Domain Lock status to prevent 
+								You acknowledge and agree that Gemhead.app may, but is not obligated to, place your domain name in a Domain Lock status to prevent 
 								unauthorized transfers of your domain name.
 							</p>
 							<p>
@@ -228,44 +228,39 @@
 							<br>
 							<p>
 								In additional to this Agreement, new domain registration accounts are also subject to the Domain Registration Agreements of the respective 
-								governing registries.  The Domain Registration Agreement can be found at:  <a href="/domain-registration-agreement/">http://www.website.com/domain-registration-agreement/</a>
+								governing registries.  The Domain Registration Agreement can be found at:  
+								<a href="https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldo=16267419166080200835&ldt=domainstos&ldr=ZZ&ldl=und">
+								https://payments.google.com/payments/</a>
 							</p>
 						</li>
 
 						<li id="fees">
 							<h2>8. Service Fees / Payments / Invoices</h2>
 							<p>
-								All Website.com fees and charges are quoted and billed in US Dollars unless otherwise noted.
+								All Gemhead.app fees and charges are quoted and billed in US Dollars unless otherwise noted.
 							</p>
 							<p>
 								Members have the option to pay services fees in Canadian Dollars or US Dollars. If Canadian Dollars is selected as the billing currency, 
 								Members will be charged the Canadian Dollar equivalent of the US Dollar total. The exchange rate used ("Exchange Rate") is subject to change 
-								from time to time and can always be found on the Website.com website at: <a href="/terms-and-conditions/exchange-rate/">http://www.website.com/terms-and-conditions/exchange-rate/</a>
+								from time to time.
 							</p>
 							<p>
-								Website.com uses an automated payment processing system and only accepts credit card or PayPal payments at this time. 
-								All Subscribers are required to maintain valid payment information on file for the processing of any applicable service fees.  
-								At its sole discretion, Website.com may use credit card issuer-approved services, such as VISA Account Updater and MasterCard 
-								Automatic Billing Updater, to acquire updated payment information for the purpose of processing outstanding payments that are on 
-								your account.
-							</p>
-							<p>
-								Website.com may take any reasonable action to validate your payment and registration information, and collect all payments due.  You agree to 
+								Gemhead.app may take any reasonable action to validate your payment and registration information, and collect all payments due.  You agree to 
 								pay all attorney and collection fees arising from any efforts to collect any past due amounts from you, to the extent allowed by law.
 							</p>
 							<p>
 								Service fees are due at the time of order or on the day of renewal.  All fees must be paid in full.
 							</p>
 							<p>
-								Invoices for all Website.com services can be found by logging into your account control panel.
+								Invoices for all Gemhead.app services can be found by logging into your account control panel.
 							</p>
 							<p>
-								Billing inquiries and disputes should be brought to Website.com's attention within 30 days of the invoice date.  Failure to do so will be deemed to 
+								Billing inquiries and disputes should be brought to Gemhead.app's attention within 30 days of the invoice date.  Failure to do so will be deemed to 
 								be an admission that the invoice and charges are accurate.
 							</p>
 							<p>
 								If any chargeback or charge dispute notices are received for your account, services provided to you may be immediately suspended pending 
-								investigation, and you will be subject to chargeback service charges.  Where applicable, Website.com reserves the right to put your domain name into 
+								investigation, and you will be subject to chargeback service charges.  Where applicable, Gemhead.app reserves the right to put your domain name into 
 								"Registrar Hold" status and deny any transfer requests for that domain name until the chargeback or dispute issue has been resolved.
 							</p>
 							<p>
@@ -276,7 +271,7 @@
 								Any applications or requests for services will be declined if payment cannot be successfully processed within 72 hours of the order.  
 							</p>
 							<p>
-								Website.com reserves the right to modify service fees and rates, effective upon posting on the Website.com website or on this Agreement.  
+								Gemhead.app reserves the right to modify service fees and rates, effective upon posting on the Gemhead.app website or on this Agreement.  
 								Current service charges include the following (non-exclusive list):
 							</p>
 							<table border="0" cellpadding="0" cellspacing="0" width="100%">
@@ -290,7 +285,7 @@
 						<li>
 							<h2>9. Definition of "No Transaction Fees"</h2>
 							<p>
-								Website.com does not charge you any fees relating to the processing of transactions under your account ("Transaction Fees"). However, 
+								Gemhead.app does not charge you any fees relating to the processing of transactions under your account ("Transaction Fees"). However, 
 								your selected payment processor, such as PayPal or Stripe, may still charge you Transaction Fees for each payment you receive. You 
 								will be solely responsible for any such Transaction Fees.
 							</p>
@@ -299,17 +294,17 @@
 						<li>
 							<h2>10. Termination / Plan Change / Refund Policy</h2>
 							<p>
-								Website.com may terminate your Service under the following circumstances (non-exclusive list):
+								Gemhead.app may terminate your Service under the following circumstances (non-exclusive list):
 								</p><ol>
 									<li>Non-payment of fees</li>
 									<li>You are in breach of any term or condition of this Agreement</li>
-									<li>Your use of the Service disrupts Website.com business operations or affects any other party</li>
+									<li>Your use of the Service disrupts Gemhead.app business operations or affects any other party</li>
 								</ol>
 							<p></p>
-							<p>All Subscriber data is removed from Website.com servers for such terminations.</p>
+							<p>All Subscriber data is removed from Gemhead.app servers for such terminations.</p>
 							<p>
 								You may request account termination or hosting plan changes at any time by contacting our Customer Service team either through phone or case ticket. 
-								Our contact information can be found on the Support page of our website: <a href="/contact-us/">http://www.website.com/contact-us/</a>
+								You can send us an email in this email address: <a href="mailto:support@gemheads.com">support@gemheads.com</a>
 							</p>
 							<p>
 								When submitting your cancellation request, you must provide the correct username and password for your account for verification.  
@@ -331,7 +326,7 @@
 								</ol>
 							<p></p>
 							<p>
-								If your hosting plan includes a free domain name, you may be required to pay an additional US$15.00 Domain Reimbursement Fee to reimburse Website.com 
+								If your hosting plan includes a free domain name, you may be required to pay an additional US$15.00 Domain Reimbursement Fee to reimburse Gemhead.app 
 								for the domain name registration when you do any of the following:
 								</p><ol>
 									<li>You cancel your subscription to the hosting plan.</li>
@@ -341,7 +336,7 @@
 								</ol>
 							<p></p>
 							<p>
-								Only one refund may be issued for each invoice. Website.com reserves the right to grant or deny any refund requests.
+								Only one refund may be issued for each invoice. Gemhead.app reserves the right to grant or deny any refund requests.
 							</p>
 							<p>
 								Domain name registrations, regardless if it is an initial registration or a renewal of an existing registration, cannot be cancelled and will remain in 
@@ -352,9 +347,9 @@
 						<li>
 							<h2>11. Subscriber Responsibility</h2>
 							<p>
-								When you apply to use Website.com services, you will be asked to select a Subscriber ID and Password.  The Subscriber ID and Password are the 
+								When you apply to use Gemhead.app services, you will be asked to select a Subscriber ID and Password.  The Subscriber ID and Password are the 
 								means through which you access certain services.  You acknowledge and agree that it is your responsibility to safeguard the Subscriber ID and 
-								Password you select from any unauthorized use.  IN NO EVENT WILL WEBSITE.COM BE LIABLE FOR THE UNAUTHORIZED USE OR MISUSE OF 
+								Password you select from any unauthorized use.  IN NO EVENT WILL Gemhead.app BE LIABLE FOR THE UNAUTHORIZED USE OR MISUSE OF 
 								YOUR SUBSCRIBER ID OR PASSWORD.
 							</p>
 							<p>
@@ -366,8 +361,8 @@
 						<li>
 							<h2>12. Prohibited Conduct</h2>
 							<p>
-								Website.com does not allow the use of unsolicited commercial email ("Spam") to promote products or services.  Any Subscriber engaging in the 
-								sending of Spam through the Website.com network or promoting information on websites hosted by Website.com will be considered in breach 
+								Gemhead.app does not allow the use of unsolicited commercial email ("Spam") to promote products or services.  Any Subscriber engaging in the 
+								sending of Spam through the Gemhead.app network or promoting information on websites hosted by Gemhead.app will be considered in breach 
 								of this Agreement and will be suspended from the Service immediately.
 							</p>
 							<p>
@@ -390,7 +385,7 @@
 									<li>
 										Content that has been promoted through the sending of Spam or mail fraud schemes, or pages that promote or condone the sending of 
 										Spam.  The sending of bulk email originating from our servers mass distributed to unknown recipients soliciting products or services, or of bulk 
-										email NOT originating from our servers mass distributed to unknown recipients soliciting products or services relating to a Website.com account 
+										email NOT originating from our servers mass distributed to unknown recipients soliciting products or services relating to a Gemhead.app account 
 										will result in immediate account suspension.
 									</li>
 									<li>
@@ -414,7 +409,7 @@
 										Content that posts or discloses any personally identifying information or private information about any third parties without their express consent.
 									</li>
 									<li>
-										Reverse engineering, reverse compiling or otherwise deriving the underlying source code or structure or sequence of any Website.com service, 
+										Reverse engineering, reverse compiling or otherwise deriving the underlying source code or structure or sequence of any Gemhead.app service, 
 										solution or technology.
 									</li>
 									<li>
@@ -428,9 +423,9 @@
 						<li>
 							<h2>13. Notices</h2>
 							<p>
-								You agree that, unless other instructions are posted on Website.com's website, any notices required to be given under this Agreement will be 
+								You agree that, unless other instructions are posted on Gemhead.app's website, any notices required to be given under this Agreement will be 
 								deemed to have been given if delivered by email or fax, or sent by registered mail or by courier to each of the parties in accordance with the most 
-								current contact information you have provided to us, and the contact information for Website.com posted on the Website.com website.  All notices 
+								current contact information you have provided to us, and the contact information for Gemhead.app posted on the Gemhead.app website.  All notices 
 								shall be effective upon receipt, except that email and fax notices shall be effective upon transmission.
 							</p>
 						</li>
@@ -438,20 +433,20 @@
 						<li>
 							<h2>14. Privacy</h2>
 							<p>
-								The Website.com Privacy Policy sets out our obligations with respect to the safeguarding, collection and use of Subscribers' personal information.  
-								The Website.com Privacy Policy is subject to modification from time to time, and such changes are effective upon posting of the modified policy 
-								to this URL: <a href="//www.website.com/privacy-policy/">http://www.website.com/privacy-policy/</a>
+								The Gemhead.app Privacy Policy sets out our obligations with respect to the safeguarding, collection and use of Subscribers' personal information.  
+								The Gemhead.app Privacy Policy is subject to modification from time to time, and such changes are effective upon posting of the modified policy 
+								to this URL: <a href="https://gemhead.app/privacy-policy">https://gemhead.app/privacy-policy</a>
 							</p>
 							<p>
-								Email newsletters will only be sent directly by Website.com. Subscriber information will not be disclosed or sold to any third parties. You may also be 
-								contacted by Website.com's designated customer review software provider for customer experience and service feedback.
+								Email newsletters will only be sent directly by Gemhead.app. Subscriber information will not be disclosed or sold to any third parties. You may also be 
+								contacted by Gemhead.app's designated customer review software provider for customer experience and service feedback.
 							</p>
 						</li>
 
 						<li>
 							<h2>15. Reservation of Rights</h2>
 							<p>
-								Website.com reserves the right and sole discretion to:
+								Gemhead.app reserves the right and sole discretion to:
 								</p><ol>
 									<li>
 										Censor any website hosted on its servers that is deemed inappropriate.
@@ -463,13 +458,13 @@
 										Terminate any account for non-payment of fees, for providing fraudulent account information or fraudulent payment information.
 									</li>
 									<li>
-										Terminate any account if the contents of its website results in, or are the subject of, legal action or threatened legal action against Website.com 
+										Terminate any account if the contents of its website results in, or are the subject of, legal action or threatened legal action against Gemhead.app 
 										or any of its affiliates or partners, without consideration for whether such legal action or threatened legal action is eventually determined to be 
 										with or without merit.
 									</li>
 									<li>
 										Terminate any account for unsolicited, commercial e-mailing (i.e., Spam), illegal access to other computers or networks (i.e., hacking), 
-										distribution of Internet viruses or similar distructive activities, activities whether lawful or unlawful that Website.com determines to be harmful 
+										distribution of Internet viruses or similar distructive activities, activities whether lawful or unlawful that Gemhead.app determines to be harmful 
 										to its other customers, operations or reputation, or for any breach of this agreement.
 									</li>
 									<li>
@@ -485,20 +480,20 @@
 						<li>
 							<h2>16. Limitation of Liability</h2>
 							<p>
-								The Service is provided on an "as is" and "as available" basis and the use of the Service is at your own risk.  Website.com makes no representations or 
-								warranties, either expressed or implied, with respect to the Service, or any service or information provided through the Service.  Website.com is not 
-								responsible for any damages, injury or economic loss arising from the use of the content or Service provided by Website.com.
+								The Service is provided on an "as is" and "as available" basis and the use of the Service is at your own risk.  Gemhead.app makes no representations or 
+								warranties, either expressed or implied, with respect to the Service, or any service or information provided through the Service.  Gemhead.app is not 
+								responsible for any damages, injury or economic loss arising from the use of the content or Service provided by Gemhead.app.
 							</p>
 							<p>
-								In no event will Website.com be liable to you for any direct, indirect, incidental or consequential damages or economic loss arising out of the Service or 
+								In no event will Gemhead.app be liable to you for any direct, indirect, incidental or consequential damages or economic loss arising out of the Service or 
 								in connection with your website or any other services or products provided to you.
 							</p>
 							<p>
-								Website.com, its officers, directors, owners, agents and employees shall in no way be liable to you or anyone else for any loss or injury resulting from the 
+								Gemhead.app, its officers, directors, owners, agents and employees shall in no way be liable to you or anyone else for any loss or injury resulting from the 
 								use of the Service or of your website.
 							</p>
 							<p>
-								In no event shall Website.com be held liable for any damages or economic loss, whatsoever, as a result of notifying any official of potentially illegal 
+								In no event shall Gemhead.app be held liable for any damages or economic loss, whatsoever, as a result of notifying any official of potentially illegal 
 								content on your website, or for providing copies of your data files to the appropriate authorities or cooperating with law enforcement efforts to locate 
 								persons who have posted content that is illegal or promotes illegal conduct.
 							</p>
@@ -507,8 +502,8 @@
 						<li>
 							<h2>17. Indemnification</h2>
 							<p>
-								You agree to indemnify and hold Website.com, its affiliates, sponsors, partners, directors, officers and employees harmless from and against, 
-								and to reimburse Website.com with respect to, any and all losses, damages, liabilities, claims, judgments, settlements, fines, costs and expenses 
+								You agree to indemnify and hold Gemhead.app, its affiliates, sponsors, partners, directors, officers and employees harmless from and against, 
+								and to reimburse Gemhead.app with respect to, any and all losses, damages, liabilities, claims, judgments, settlements, fines, costs and expenses 
 								(including reasonable related expenses, legal fees, costs of investigation) arising out of or relating to your breach of this 
 								Agreement or use by you or any third party of the Services.
 							</p>
@@ -517,7 +512,7 @@
 						<li>
 							<h2>18. Force Majeure</h2>
 							<p>
-								Website.com will not be liable for any delay, interruption or failure in the provisioning of services if caused by acts of God, declared or undeclared war, 
+								Gemhead.app will not be liable for any delay, interruption or failure in the provisioning of services if caused by acts of God, declared or undeclared war, 
 								fire, flood, storm, slide, earthquake, power failure, the inability to obtain equipment, supplies or other facilities that are not caused by a failure to pay, 
 								labor disputes, or other similar events beyond our control that may prevent or delay service provisioning.
 							</p>
@@ -544,7 +539,7 @@
 						<li>
 							<h2>21.	Age of Majority</h2>
 							<p>
-								Website.com does not accept agreements and payments from persons under the legal age of 18 years.  By submitting your account application, 
+								Gemhead.app does not accept agreements and payments from persons under the legal age of 18 years.  By submitting your account application, 
 								you confirm that you are over 18 years of age or your parent or legal guardian has agreed to accept this Agreement on your behalf.
 							</p>
 						</li>
@@ -561,7 +556,7 @@
 							<h2>23. Entire Agreement</h2>
 							<p>
 								This Agreement, as may be updated from time to time and posted at 
-								<a href="//www.website.com/terms-and-conditions/">http://www.website.com/terms-and-conditions/</a>, represents the complete 
+								<a href="https://gemhead.app/terms">https://gemhead.app/terms</a>, represents the complete 
 								agreement and understanding between us with respect to the Service and supersedes any other written or oral agreement.
 							</p>
 						</li>
