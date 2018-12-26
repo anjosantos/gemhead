@@ -15,9 +15,9 @@ class Gate
      */
     public function handle($request, Closure $next)
     {
-        if (!session('auth_test_password')) {
-            return redirect('/testauth');
-        }
+        // if (!session('auth_test_password')) {
+        //     return redirect('/testauth');
+        // }
         return $next($request);
     }
 }
