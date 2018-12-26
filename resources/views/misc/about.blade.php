@@ -52,8 +52,8 @@
 							<h5>Anjo Santos</h5>
 							<p>Founder & Lead Developer</p>
 							<ul class="list-unstyled list-inline">
-								<li class="list-inline-item"><a href="" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-								<li class="list-inline-item"><a href="" target="_blank"><i class="fas fa-globe-americas"></i></a></li>
+								<li class="list-inline-item"><a href="https://www.anjosantos.com/" target="_blank"><i class="fas fa-globe-americas"></i></a></li>
+								<li class="list-inline-item"><a href="https://www.facebook.com/anjo.santos" target="_blank"><i class="fab fa-facebook"></i></a></li>
 							</ul>
 						</div>
 					</div>
@@ -83,8 +83,7 @@
 							<h5>Arwin Valle</h5>
 							<p>Co-Founder & Marketing Head</p>
 							<ul class="list-unstyled list-inline">
-								<li class="list-inline-item"><a href="" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-								<li class="list-inline-item"><a href="" target="_blank"><i class="fas fa-globe-americas"></i></a></li>
+								<li class="list-inline-item"><a href="https://www.facebook.com/arwinguids.valle" target="_blank"><i class="fab fa-facebook"></i></a></li>
 							</ul>
 						</div>
 					</div>
