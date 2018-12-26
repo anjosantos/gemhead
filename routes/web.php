@@ -23,6 +23,7 @@ Route::get('/register', 'PagesController@getRegister');
 Route::get('/error', 'PagesController@getError');
 Route::get('/testauth', 'PagesController@getTestAuth');
 Route::post('/testauth', 'PagesController@authenticateTestAuth')->name('testauth');
+Route::get('/random', 'PagesController@getRandom');
 
 Route::post('/register/submit', 'UsersController@create');
 Route::get('/verifyemail/{token}', 'Auth\RegisterController@verify');

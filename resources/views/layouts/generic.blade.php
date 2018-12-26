@@ -12,6 +12,8 @@
     <link rel="shortcut icon" href="/images/gemhead-icon.png" type="image/png">
     
     @include('inc.imports')
+    
+    @yield('additional-css')
 </head>
 <body class="scrollspy">
     @if(isset(Auth::user()->email))
@@ -26,5 +28,6 @@
 @include('inc.footer')
 @yield('javascript-message-counter')
 @include('inc.imports-end')
+@yield('additional-javascript')
 </body>
 </html>

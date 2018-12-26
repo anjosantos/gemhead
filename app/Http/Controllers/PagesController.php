@@ -6,6 +6,7 @@ use App\Http\Traits\AppUtil;
 use Illuminate\Http\Request;
 use Config;
 use App\Listing;
+use App\User;
 
 class PagesController extends Controller
 {
@@ -74,6 +75,15 @@ class PagesController extends Controller
             ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
             ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages());
+    }
+    public function getRandom(){
+        $users = User::where('verified' , 1)->get();
+        return view('misc.random')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('users', $users);
     }
     public function getLocation(){
         return view('app.location')
