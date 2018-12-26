@@ -19,7 +19,7 @@
 			<div class="card card-nohover card-body">
 				<div class="wrapper">
 					<p>
-						Website.com collects and uses personal data as needed in order for us to provide you with top-notch websites, products, services, and support (collectively, our "Services").  Your personal data includes information such as:
+						Gemhead.app collects and uses personal data as needed in order for us to provide you with top-notch websites, products, services, and support (collectively, our "Services").  Your personal data includes information such as:
 					</p>
 					<ul class="disc heading">
 						<li>Name</li>
@@ -50,7 +50,7 @@
 							<strong>Account related information</strong> is collected when you sign up for our Services.  This information may include your name, address, phone number, email address, credit card information, etc.
 						</p>
 						<p>
-							<strong>Service Usage Data</strong> is automatically collected when you interact with our Services.  This information may include data about your interactions with the features, content and links contained in our Services, time of interaction, browser type and configuration, operating system used, IP address, language preferences, and other cookie data.  While none of this data will allow us to directly identify who you are, some of this data can be used to approximate your location.  For additional information on how to manage the technologies we use, please visit our <a href="/cookie-policy/">Cookie Policy</a>.
+							<strong>Service Usage Data</strong> is automatically collected when you interact with our Services.  This information may include data about your interactions with the features, content and links contained in our Services, time of interaction, browser type and configuration, operating system used, IP address, language preferences, and other cookie data.  While none of this data will allow us to directly identify who you are, some of this data can be used to approximate your location.
 						</p>
 						<p>
 							<strong>Supplementary Data</strong> may be received about you from third party sources, such as public databases.  We may combine this data with the information we already have about you in order to maintain accuracy of our records, and provide products and services that you may be interested in.
@@ -97,10 +97,7 @@
 							<li>Text messages</li>
 						</ul>
 						<p>
-							You may update your newsletter subscription preferences by contacting us as described in the "Contact Us" section below.
-						</p>
-						<p>
-							<strong>Website analytics.</strong> We use various third party web analytics tools such as Google Analytics to collect information on how you interact with our website.  This data may include information on which pages you visit, how much time you spend on each page, which operating system and browser you use, and geographic location information.  These tools will place cookies in your browser for this purpose which can only be used by the service provider.  The data collected may be transmitted to and stored by these service providers in a country other than where you reside.  This information does not include personal data such as names, address, email addresses, etc, and will be stored and used in accordance with their own privacy policies.  You can control the technologies that we use through our <a href="/cookie-policy/">Cookie Policy</a>.
+							<strong>Website analytics.</strong> We use various third party web analytics tools such as Google Analytics to collect information on how you interact with our website.  This data may include information on which pages you visit, how much time you spend on each page, which operating system and browser you use, and geographic location information.  These tools will place cookies in your browser for this purpose which can only be used by the service provider.  The data collected may be transmitted to and stored by these service providers in a country other than where you reside.  This information does not include personal data such as names, address, email addresses, etc, and will be stored and used in accordance with their own privacy policies.
 						</p>
 						<p>
 							<strong>Targeted Advertisements.</strong> Our third party partners may use technologies such as cookies to gather information regarding your activities on our web pages and other websites in order to provide you with advertising based on your interests, and to measure the effectiveness of the advertisements.
@@ -153,7 +150,7 @@
 							If you are a resident of the European Economic Area (EEA) and believe we maintain your personal data subject to the General Data Protection Regulation, you may direct questions or complaints to your local Data Protection Authority.
 						</p>
 						<p>
-							<a href="http://ec.europa.eu/justice/article-29/structure/data-protection-authorities/index_en.htm" target="_blank" rel="noopener">List of Data Protection Authorities</a>
+							<a href="https://ec.europa.eu/justice/article-29/structure/data-protection-authorities/index_en.htm" target="_blank" rel="noopener">List of Data Protection Authorities</a>
 						</p>
 					</li>
 					<li>
@@ -162,13 +159,9 @@
 							If you have any questions or concerns regarding our Privacy Policy, you may contact us by:
 						</p>
 						<ul>
-							<li>Email: 	abuse@website.com</li>
-							<li>Mail: <div class="inline-address">Website.com Solutions Inc.<br>
-							Suite 210 - 3602 Gilmore Way,<br>
-							Burnaby, B.C., V5G 4W9<br>
-							Canada</div></li>
-							<li>Phone:	1-604-637-0780</li>
+							<li>Email: <a href="mailto:support@gemheads.com" style="color: #5e3ead;">support@gemheads.com</a></li>
 						</ul>
+						<br>
 						<p>
 							We will respond to all requests within 30 days.
 						</p>
