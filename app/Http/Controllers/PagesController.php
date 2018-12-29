@@ -78,7 +78,7 @@ class PagesController extends Controller
     }
     public function getRandom(){
         $users = User::where([['verified', '=', 1]
-                            ,['id', '>', 5]])->get();
+                            ,['id', '>', 5]])->inRandomOrder()->get();
         return view('misc.random')
             ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
             ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
