@@ -4,9 +4,9 @@
 <style>
 
 	.slottt-machine-recipe {
-	margin: 0px auto;
-	width: 700px;
-	margin-top: 50px;
+		margin: 0px auto;
+		width: 100%;
+		margin-top: 50px;
 	}
 
 	.slottt-machine-recipe__mask {
@@ -38,13 +38,21 @@
 
 	.recipe_if, .recipe_then {
 		font-weight: bold;
-		font-size: 80px;
+		font-size: 30px;
 		width: 100%;
 	}
 
 	.tagline {
-	font-weight: normal;
-	font-size: 24px;
+		font-weight: normal;
+		font-size: 24px;
+	}
+	@media screen and (min-width: 768px) {
+		.slottt-machine-recipe {
+			width: 700px;
+		}
+		.recipe_if, .recipe_then {
+			font-size: 80px;
+		}
 	}
 </style>
 
@@ -67,6 +75,7 @@
     <div class="row">            
 	    <div class="col-sm-12">
 			<div class="card card-nohover card-body">
+				<h4 class="ml-0 ml-md-5 mt-0 mt-md-4">And the winner is.....</h4>
 				<div class="wrapper text-center">
 					<div class="slottt-machine-recipe">
 						<div class="slottt-machine-recipe__mask" id="wordbox">
