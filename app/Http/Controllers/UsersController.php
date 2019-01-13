@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use App\Jobs\SendVerificationEmail;
 use App\Http\Traits\AppUtil;
 use App\User;
+use App\Listing;
 use App\Log;
 use Hash;
 use Auth;
@@ -23,8 +25,51 @@ class UsersController extends Controller
     public function __construct()
     {
         $this->middleware('testauth');
-        $this->middleware('auth');
+        $this->middleware('auth')->except('getGemhead');
     }
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function getGemhead()
+    {
+        $userId = Route::input('uid');
+        $user = User::find($userId);
+        $listings = Listing::where([['user_id', '=', $userId],['status', '!=', Config::get('constants.activity_status.DELETED')]])
+            ->orderBy('status', 'asc')
+            ->orderBy('updated_at', 'desc')
+            ->paginate(6);
+        $modals = [];
+
+        $modalCreateAcct["id"] = "modalCreateAcct";
+        $modalCreateAcct["form"] = "modalCreateAcctForm";
+        $modalCreateAcct["primaryBtnId"] = "modalCreateAcctBtn";
+        $modalCreateAcct["title"] = "Alert!";
+        $modalCreateAcct["body"] = "You will only be able to see one's contact details after creating and logging in to your account.";
+        $modalCreateAcct["primaryBtn"] = "Create Account";
+        $modalCreateAcct["closeBtn"] = "Cancel";
+        array_push($modals, $modalCreateAcct);
+        
+        //Logs
+        $log = new Log;
+        $log->user_id = $userId;
+        $log->table = Config::get('constants.table.USER');
+        $log->action = Config::get('constants.action.READ');
+        $log->description = 'View User '.$user;
+        $log->save();   
+
+        return view('app.user.show')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('listings', $listings)
+            ->with('user', $user)
+            ->with('modals', $modals);
+    }
+
+
     /**
      * Display a listing of the resource.
      *
