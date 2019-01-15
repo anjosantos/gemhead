@@ -11,6 +11,7 @@ use App\AttributeListing;
 use App\Log;
 use Auth;
 use Config;
+use DB;
 use Illuminate\Support\Facades\Input;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Pagination\Paginator;
@@ -46,9 +47,20 @@ class ListingsController extends Controller
             orderBy('province', 'ASC')->
             orderBy('city', 'ASC')->
             get();
-        $provinces = Location::groupBy('province')->where('country', '=', $country)->pluck('province');
+        $provincesManila = DB::table('locations')
+            ->groupBy('province')
+            ->where([['country', '=', $country],['province', '=', 'Metro Manila']])
+            ->orderBy('province', 'ASC')
+            ->pluck('province');
+        $provincesOutsideManila = DB::table('locations')
+            ->groupBy('province')
+            ->where([['country', '=', $country],['province', '<>', 'Metro Manila']])
+            ->orderBy('province', 'ASC')
+            ->pluck('province');
+
         $alllocationsHtml = view('app.listing.ajax.locationselect')
-            ->with('provinces', $provinces)
+            ->with('provincesManila', $provincesManila)
+            ->with('provincesOutsideManila', $provincesOutsideManila)
             ->with('locations', $alllocations)
             ->render();
         $descOrAsc = '';
@@ -217,9 +229,20 @@ class ListingsController extends Controller
             orderBy('province', 'ASC')->
             orderBy('city', 'ASC')->
             get();
-        $provinces = Location::groupBy('province')->where('country', '=', $country)->pluck('province');
+        $provincesManila = DB::table('locations')
+            ->groupBy('province')
+            ->where([['country', '=', $country],['province', '=', 'Metro Manila']])
+            ->orderBy('province', 'ASC')
+            ->pluck('province');
+        $provincesOutsideManila = DB::table('locations')
+            ->groupBy('province')
+            ->where([['country', '=', $country],['province', '<>', 'Metro Manila']])
+            ->orderBy('province', 'ASC')
+            ->pluck('province');
+
         $alllocationsHtml = view('app.listing.ajax.locationselect')
-            ->with('provinces', $provinces)
+            ->with('provincesManila', $provincesManila)
+            ->with('provincesOutsideManila', $provincesOutsideManila)
             ->with('locations', $alllocations)
             ->render();
         $descOrAsc = '';

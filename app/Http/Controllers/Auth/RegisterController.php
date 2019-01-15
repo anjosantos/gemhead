@@ -14,6 +14,7 @@ use App\Location;
 use App\Log;
 use Auth;
 use Config;
+use DB;
 
 class RegisterController extends Controller
 {
@@ -42,9 +43,20 @@ class RegisterController extends Controller
             orderBy('province', 'ASC')->
             orderBy('city', 'ASC')->
             get();
-        $provinces = Location::groupBy('province')->where('country', '=', $country)->pluck('province');
+        $provincesManila = DB::table('locations')
+                        ->groupBy('province')
+                        ->where([['country', '=', $country],['province', '=', 'Metro Manila']])
+                        ->orderBy('province', 'ASC')
+                        ->pluck('province');
+        $provincesOutsideManila = DB::table('locations')
+                        ->groupBy('province')
+                        ->where([['country', '=', $country],['province', '<>', 'Metro Manila']])
+                        ->orderBy('province', 'ASC')
+                        ->pluck('province');
+
         $alllocationsHtml = view('app.listing.ajax.locationselect')
-            ->with('provinces', $provinces)
+            ->with('provincesManila', $provincesManila)
+            ->with('provincesOutsideManila', $provincesOutsideManila)
             ->with('locations', $alllocations)
             ->render();
 
