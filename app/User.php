@@ -51,4 +51,8 @@ class User extends Authenticatable
 
         return strtoupper(substr($last, 0, 1));
     }
+
+    public function locations(){
+        return $this->belongsToMany('App\Location');
+    }
 }

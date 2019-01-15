@@ -391,12 +391,22 @@ select.form-control {
 }
 .select2-container {
 	display: block;
+	@include border-radius(0.25rem);
 	@media (max-width: 767px) {
 		width: 100% !important;
 	}
+
+	&.select2-container--focus {
+		-webkit-box-shadow: 0 0 0 0.2rem rgba(183, 173, 207, 0.5);
+  		box-shadow: 0 0 0 0.2rem rgba(183, 173, 207, 0.5);
+	}
+
+	.select2-selection__clear {
+		display: none;
+	}
 	
 }
-.select2-container--default .select2-search--inline .select2-search__field {
+.select2-container--default .select2-search--inline .select2-search__field, .select2-hidden-accessible {
 	width: 100% !important;
 }
 .select2-container--default .select2-results__option--highlighted[aria-selected] {

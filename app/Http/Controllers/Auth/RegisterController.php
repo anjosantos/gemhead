@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\User;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -10,6 +9,8 @@ use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use App\Jobs\SendVerificationEmail;
+use App\User;
+use App\Location;
 use App\Log;
 use Auth;
 use Config;
@@ -36,7 +37,19 @@ class RegisterController extends Controller
      */
     public function showRegistrationForm()
     {
+        $country = Config::get('constants.default.COUNTRY');
+        $alllocations = Location::where('country', '=', $country)->
+            orderBy('province', 'ASC')->
+            orderBy('city', 'ASC')->
+            get();
+        $provinces = Location::groupBy('province')->where('country', '=', $country)->pluck('province');
+        $alllocationsHtml = view('app.listing.ajax.locationselect')
+            ->with('provinces', $provinces)
+            ->with('locations', $alllocations)
+            ->render();
+
         return view('auth.register')
+            ->with('alllocationsHtml', $alllocationsHtml)  
             ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
             ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
             ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'));
@@ -93,12 +106,17 @@ class RegisterController extends Controller
             'isadmin' => false,
         ]);
 
+        $cities = $data['cities'];
+        foreach ($cities as $city) {
+            $user->locations()->attach($city);
+        }
+
         //Logs
         $log = new Log;
         $log->user_id = $user->id;
         $log->table = Config::get('constants.table.USER');
         $log->action = Config::get('constants.action.REGISTER');
-        $log->description = 'User Register - '.$user;
+        $log->description = 'User Register - '.$user.' with locations:['.implode(",",$cities).']';
         $log->save();
 
         return $user;
