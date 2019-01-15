@@ -84,7 +84,7 @@
                                     </div>
 
                                     <div class="col-sm-12">
-                                        <label class="col-form-label">Image</label>
+                                        <label class="col-form-label">Image (Limit 2MB)</label>
                                     </div>
                                     <div class="col-sm-12 mb-3 custom-file">
                                         <div class="position-relative" id="imageForm">
@@ -211,7 +211,7 @@
 
         $('.custom-file-input').on('change', function() {
             let fileName = $(this).val().split('\\').pop();
-            $(this).siblings('.custom-file-label').addClass("selected").html(fileName);
+            $(this).parent().siblings('.custom-file-label').addClass("selected").html(fileName);
         });
         $('select.category').on('change', function() {
             if(this.value != ""){

@@ -47,6 +47,7 @@
                                         <input type="file" name="image" class="custom-file-input form-control" id="customFile">
                                         <label class="custom-file-label form-control" for="customFile">Choose file</label>
                                 </div>
+                                <span class="d-block mt-1 text-center">Limit 2MB</span>
                             </div>
                     </div>
                 </div>
