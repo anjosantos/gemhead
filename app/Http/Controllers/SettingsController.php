@@ -6,8 +6,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Traits\AppUtil;
 use App\Log;
+use App\Location;
 use Auth;
 use Config;
+use DB;
 
 class SettingsController extends Controller
 {
@@ -41,13 +43,48 @@ class SettingsController extends Controller
         $modalUpdateEmail["closeBtn"] = "Cancel";
         array_push($modals, $modalUpdateEmail);
 
+        $country = Config::get('constants.default.COUNTRY');
+        $alllocations = Location::where('country', '=', $country)->
+            orderBy('province', 'ASC')->
+            orderBy('city', 'ASC')->
+            get();
+        $provincesManila = DB::table('locations')
+                        ->groupBy('province')
+                        ->where([['country', '=', $country],['province', '=', 'Metro Manila']])
+                        ->orderBy('province', 'ASC')
+                        ->pluck('province');
+        $provincesOutsideManila = DB::table('locations')
+                        ->groupBy('province')
+                        ->where([['country', '=', $country],['province', '<>', 'Metro Manila']])
+                        ->orderBy('province', 'ASC')
+                        ->pluck('province');
+
+        $alllocationsHtml = view('app.listing.ajax.locationselect')
+            ->with('provincesManila', $provincesManila)
+            ->with('provincesOutsideManila', $provincesOutsideManila)
+            ->with('locations', $alllocations)
+            ->render();
+
+        $locations = $user->locations()->get();
+
+        $currentLocations = '';
+        foreach ($locations as $location) {
+            if ($currentLocations == '') {
+                $currentLocations = $location->id;
+            } else {
+                $currentLocations = $currentLocations.','.$location->id;
+            }
+        }
+
         return view('app.settings.index')
+            ->with('alllocationsHtml', $alllocationsHtml)  
             ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
             ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
             ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('user', $user)
-            ->with('modals', $modals);;
+            ->with('currentLocations', $currentLocations)
+            ->with('modals', $modals);
     }
 
     /**

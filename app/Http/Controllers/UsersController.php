@@ -145,6 +145,7 @@ class UsersController extends Controller
         $this->validate($request, [
             'name' => 'required',
             'number' => 'required',
+            'cities' => 'required',
         ]);
 
         $user = User::find($id);
@@ -153,12 +154,18 @@ class UsersController extends Controller
         $user->number = $request->input('number');
         $user->save();
 
+        $cities = $request->input('cities');
+        $user->locations()->detach();
+        foreach ($cities as $city) {
+            $user->locations()->attach($city);
+        }
+
         //Logs
         $log = new Log;
         $log->user_id = Auth::user()->id;
         $log->table = Config::get('constants.table.USER');
         $log->action = Config::get('constants.action.UPDATE');
-        $log->description = 'Update User - FROM: '.$user_old.' TO: '.$user;
+        $log->description = 'Update User - FROM: '.$user_old.' TO: '.$user.' with locations:['.implode(",",$cities).']';;
         $log->save();   
 
         return redirect()->route('settings.index')
