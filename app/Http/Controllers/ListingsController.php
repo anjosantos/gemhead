@@ -8,6 +8,7 @@ use App\Listing;
 use App\Category;
 use App\Location;
 use App\AttributeListing;
+use App\User;
 use App\Log;
 use Auth;
 use Config;
@@ -90,7 +91,11 @@ class ListingsController extends Controller
                     // $listings = $listings->where('location_id', request('location'));
                     $locationValue = request('location');
                     $locationValueSplit = explode(',', $locationValue);
-                    $templisting = $templisting->whereIn('location_id', $locationValueSplit);
+                    // $listings = $listings->whereIn('location_id', $locationValueSplit);
+                    $user_ids = User::whereHas('locations', function($q) use ($locationValueSplit){
+                        $q->whereIn('location_id', $locationValueSplit);
+                    })->pluck('id');
+                    $listings = $listings->whereIn('user_id', $user_ids);
                 }
                 
                 $conditionvalue_rqt = [0];
@@ -128,7 +133,12 @@ class ListingsController extends Controller
                 // $listings = $listings->where('location_id', request('location'));
                 $locationValue = request('location');
                 $locationValueSplit = explode(',', $locationValue);
-                $listings = $listings->whereIn('location_id', $locationValueSplit);
+                // $listings = $listings->whereIn('location_id', $locationValueSplit);
+                $user_ids = User::whereHas('locations', function($q) use ($locationValueSplit){
+                    $q->whereIn('location_id', $locationValueSplit);
+                })->pluck('id');
+                $listings = $listings->whereIn('user_id', $user_ids);
+
             }
             
             $conditionvalue_rqt = [0];
@@ -302,7 +312,11 @@ class ListingsController extends Controller
                     // $listings = $listings->where('location_id', request('location'));
                     $locationValue = request('location');
                     $locationValueSplit = explode(',', $locationValue);
-                    $templisting = $templisting->whereIn('location_id', $locationValueSplit);
+                    // $listings = $listings->whereIn('location_id', $locationValueSplit);
+                    $user_ids = User::whereHas('locations', function($q) use ($locationValueSplit){
+                        $q->whereIn('location_id', $locationValueSplit);
+                    })->pluck('id');
+                    $listings = $listings->whereIn('user_id', $user_ids);
                 }
         
         
@@ -365,7 +379,11 @@ class ListingsController extends Controller
                 // $listings = $listings->where('location_id', request('location'));
                 $locationValue = request('location');
                 $locationValueSplit = explode(',', $locationValue);
-                $listings = $listings->whereIn('location_id', $locationValueSplit);
+                // $listings = $listings->whereIn('location_id', $locationValueSplit);
+                $user_ids = User::whereHas('locations', function($q) use ($locationValueSplit){
+                    $q->whereIn('location_id', $locationValueSplit);
+                })->pluck('id');
+                $listings = $listings->whereIn('user_id', $user_ids);
             }
     
     
