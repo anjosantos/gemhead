@@ -233,6 +233,9 @@
         });
 
         //CATEGORY LOGIC
+        $('#selectCategory').select2({
+            allowClear: true,
+        });
         $('#selectCategory').change(function(e){
             var selected = e.target.value;
             if(selected==""){

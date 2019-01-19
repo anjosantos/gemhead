@@ -86,6 +86,9 @@
         });
 
         //CATEGORY LOGIC
+        $('#selectCategoryMobile').select2({
+            allowClear: true,
+        });
         $('#selectCategoryMobile').change(function(e){
             var selected = e.target.value;
             if(selected==""){
