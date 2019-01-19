@@ -775,38 +775,9 @@ class ListingsController extends Controller
             return redirect('/listing')->with('error','No Listing Found.');   
         }
         $categories = Category::orderBy('subname', 'ASC')->get();
-        $countries = Location::groupBy('country')->pluck('country','country');
-        $provinces = Location::groupBy('province')->where('country', '=', $listing->location->country)->pluck('province','province');
-        $cities = Location::groupBy('city')->where([
-            ['country', '=', $listing->location->country],
-            ['province', '=', $listing->location->province]
-            ])->pluck('city','city');
-
-        $locations = Location::where('country', '=', $listing->location->country)->
-        orderBy('country', 'ASC')->
-        orderBy('province', 'ASC')->
-        orderBy('city', 'ASC')->
-        get();
-        //$provinceshtml =  '';
-        $provinceshtml = '<option value="">Pick a City...</option>';
         $province = ""; 
         $isProvEnd = false;
         $selected = '';
-        foreach ($locations as $location) {
-            if($province != $location->province){
-                if($isProvEnd == true){
-                    $provinceshtml = $provinceshtml . '</optgroup>';
-                }
-                $provinceshtml = $provinceshtml . '<optgroup label="'.$location->province.'">';
-                $isProvEnd = true; 
-                $province = $location->province; 
-            }
-            if($location->id == $listing->location_id){
-                $selected = 'selected="selected"';
-            }
-            $provinceshtml = $provinceshtml . '<option value="'.$location->id.'" '.$selected.'>'.$location->city.'</option>';
-            $selected = '';
-        }
         
         $category = Category::find($listing->category_id);
         $attributes = $category->attributes;
@@ -906,10 +877,6 @@ class ListingsController extends Controller
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('listing', $listing)
             ->with('categories', $categories)
-            ->with('countries', $countries)
-            ->with('provinces', $provinces)
-            ->with('provinceshtml', $provinceshtml)
-            ->with('cities', $cities)
             ->with('attributeshtml', $attributeshtml)
             ->with('conditions', $conditions)
             ->with('modals', $modals);
