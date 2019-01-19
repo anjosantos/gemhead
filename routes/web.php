@@ -44,6 +44,9 @@ Route::get('/listing/{lid}/edit/removeimage','ListingsController@removeImage');
 Route::get('/listing/activate/{lid}','ListingsController@activate');
 Route::get('/listing/deactivate/{lid}','ListingsController@deactivate');
 Route::get('/listing/delete/{lid}','ListingsController@delete');
+Route::get('/listing/activate/admin/{lid}','ListingsController@activateAdmin');
+Route::get('/listing/deactivate/admin/{lid}','ListingsController@deactivateAdmin');
+Route::get('/listing/delete/admin/{lid}','ListingsController@deleteAdmin');
 
 Route::resource('message', 'MessagesController');
 Route::get('/message/sendmessage/{rid}/{lid}','MessagesController@sendMessage');

@@ -683,7 +683,8 @@ class ListingsController extends Controller
         $log->description = 'Viewed Listing - '.$listing;
         $log->save();
 
-        if(($listing->status != Config::get('constants.activity_status.ACTIVE')) && ((isset(Auth::user()->email) && Auth::user()->id != $listing->user_id) || (!isset(Auth::user()->email)))  ){
+        if(($listing->status != Config::get('constants.activity_status.ACTIVE')) 
+        && ((isset(Auth::user()->email) && Auth::user()->id != $listing->user_id && Auth::user()->isadmin == 0) || (!isset(Auth::user()->email)))  ){
             return redirect('/error');
         }else{
             return view('app.listing.show')
@@ -1115,6 +1116,87 @@ class ListingsController extends Controller
         $log->save();
 
         return redirect('/listing')
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Listing Deleted');   
+    }
+    public function activateAdmin(){
+        $lid = Route::input('lid');
+        $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
+        if(empty($listing) == 1){
+            return redirect('/listing')->with('error','No Listing Found.');   
+        }
+        if(Auth::user()->isadmin == 0){
+            return redirect('/listing')->with('error','Unauthorized Page');   
+        }
+        $listing->status = Config::get('constants.activity_status.ACTIVE');
+        $listing->save();
+
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.LISTING');
+        $log->action = Config::get('constants.action.ACTIVATE');
+        $log->description = 'Activate Listing (Admin) - '.$listing;
+        $log->save();
+
+        return redirect('/listing/'.$lid)
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Listing Activated');     
+    }
+    public function deactivateAdmin(){
+        $lid = Route::input('lid');
+        $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
+        if(empty($listing) == 1){
+            return redirect('/listing')->with('error','No Listing Found.');   
+        }
+        if(Auth::user()->isadmin == 0){
+            return redirect('/listing')->with('error','Unauthorized Page');   
+        }
+        $listing->status = Config::get('constants.activity_status.INACTIVE');
+        $listing->save();
+
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.LISTING');
+        $log->action = Config::get('constants.action.DEACTIVATE');
+        $log->description = 'Deactivate Listing (Admin) - '.$listing;
+        $log->save();
+
+        return redirect('/listing/'.$lid)
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('success','Listing Deactivated');   
+    }
+    public function deleteAdmin(){
+        $lid = Route::input('lid');
+        $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
+        if(empty($listing) == 1){
+            return redirect('/listing')->with('error','No Listing Found.');   
+        }
+        if(Auth::user()->isadmin == 0){
+            return redirect('/listing')->with('error','Unauthorized Page');   
+        }
+        $listing->status = Config::get('constants.activity_status.DELETED');
+        $listing->save();
+
+        //Logs
+        $log = new Log;
+        $log->user_id = Auth::user()->id;
+        $log->table = Config::get('constants.table.LISTING');
+        $log->action = Config::get('constants.action.DELETE');
+        $log->description = 'Delete Listing (Admin) - '.$listing;
+        $log->save();
+
+        return redirect('/listing/'.$lid)
             ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
             ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
             ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
