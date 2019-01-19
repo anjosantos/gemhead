@@ -173,7 +173,7 @@ class UsersController extends Controller
             ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
             ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())
-            ->with('success', 'Name Updated');
+            ->with('success', 'Account Updated');
     }
 
     /**
