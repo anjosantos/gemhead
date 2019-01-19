@@ -582,84 +582,28 @@ class ListingsController extends Controller
         
         $rules = [
             'title' => 'required',
-            'condition' => 'required',
             'category' => 'required',
-            'image' => 'image|nullable|max:1999',
-            'country' => 'required',
-            'city' => 'required',
         ];
         if($request->input('category') != ""){
             $category = Category::find($request->input('category'));
-            $attributesValidate = $category->attributes;
-            foreach ($attributesValidate as $attribute) {
-                $newAttName = strtolower(str_replace(' ', '_', $attribute->name));
-                if($request->input($newAttName) != null){
-                    if($attribute->type == Config::get('constants.attribute_types.NUMERIC')){
-                        $rules[$newAttName] = ['numeric'];
-                        
-                    }else if($attribute->type == Config::get('constants.attribute_types.TEXT')){
-                        $rules[$newAttName] = ['alpha_num'];
-                    }
-                }
-            } 
         }
         $this->validate($request, $rules);
-
-        //Handle File Upload
-        if($request->hasFile('image')){
-            //Get FileName
-            $filenameWithExt = $request->file('image')->getClientOriginalName();
-            //Get just filename
-            $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
-            //Get just ext
-            $extension = $request->file('image')->getClientOriginalExtension();
-            
-            $fileNameToStore = $filename.'_'.time().'.'.$extension;
-            //File Upload
-            $path = $request->file('image')->storeAs('public/images',$fileNameToStore);
-        }else{
-            $fileNameToStore = "noimage.jpg";
-        }
-
 
         //Create new Listing
         $listing = new Listing;
         $listing->user_id = Auth::user()->id;
         $listing->category_id = $request->input('category');
-        $listing->location_id = $request->input('city');
         $listing->title = $request->input('title');
-        $listing->condition = $request->input('condition');
-
-        if($request->input('budget') == ""){
-            $listing->budget = 0;
-        } else {
-            $listing->budget = $request->input('budget');
-        }
-        if($request->input('description') == ""){
-            $listing->description = "None";
-        } else {
-            $listing->description = $request->input('description');
-        }
+        $listing->condition = 0;
+        $listing->budget = 0;
+        $listing->description = "None";
         $listing->views = 0;
         $listing->clicks = 0;
         $listing->status = Config::get('constants.activity_status.ACTIVE');
-        $listing->image = $fileNameToStore;
+        $listing->image = "noimage.jpg";
         $datenow = date("Y-m-d");
         $listing->expired_on = date('Y-m-d H:i:s', strtotime(Config::get('constants.expirations.INITIAL'), strtotime($datenow)));
-        
         $listing->save();
-
-        //Create new Attribute Listing
-        $attributes = $category->attributes;
-        foreach ($attributes as $attribute) {
-            $attributelisting = new AttributeListing;
-            $attributelisting->attribute_id = $attribute->id;
-            $attributelisting->listing_id = $listing->id;
-            if($request->input(strtolower(str_replace(' ', '_', $attribute->name))) != null){
-                $attributelisting->choice = $request->input(strtolower(str_replace(' ', '_', $attribute->name)));
-                $attributelisting->save();
-            }
-        }        
 
         //Logs
         $log = new Log;
@@ -669,12 +613,12 @@ class ListingsController extends Controller
         $log->description = 'Create Gem - '.$listing;
         $log->save();
 
-        return redirect('/listing/'.$listing->id)
+        return redirect('/listing/'.$listing->id.'/edit')
             ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
             ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
             ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
             ->with('messageCount', $this->getNumberUnreadMessages())    
-            ->with('success','Listing Created')
+            ->with('success','Listing Created Successfully! Let sellers find you faster by adding more details below! ;)')
             ->with('rules',$rules);
     }
 
