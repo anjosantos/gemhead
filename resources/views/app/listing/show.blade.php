@@ -3,89 +3,91 @@
 @section('content')
 
 <div class="container ">
-    @if(Auth::user()->isadmin == 1)
-        <div class="row justify-content-center">
-            <div class="col-md-9">
-                <div class="row">
-                    <div class="col-sm-6">
-                        <h2>ADMIN RIGHTS:</h2>
+    @if(Auth::user()!=null)
+        @if(Auth::user()->isadmin == 1)
+            <div class="row justify-content-center">
+                <div class="col-md-9">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <h2>ADMIN RIGHTS:</h2>
+                        </div>
+                        
+                        <div class="col-sm-6 buttonTitle">
+                            @if($listing->status == "inactive")
+                                <button type="button" class="btn btn-outline-md-default" data-toggle="modal" data-target="#modalActivate"><i class="material-icons">unarchive</i> <span>Activate</span></button>
+                            @elseif($listing->status == "active")
+                                <button type="button" class="btn btn-outline-md-default" data-toggle="modal" data-target="#modalDeactivate"><i class="material-icons">archive</i> <span>Deactivate</span></button>
+                            @endif
+                                <button type="button" class="btn btn-outline-md-default" data-toggle="modal" data-target="#modalDelete"><i class="material-icons">delete</i> <span>Delete</span></button>
+                        </div>
                     </div>
-                    
-                    <div class="col-sm-6 buttonTitle">
-                        @if($listing->status == "inactive")
-                            <button type="button" class="btn btn-outline-md-default" data-toggle="modal" data-target="#modalActivate"><i class="material-icons">unarchive</i> <span>Activate</span></button>
-                        @elseif($listing->status == "active")
-                            <button type="button" class="btn btn-outline-md-default" data-toggle="modal" data-target="#modalDeactivate"><i class="material-icons">archive</i> <span>Deactivate</span></button>
-                        @endif
-                            <button type="button" class="btn btn-outline-md-default" data-toggle="modal" data-target="#modalDelete"><i class="material-icons">delete</i> <span>Delete</span></button>
+                    <hr>
+                </div>
+            </div>
+            <div class="modal fade" id="modalActivate" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalLabel">Activate Listing (Admin)</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        Do you wish to Activate this Listing?
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        {!! Form::open(['url' => '/listing/activate/admin/'.$listing->id, 'method' => 'GET', 'id' => 'formActivateListing', 'class'=>'btns']) !!}
+                            <button type="submit" class="btn btn-primary no-boxshadow">Activate</button>
+                        {!! Form::close() !!}
+                    </div>
                     </div>
                 </div>
-                <hr>
             </div>
-        </div>
-        <div class="modal fade" id="modalActivate" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
-			<div class="modal-dialog" role="document">
-				<div class="modal-content">
-				<div class="modal-header">
-					<h5 class="modal-title" id="modalLabel">Activate Listing (Admin)</h5>
-					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-					<span aria-hidden="true">&times;</span>
-					</button>
-				</div>
-				<div class="modal-body">
-                    Do you wish to Activate this Listing?
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    {!! Form::open(['url' => '/listing/activate/admin/'.$listing->id, 'method' => 'GET', 'id' => 'formActivateListing'.$listing->id, 'class'=>'btns']) !!}
-					    <button type="submit" class="btn btn-primary no-boxshadow">Activate</button>
-                    {!! Form::close() !!}
-				</div>
-				</div>
-			</div>
-		</div>
-        <div class="modal fade" id="modalDeactivate" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
-			<div class="modal-dialog" role="document">
-				<div class="modal-content">
-				<div class="modal-header">
-					<h5 class="modal-title" id="modalLabel">Deactivate Listing (Admin)</h5>
-					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-					<span aria-hidden="true">&times;</span>
-					</button>
-				</div>
-				<div class="modal-body">
-                    Do you wish to Deactivate this Listing?
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    {!! Form::open(['url' => '/listing/deactivate/admin/'.$listing->id, 'method' => 'GET', 'id' => 'formDeactivateListing'.$listing->id, 'class'=>'btns']) !!}
-					    <button type="submit" class="btn btn-primary no-boxshadow">Deactivate</button>
-                    {!! Form::close() !!}
-				</div>
-				</div>
-			</div>
-		</div>
-        <div class="modal fade" id="modalDelete" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
-			<div class="modal-dialog" role="document">
-				<div class="modal-content">
-				<div class="modal-header">
-					<h5 class="modal-title" id="modalLabel">Delte Listing (Admin)</h5>
-					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-					<span aria-hidden="true">&times;</span>
-					</button>
-				</div>
-				<div class="modal-body">
-                    Do you wish to Delete this Listing?
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    {!! Form::open(['url' => '/listing/delete/admin/'.$listing->id, 'method' => 'GET', 'id' => 'formDeleteListing'.$listing->id, 'class'=>'btns']) !!}
-					    <button type="submit" class="btn btn-primary no-boxshadow">Delete</button>
-                    {!! Form::close() !!}
-				</div>
-				</div>
-			</div>
-		</div>
+            <div class="modal fade" id="modalDeactivate" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalLabel">Deactivate Listing (Admin)</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        Do you wish to Deactivate this Listing?
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        {!! Form::open(['url' => '/listing/deactivate/admin/'.$listing->id, 'method' => 'GET', 'id' => 'formDeactivateListing', 'class'=>'btns']) !!}
+                            <button type="submit" class="btn btn-primary no-boxshadow">Deactivate</button>
+                        {!! Form::close() !!}
+                    </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="modalDelete" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalLabel">Delte Listing (Admin)</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        Do you wish to Delete this Listing?
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        {!! Form::open(['url' => '/listing/delete/admin/'.$listing->id, 'method' => 'GET', 'id' => 'formDeleteListing', 'class'=>'btns']) !!}
+                            <button type="submit" class="btn btn-primary no-boxshadow">Delete</button>
+                        {!! Form::close() !!}
+                    </div>
+                    </div>
+                </div>
+            </div>
+        @endif
     @endif
     @if(Auth::user()!=null)
         @if(Auth::user()->id != $listing->user_id)
@@ -176,11 +178,13 @@
                     <div class="card-body">
                         <h6>Interested Buyer:</h6>
                         <p>{{$listing->user->initials}} ({{$listing->user->finitials}}...{{$listing->user->linitials}}...@gmail.com)</p>
+                        @if(isset(Auth::user()->email))
                         <div id="numbercard" style="display:none;">
                             <hr class="hr-dashed">
                             <h6>Contact Number:</h6>
                             <p class="card-text">{{$listing->user->number}}</p>
                         </div>
+                        @endif
                     </div>
                     @if(!isset(Auth::user()->email) || (isset(Auth::user()->email) && Auth::user()->id != $listing->user_id))
                         <div class="text-center bottomBtn">
@@ -189,6 +193,7 @@
                                     <a href="#" id="shownumberbtn" class="btn btn-white no-boxshadow"><i class="material-icons">call</i> Show Number</a>
                                     <a href="/message/sendmessage/{{$listing->user_id}}/{{$listing->id}}" class="btn btn-primary no-boxshadow">Message</a>
                                 @else
+                                    <button type="button" class="btn btn-white no-boxshadow" data-toggle="modal" data-target="#modalShowContact"><i class="material-icons">call</i> Show Number</button>
                                     <a href="/message/sendmessage/guest/{{$listing->user_id}}/{{$listing->id}}" class="btn btn-primary no-boxshadow">Message</a>
                                 @endif
                         </div>
@@ -199,6 +204,27 @@
         </div>
 
         
+    </div>
+</div>
+<div class="modal fade" id="modalShowContact" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title" id="modalLabel">View Contact Details</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            You are only allowed to look at ones "Contact Information" once you are registered and logged in. Create an account?
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            {!! Form::open(['url' => '/register', 'method' => 'GET', 'class'=>'btns']) !!}
+                <button type="submit" class="btn btn-primary no-boxshadow">Register</button>
+            {!! Form::close() !!}
+        </div>
+        </div>
     </div>
 </div>
 
