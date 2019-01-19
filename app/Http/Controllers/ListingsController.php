@@ -690,18 +690,14 @@ class ListingsController extends Controller
         if(empty($listing) == 1){
             return redirect('/listing')->with('error','No Listing Found.');   
         }
+
+
+        $locations = $listing->user->locations;
+        if ($locations->count() == 0) {
+            $locations = null;
+        }
+
         $categories = Category::pluck('name', 'id');
-        $countries = Location::groupBy('country')->where('id', '=', $listing->location->id)->pluck('country','country');
-        $provinces = Location::groupBy('province')->where([
-            ['id', '=', $listing->location->id],
-            ['country', '=', $listing->location->country]
-            ])->pluck('province','province');
-        $cities = Location::groupBy('city')->where([
-            ['id', '=', $listing->location->id],
-            ['country', '=', $listing->location->country],
-            ['province', '=', $listing->location->province]
-            ])->pluck('city','city');
-        
         $category = Category::find($listing->category_id);
         $attributes = $category->attributes;
         /*$citieshtml = '<option selected="selected" value="">Pick a City...</option>';*/
@@ -753,10 +749,8 @@ class ListingsController extends Controller
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('listing', $listing)
             ->with('categories', $categories)
-            ->with('countries', $countries)
-            ->with('provinces', $provinces)
-            ->with('cities', $cities)
-            ->with('attributeshtml', $attributeshtml);
+            ->with('attributeshtml', $attributeshtml)
+            ->with('locations', $locations);
         }
 
         

@@ -53,10 +53,17 @@
                                 {!!$attributeshtml!!}
                             </div>
                             <div class="w-100"></div>
-                            <div class="col mb-3">
-                                <h6>Location:</h6>
-                                <p class="card-text">{{$listing->location->city}}, {{$listing->location->province}}, {{$listing->location->country}}</p>
-                            </div>
+                            @if($locations)
+                                <div class="col mb-3">
+                                    <h6>Location:</h6>
+                                    <ul>
+                                    @foreach($locations as $location)
+                                        <li><p class="card-text">{{ $location->city }}</p></li>
+                                    @endforeach
+                                    </ul>
+                                    
+                                </div>
+                            @endif
                             <div class="w-100"></div>
                             <div class="col mb-3">
                                 <h6>Description</h6>
@@ -118,9 +125,6 @@
 <script>
     $(document).ready(function(){
 
-        var defaultoptionProvince = '<option selected="selected" value="">Pick a Province...</option>';
-        var defaultoptionCity = '<option selected="selected" value="">Pick a City...</option>';
-
         $('#category').change(function(e){
             console.log(e);
             var selected = e.target.value;
@@ -137,38 +141,6 @@
             });
         });
 
-        $('#country').change(function(e){
-                console.log(e);
-                var selected = e.target.value;
-
-                $("#province").html(defaultoptionProvince);
-                $("#city").html(defaultoptionCity);
-
-                $.ajax({
-                    type:'POST',
-                    url:'/listing/'+selected+'/getprovinces',
-                    data:'_token = <?php echo csrf_token() ?>',
-                    success:function(data){
-                        $("#province").html(data.provinces);
-                    }
-                });
-        });
-
-        $('#province').change(function(e){
-                console.log(e);
-                var selected = e.target.value;
-                
-                $("#city").html(defaultoptionCity);
-
-                $.ajax({
-                    type:'POST',
-                    url:'/listing/'+$("#country").val()+'/'+selected+'/getcities',
-                    data:'_token = <?php echo csrf_token() ?>',
-                    success:function(data){
-                        $("#city").html(data.cities);
-                    }
-                });
-        });
         $('#shownumberbtn').click(function(e){
                 e.preventDefault();
                 $('#numbercard').show();
