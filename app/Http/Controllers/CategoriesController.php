@@ -33,7 +33,7 @@ class CategoriesController extends Controller
     public function index()
     {
         $this->checkIfAdmin();
-        $categories = Category::paginate(10);
+        $categories = Category::orderBy('name','asc')->orderBy('subname','asc')->get();
         return view('app.category.index')
             ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
             ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  

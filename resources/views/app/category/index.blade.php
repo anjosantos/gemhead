@@ -21,9 +21,9 @@
                         <td>{{$category->id}}</td>
                         <td>
                             <p class="mb-2">
-                                <strong>{{$category->subname}}</strong>
+                                <strong>{{$category->name}}</strong>
                             </p>
-                            <p>{{$category->name}}</p>
+                            <p>{{$category->subname}}</p>
                         </td>
                         <td>
                             <button onclick="location.href='/category/{{$category->id}}';" class="btn btn-icon default" data-toggle="tooltip" data-placement="bottom" title="Edit"><i class="material-icons">edit</i></button>
@@ -36,7 +36,6 @@
                     @endforeach
                     </tbody>
                 </table>
-                {{$categories->links()}}
             @endif
         </div>
 
