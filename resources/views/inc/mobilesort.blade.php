@@ -44,7 +44,10 @@
                             <hr>
                             <h6 class="mb-3">{{$attribute->name}}</h6>
                             <ul class="list-unstyled ul_advancefilter_mobile" id="{{strtolower(str_replace(' ', '_', $attribute->name))}}">
-                                @foreach($attribute->values as $value)
+                                @foreach($attribute->values as $index=>$value)
+                                    @if($index == Config::get('constants.settings.MAX_ATTRIBUTES_SEARCH_FILTER'))
+                                    <div class="collapse" id="collapseMobile{{strtolower(str_replace(' ', '_', $attribute->name))}}">
+                                    @endif
                                     <li>
                                         <label class="checkContainer">{{$value->value}}
                                             <input type="checkbox" {{in_array(strtolower($value->value), $attributesvalue_rqt[strtolower(str_replace(' ', '_', $attribute->name))] ?? []) ? ' checked="checked" ' : '' }} id="mobile_chk_{{strtolower(str_replace(' ', '_', $attribute->name))}}" class="advancefilter_mobile chk_{{strtolower(str_replace(' ', '_', $attribute->name))}}_{{strtolower(str_replace(' ', '_', $value->value))}}" value="{{strtolower($value->value)}}">
@@ -53,6 +56,10 @@
                                     </li>
                                 @endforeach
                             </ul>
+                            @if($attribute->values->count() > Config::get('constants.settings.MAX_ATTRIBUTES_SEARCH_FILTER'))
+                                <button class="btn btn-link expandAttributesLink" type="button" data-toggle="collapse" data-target="#collapseMobile{{strtolower(str_replace(' ', '_', $attribute->name))}}" aria-expanded="false" aria-controls="collapseExample">
+                                </button>
+                            @endif
                             <hr>
                         @endif
                     @endforeach

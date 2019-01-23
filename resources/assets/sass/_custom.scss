@@ -1642,10 +1642,22 @@ table {
 
 
 /**** SEARCH PAGE ****/
+.expandAttributesLink {
+	display: block;
+	margin: auto;
+}
 .searchFilters-desktop .expandAttributesLink[aria-expanded="false"]:before{
 	content:"View More";
 }
 
 .searchFilters-desktop .expandAttributesLink[aria-expanded="true"]:before{
+	content:"View Less";
+}
+
+.mobilesortsidenav .expandAttributesLink[aria-expanded="false"]:before{
+	content:"View More";
+}
+
+.mobilesortsidenav .expandAttributesLink[aria-expanded="true"]:before{
 	content:"View Less";
 }
