@@ -32,22 +32,28 @@
                     @endforeach
                 </ul>
             </div>
-            
             @if(empty($category) == 0 && $category->attributes->count() <> 0)
                 <div class="card card-body card-nohover mb-3">
                     @foreach($category->attributes as $attribute)
                         @if($attribute->type == Config::get('constants.attribute_types.OPTIONS'))
                             <h6 class="mb-3">{{$attribute->name}}</h6>
                             <ul class="list-unstyled ul_advancefilter" id="{{strtolower(str_replace(' ', '_', $attribute->name))}}">
-                                @foreach($attribute->values as $value)
-                                    <li>
-                                        <label class="checkContainer">{{$value->value}}
-                                            <input type="checkbox" {{in_array(strtolower($value->value), $attributesvalue_rqt[strtolower(str_replace(' ', '_', $attribute->name))] ?? []) ? ' checked="checked" ' : '' }} id="chk_{{strtolower(str_replace(' ', '_', $attribute->name))}}" class="advancefilter chk_{{strtolower(str_replace(' ', '_', $attribute->name))}}_{{strtolower(str_replace(' ', '_', $value->value))}}" value="{{strtolower($value->value)}}">
-                                            <span class="checkmark"></span>
-                                        </label>
-                                    </li>
+                                @foreach($attribute->values as $index=>$value)
+                                    @if($index == Config::get('constants.settings.MAX_ATTRIBUTES_SEARCH_FILTER'))
+                                    <div class="collapse" id="collapse{{strtolower(str_replace(' ', '_', $attribute->name))}}">
+                                    @endif
+                                        <li>
+                                            <label class="checkContainer">{{$value->value}}
+                                                <input type="checkbox" {{in_array(strtolower($value->value), $attributesvalue_rqt[strtolower(str_replace(' ', '_', $attribute->name))] ?? []) ? ' checked="checked" ' : '' }} id="chk_{{strtolower(str_replace(' ', '_', $attribute->name))}}" class="advancefilter chk_{{strtolower(str_replace(' ', '_', $attribute->name))}}_{{strtolower(str_replace(' ', '_', $value->value))}}" value="{{strtolower($value->value)}}">
+                                                <span class="checkmark"></span>
+                                            </label>
+                                        </li>
                                 @endforeach
                             </ul>
+                            @if($attribute->values->count() > Config::get('constants.settings.MAX_ATTRIBUTES_SEARCH_FILTER'))
+                                <button class="btn btn-link expandAttributesLink" type="button" data-toggle="collapse" data-target="#collapse{{strtolower(str_replace(' ', '_', $attribute->name))}}" aria-expanded="false" aria-controls="collapseExample">
+                                </button>
+                            @endif
                             <hr>
                         @endif
                     @endforeach

@@ -1639,3 +1639,13 @@ table {
 		display: inline-block;
 	}
 }
+
+
+/**** SEARCH PAGE ****/
+.searchFilters-desktop .expandAttributesLink[aria-expanded="false"]:before{
+	content:"View More";
+}
+
+.searchFilters-desktop .expandAttributesLink[aria-expanded="true"]:before{
+	content:"View Less";
+}

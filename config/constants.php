@@ -50,6 +50,9 @@ return [
         'VERIFY' => 'Verify',
         'REQUEST' => 'Request',
     ],
+    'settings' => [
+        'MAX_ATTRIBUTES_SEARCH_FILTER' => '3'
+    ],
     'default' => [
         'COUNTRY' => 'Philippines'
     ],
