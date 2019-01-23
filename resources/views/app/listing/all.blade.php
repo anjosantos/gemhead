@@ -33,7 +33,7 @@
                 </ul>
             </div>
             
-            @if(empty($category) == 0)
+            @if(empty($category) == 0 && $category->attributes->count() <> 0)
                 <div class="card card-body card-nohover mb-3">
                     @foreach($category->attributes as $attribute)
                         @if($attribute->type == Config::get('constants.attribute_types.OPTIONS'))
