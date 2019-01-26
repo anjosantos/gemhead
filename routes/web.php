@@ -60,7 +60,7 @@ Route::get('/message/getmessagesguest/{uid}','MessagesController@getMessagesGues
 
 Route::resource('/users', 'UsersController');
 Route::post('/users/updateemail/{user}','UsersController@updateEmail');
-Route::get('/gemhead/{uid}','UsersController@getGemhead');
+Route::get('/gemhead/{uid}','UsersController@getGemhead')->name('user.show');
 Route::get('/settings/changepassword', 'SettingsController@getChangePassword');
 Route::post('/settings/changepassword/submit','SettingsController@updatePassword');
 Route::resource('settings', 'SettingsController');

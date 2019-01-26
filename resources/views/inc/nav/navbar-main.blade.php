@@ -42,7 +42,9 @@
                     <span class="mr-sm-2 user-avatar">{{Auth::user()->initials}}</span>
                 </a>
                 <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-                <strong class="dropdown-item" href="javascript:void(0);">{{Auth::user()->name}}</strong>
+                <a class="dropdown-item" href="{{ route('user.show', ['uid' => Auth::user()]) }}">
+                    <strong>{{Auth::user()->name}}</strong>
+                </a>
                 <div class="dropdown-divider"></div>
                 <a class="dropdown-item" href="/settings">Settings</a>
                 <a class="dropdown-item" href="#" onclick="window.location = '/logout'">Logout</a>
