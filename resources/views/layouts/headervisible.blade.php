@@ -49,5 +49,7 @@
     @yield('javascript-message-counter')
     @include('inc.imports-end')
     @yield('additional-javascript')
+    @yield('socialshare')
+</body>
 </body>
 </html>

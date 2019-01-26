@@ -34,9 +34,9 @@
     @yield('content')
     
 
-@include('inc.footer')
-@yield('javascript-message-counter')
-@include('inc.imports-end')
-@yield('additional-javascript')
+    @include('inc.footer')
+    @yield('javascript-message-counter')
+    @include('inc.imports-end')
+    @yield('additional-javascript')
 </body>
 </html>

@@ -31,7 +31,7 @@
         @yield('content')
     </div>
 
-@include('inc.footer')
-@include('inc.imports-end')
+    @include('inc.footer')
+    @include('inc.imports-end')
 </body>
 </html>

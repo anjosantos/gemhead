@@ -44,5 +44,7 @@
     @if(Route::currentRouteName() == 'listing.all' || Route::currentRouteName() == 'listing.category')
         @yield('javascript-mobilesort')
     @endif
+    @yield('socialshare')
+</body>
 </body>
 </html>
