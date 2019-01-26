@@ -837,8 +837,6 @@ class ListingsController extends Controller
             'budget' => 'required',
             'category' => 'required',
             'image' => 'image|nullable|max:1999',
-            'country' => 'required',
-            'city' => 'required',
         ];
         if($request->input('category') != ""){
             $category = Category::find($request->input('category'));
@@ -885,7 +883,6 @@ class ListingsController extends Controller
         }
         $listing->user_id = Auth::user()->id;
         $listing->category_id = $request->input('category');
-        $listing->location_id = $location->id;
         $listing->title = $request->input('title');
         $listing->condition = $request->input('condition');
         $listing->budget = $request->input('budget');
