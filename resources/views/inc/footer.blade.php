@@ -12,6 +12,11 @@
 					<a href="/terms" class="nav-link">TERMS</a>
 					<a href="/privacy-policy" class="nav-link">PRIVACY POLICY</a>
 				</div>
+				<div class="social-media">
+					<a href="https://facebook.com/gemheadapp/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+					<a href="https://www.instagram.com/gemheadapp/" target="_blank"><i class="fab fa-instagram"></i></a>
+					<a href="https://twitter.com/gemheadapp" target="_blank"><i class="fab fa-twitter"></i></a>
+				</div>
 				<div class="copyright">
 					<p>&copy; Gemhead 2018. All rights reserved.</p>
 				</div>

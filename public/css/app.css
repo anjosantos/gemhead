@@ -11769,11 +11769,16 @@ header .btn-primary {
   }
 }
 
-/*div.main.container{
-    min-h
+.social-media {
+  margin: 20px 0;
+}
 
-    eight: 629px;
-}*/
+.social-media a {
+  width: 50px;
+  padding: 10px;
+  font-size: 20px;
+  line-height: 40px;
+}
 
 .item-image {
   height: 170px;

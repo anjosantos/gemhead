@@ -1132,11 +1132,16 @@ header {
     
 }
 
-/*div.main.container{
-    min-h
-
-    eight: 629px;
-}*/
+.social-media {
+	margin: 20px 0;
+	a {
+	    width: 50px;
+	    padding: 10px;
+	    font-size: 20px;
+	    line-height: 40px;
+	}
+}
+	
 
 
 .item-image {
