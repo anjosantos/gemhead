@@ -141,10 +141,12 @@
                             <div class="w-100"></div>
                             @if($locations)
                                 <div class="col mb-3">
-                                    <h6>Location:</h6>
-                                    <ul>
+                                    <h6>Meetup Location/s:</h6>
+                                    <ul class="list-unstyled">
                                     @foreach($locations as $location)
-                                        <li><p class="card-text">{{ $location->city }}</p></li>
+                                        <li>
+                                            <p class="mb-1"><i class="fas fa-map-marker-alt"></i> {{ $location->city }}</p>
+                                        </li>
                                     @endforeach
                                     </ul>
                                     
@@ -215,18 +217,20 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
         <div class="modal-header">
-            <h5 class="modal-title" id="modalLabel">View Contact Details</h5>
+            <h5 class="modal-title" id="modalLabel">Login</h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
             </button>
         </div>
         <div class="modal-body">
-            You are only allowed to look at ones "Contact Information" once you are registered and logged in. Create an account?
+            <p>Please login to your account to view the contact details or create an account.</p>
         </div>
         <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
             {!! Form::open(['url' => '/register', 'method' => 'GET', 'class'=>'btns']) !!}
-                <button type="submit" class="btn btn-primary no-boxshadow">Register</button>
+                <button type="submit" class="btn btn-outline-primary no-boxshadow">Create Account</button>
+            {!! Form::close() !!}
+            {!! Form::open(['url' => '/login', 'method' => 'GET', 'class'=>'btns']) !!}
+                <button type="submit" class="btn btn-primary no-boxshadow">Login</button>
             {!! Form::close() !!}
         </div>
         </div>

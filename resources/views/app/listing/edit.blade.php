@@ -105,7 +105,7 @@
                         <div class="col-sm-12 btns-bottom">
                             <div class="row">
                                 <div class="col-sm-6 order-md-first order-12 mb-3">
-                                    <a class="btn btn-default" href="{{ url()->previous() }}">Cancel</a>
+                                    <a class="btn btn-outline-primary" href="{{ url()->previous() }}">Cancel</a>
                                 </div>
                                 <div class="col-sm-6 order-md-last order-1 d-flex justify-content-md-end mb-3">
                                     {{Form::hidden('_method','PUT')}}

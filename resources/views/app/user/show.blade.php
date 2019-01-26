@@ -2,40 +2,47 @@
 
 @section('content')
 <div class="container ">
-    <div class="row justify-content-center">
-        <div class="col-sm-9 mb-3">
-            <h2>Wishlist of {{$user->name}}</h2>
-        </div>
-    </div>
-    <div class="row justify-content-center">
-        @if(isset(Auth::user()->email))
-            <div class="col-sm-9 mb-3">
-                <h6>Email:</h6>
-                <p class="card-text">{{$user->email}}</p>
-            </div>
-            <div class="col-sm-9 mb-3">
-                <h6>Number:</h6>
-                <p class="card-text">{{$user->number}}</p>
-            </div>
-        @else
-            <div class="col-sm-9 mb-3">
-                    {!! Form::open(['url' => '/register', 'method' => 'GET', 'id' => 'formAlertCreateAcct']) !!}
-                        <button type="button" data-toggle="modal" data-target="#modalCreateAcct" class="btn btn-white no-boxshadow" onclick="document.getElementById('modalCreateAcctForm').value = 'formAlertCreateAcct'"><i class="material-icons">call</i> Show Contact Details</button>
-                    {!! Form::close() !!}
+    <div class="row ">
+        <div class="col-sm-3 mb-3">
+            <div class="card card-nohover user-details">
+                <div class="user-avatar">
+                    <span>{{$user->initials}}</span>
+                </div>
+                <div class="card-text text-center">
+                    <h4>{{$user->name}}</h4>
+                    <hr class="mb-0">
+                </div>
+                
                 @if(isset(Auth::user()->email))
+                    <div class="card-body">
+                        <div class="card-text mb-3">
+                            <h6>Email:</h6>
+                            <p class="card-text">{{$user->email}}</p>
+                        </div>
+                        <div class="card-text mb-3">
+                            <h6>Number:</h6>
+                            <p class="card-text">{{$user->number}}</p>
+                        </div>
+                    </div>
                 @else
+                    <div class="card-text">
+                        {!! Form::open(['url' => '/register', 'method' => 'GET', 'id' => 'formAlertCreateAcct']) !!}
+                            <button type="button" data-toggle="modal" data-target="#modalCreateAcct" class="btn btn-white no-boxshadow" onclick="document.getElementById('modalCreateAcctForm').value = 'formAlertCreateAcct'"><i class="material-icons">call</i> Show Contact Details</button>
+                        {!! Form::close() !!}
+                        @if(isset(Auth::user()->email))
+                        @else
+                        @endif
+                    </div>
                 @endif
             </div>
-        @endif
-        <div class="w-100"></div>
-        <div class="col-sm-9">
-            <hr>
+            
         </div>
-    </div>
+    
 
 @if(count($listings) > 0)
-    <div class="row justify-content-center">
         <div class="col-sm-9">
+            <h4>Wishlist</h4>
+            <hr class="mb20">
             <div class="row">
                 @foreach($listings as $listing)
                     <div class="col-md-4">
@@ -101,7 +108,6 @@
                 @endforeach
             </div>
         </div>
-        
     </div>
 
 @else

@@ -51,7 +51,7 @@
                                 @endforeach
                             </ul>
                             @if($attribute->values->count() > Config::get('constants.settings.MAX_ATTRIBUTES_SEARCH_FILTER'))
-                                <button class="btn btn-link expandAttributesLink" type="button" data-toggle="collapse" data-target="#collapse{{strtolower(str_replace(' ', '_', $attribute->name))}}" aria-expanded="false" aria-controls="collapseExample">
+                                <button class="btn btn-outline-sm-primary expandAttributesLink" type="button" data-toggle="collapse" data-target="#collapse{{strtolower(str_replace(' ', '_', $attribute->name))}}" aria-expanded="false" aria-controls="collapseExample">
                                 </button>
                             @endif
                             <hr>
