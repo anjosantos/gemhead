@@ -7,8 +7,13 @@
         <div class="col-sm-4">
             <div class=" card card-nohover convo-item">
                 <div class="row m-0">
+                @if(substr($listing->image, 0, strlen('noimage')) === 'noimage')
+                    <div class="item-thumbnail" style="background: url(/images/placeholders/{{$listing->image}}) center center; background-size: cover;">
+                    </div>
+                @else
                     <div class="item-thumbnail" style="background: url(/storage/images/{{$listing->image}}) center center; background-size: cover;">
                     </div>
+                @endif
                     <div class="card-body">
                         <h6>Interested Buyer:</h6>
                         <p>{{$listing->user->initials}} ({{$listing->user->finitials}}......{{$listing->user->linitials}}@g...l.com)</p>

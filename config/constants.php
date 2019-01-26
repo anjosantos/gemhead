@@ -137,5 +137,14 @@ return [
                 'IMAGE' => '/images/gemhead-thumbnail.jpg',
             ]
         ],
+    ],
+    'placeholder' => [
+        'NOIMAGE' => [
+            0 => 'noimage-gemhead-amethyst.jpg',
+            1 => 'noimage-gemhead-aquamarine.jpg',
+            2 => 'noimage-gemhead-emerald.jpg',
+            3 => 'noimage-gemhead-ruby.jpg',
+            4 => 'noimage-gemhead-topaz.jpg',
+        ]
     ]
 ];

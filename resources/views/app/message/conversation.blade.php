@@ -7,8 +7,13 @@
         <div class="col-md-4">
             <div class=" card card-nohover convo-item mb-3">
                 <div class="row m-0">
+                @if(substr($listing->image, 0, strlen('noimage')) === 'noimage')
+                    <div class="item-thumbnail" style="background: url(/images/placeholders/{{$listing->image}}) center center; background-size: cover;">
+                    </div>
+                @else
                     <div class="item-thumbnail" style="background: url(/storage/images/{{$listing->image}}) center center; background-size: cover;">
                     </div>
+                @endif
                     <div class="card-body">
                         <h5><a href="/listing/{{$listing->id}}" target="_blank">{{$listing->title}} <i class="material-icons">open_in_new</i></a></h5>
                         <hr class="hr-dashed">

@@ -40,7 +40,11 @@
                 @foreach($listings as $listing)
                     <div class="col-md-4">
                         <div class="card item">
+                        @if(substr($listing->image, 0, strlen('noimage')) === 'noimage')
+                            <div class="item-thumbnail" style="background: url(/images/placeholders/{{$listing->image}}) center center; background-size: cover;">
+                        @else
                             <div class="item-thumbnail" style="background: url(/storage/images/{{$listing->image}}) center center; background-size: cover;">
+                        @endif
                                 <div class="item-image">
                                     <div class="wrapper">
                                         @if($listing->status == Config::get('constants.activity_status.INACTIVE'))

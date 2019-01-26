@@ -600,7 +600,8 @@ class ListingsController extends Controller
         $listing->views = 0;
         $listing->clicks = 0;
         $listing->status = Config::get('constants.activity_status.ACTIVE');
-        $listing->image = "noimage.jpg";
+        $randnumber = rand(0,4);
+        $listing->image = Config::get('constants.placeholder.NOIMAGE.'.$randnumber);
         $datenow = date("Y-m-d");
         $listing->expired_on = date('Y-m-d H:i:s', strtotime(Config::get('constants.expirations.INITIAL'), strtotime($datenow)));
         $listing->save();
@@ -871,7 +872,7 @@ class ListingsController extends Controller
             //Get just ext
             $extension = $request->file('image')->getClientOriginalExtension();
             
-            $fileNameToStore = $filename.'_'.time().'.'.$extension;
+            $fileNameToStore = 'gem_'.$filename.'_'.time().'.'.$extension;
             //File Upload
             $path = $request->file('image')->storeAs('public/images',$fileNameToStore);
         }
@@ -890,7 +891,7 @@ class ListingsController extends Controller
         $listing->budget = $request->input('budget');
         $listing->description = $request->input('description');
         if($request->hasFile('image')){
-            if($listing->image != 'noimage.jpg'){
+            if(substr($listing->image, 0, strlen('noimage')) !== 'noimage'){
                 //Delete Image
                 Storage::delete('public/images/'.$listing->image);
             }
@@ -949,7 +950,7 @@ class ListingsController extends Controller
         $listing = Listing::find($id);
         $listing->delete();
 
-        if($listing->image != 'noimage.jpg'){
+        if(substr($listing->image, 0, strlen('noimage')) !== 'noimage'){
             //Delete Image
             Storage::delete('public/images/'.$listing->image);
         }
@@ -1032,11 +1033,12 @@ class ListingsController extends Controller
     public function removeImage(){
         $lid = Route::input('lid');
         $listing = Listing::find($lid);
-        if($listing->image != 'noimage.jpg'){
+        if(substr($listing->image, 0, strlen('noimage')) !== 'noimage'){
             //Delete Image
             Storage::delete('public/images/'.$listing->image);
         }
-        $listing->image = 'noimage.jpg';
+        $randnumber = rand(0,4);
+        $listing->image = Config::get('constants.placeholder.NOIMAGE.'.$randnumber);
         $listing->save();
 
         return redirect('/listing/'.$lid.'/edit')->with('success','Image Deleted');   

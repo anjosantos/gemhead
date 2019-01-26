@@ -33,22 +33,27 @@
             <div class="col-md-4">
                 <div class="card card-nohover convo-item mb-3">
                     <div class="row m-0">
+                        @if(substr($listing->image, 0, strlen('noimage')) === 'noimage')
+                            <div class="item-thumbnail" style="background: url(/images/placeholders/{{$listing->image}}) center center; background-size: cover;">
+                            </div>
+                        @else
                             <div class="item-thumbnail" style="background: url(/storage/images/{{$listing->image}}) center center; background-size: cover;">
                             </div>
-                            @if($listing->image != 'noimage.jpg')
-                                <div class="text-center bottomBtn">
-                                    <hr class="m-0">
-                                    <a href="/listing/{{$listing->id}}/edit/removeimage" class="btn btn-white"><i class="material-icons">close</i> Remove  Image</a>
-                                    <hr class="m-0">
-                                </div>
-                            @endif
-                            <div class="card-body">
-                                <div class="custom-file">
-                                        <input type="file" name="image" class="custom-file-input form-control" id="customFile">
-                                        <label class="custom-file-label form-control" for="customFile">Choose file</label>
-                                </div>
-                                <span class="d-block mt-1 text-center">Limit 2MB</span>
+                        @endif
+                        @if(substr($listing->image, 0, strlen('noimage')) !== 'noimage')
+                            <div class="text-center bottomBtn">
+                                <hr class="m-0">
+                                <a href="/listing/{{$listing->id}}/edit/removeimage" class="btn btn-white"><i class="material-icons">close</i> Remove  Image</a>
+                                <hr class="m-0">
                             </div>
+                        @endif
+                        <div class="card-body">
+                            <div class="custom-file">
+                                    <input type="file" name="image" class="custom-file-input form-control" id="customFile">
+                                    <label class="custom-file-label form-control" for="customFile">Choose file</label>
+                            </div>
+                            <span class="d-block mt-1 text-center">Limit 2MB</span>
+                        </div>
                     </div>
                 </div>
                 

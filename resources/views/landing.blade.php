@@ -80,8 +80,13 @@
             <div class="col-md-3">
                 <a href="/listing/{{$listing->id}}" class="item">
                     <div class="card item">
-                        <div class="item-thumbnail" style="background: url(/storage/images/{{$listing->image}}) center center; background-size: cover;">
-                        </div>
+					@if(substr($listing->image, 0, strlen('noimage')) === 'noimage')
+						<div class="item-thumbnail" style="background: url(/images/placeholders/{{$listing->image}}) center center; background-size: cover;">
+						</div>
+					@else
+						<div class="item-thumbnail" style="background: url(/storage/images/{{$listing->image}}) center center; background-size: cover;">
+						</div>
+					@endif
                         
                         <div class="card-body">
                             <h4 class="card-title">{{$listing->title}}</h4>
