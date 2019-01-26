@@ -21,12 +21,12 @@
                         <div class="form-group row justify-content-center">
                             <div class="col-sm-12 mb-3">
                                 {{Form::label('title', 'Title', ['class'=>'col-form-label'])}}
-                                {{Form::text('title', '', ['class' => 'form-control', 'placeholder' => 'Looking for...'])}}
+                                {{Form::text('title', '', ['class' => 'form-control', 'placeholder' => 'Looking for...', 'required'])}}
                             </div>
                             <div class="col-sm-12 mb-3 category-parent">
                                 <label for="category" class="col-form-label">Category</label>
                                 <div class="btn-select">
-                                    <select class="form-control category" id="category" name="category">
+                                    <select class="form-control category" id="category" name="category" required>
                                         <option selected="selected" value="">Pick a Category...</option>
                                         @foreach($categories as $category)
                                             <option value="{{$category->id}}">{{$category->subname}}</option>
@@ -37,7 +37,7 @@
                             </div>
 
                             <div class="col-md-8 text-center mt-4">
-                                {{Form::submit('Create Listing', ['class' => 'btn btn-primary btn-finish btn-wd w-100'])}}
+                                {{Form::submit('Create Gem', ['class' => 'btn btn-primary btn-finish btn-wd w-100'])}}
                             </div>
                         </div>
                         

@@ -45,8 +45,8 @@ class UsersController extends Controller
         $modalCreateAcct["id"] = "modalCreateAcct";
         $modalCreateAcct["form"] = "modalCreateAcctForm";
         $modalCreateAcct["primaryBtnId"] = "modalCreateAcctBtn";
-        $modalCreateAcct["title"] = "Alert!";
-        $modalCreateAcct["body"] = "You will only be able to see one's contact details after creating and logging in to your account.";
+        $modalCreateAcct["title"] = "Login";
+        $modalCreateAcct["body"] = "Please login to your account to view the contact details or create an account.";
         $modalCreateAcct["primaryBtn"] = "Create Account";
         $modalCreateAcct["closeBtn"] = "Cancel";
         array_push($modals, $modalCreateAcct);

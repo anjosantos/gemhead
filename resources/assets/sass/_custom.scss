@@ -104,6 +104,12 @@ button {
 		box-shadow: none !important;
 		outline: none;	
     }
+
+    .material-icons {
+    	font-size: 18px;
+	    position: relative;
+	    top: 2px;
+    }
 }
 .btn-primary {
 	background: #2fd6bf; 
@@ -187,8 +193,9 @@ button {
 
 	&:hover,
 	&:active {
-		background: #2fd6bf !important;
-		border: 1px solid #2fd6bf;
+		background: $purple !important;
+		border: 1px solid $purple;
+		color: #fff;
 	}
 }
 
@@ -663,6 +670,22 @@ select.form-control {
     	overflow: hidden;
     	background: $light-purple;
     }
+
+    .user-avatar {
+		width: 80px;
+		height: 80px;
+		background: $purple;
+		@include border-radius(4px);
+		margin: 20px auto;
+		color: #fff;
+		text-align: center;
+
+		span {
+			font-weight: bold;
+		    line-height: 80px;
+		    font-size: 32px;
+		}
+	}
 }
 
 .card-nohover,
@@ -931,6 +954,12 @@ body.body-login .navbar-home,
     		line-height: 50px;
     		margin-top: 0;
 		}
+	}
+}
+
+.user-details {
+	button {
+		width: 100% !important;
 	}
 }
 
