@@ -64,14 +64,12 @@ return [
             ],
             'OG' => [
                 'TYPE' => 'website',
-                'URL' => 'https://gemhead.app/',
                 'TITLE' => 'Post what you\'re looking for — Gemhead',
                 'DESCRIPTION' => 'Gemhead is a listing platform where people can post what they\'re looking for. We give sellers the opportunity to speak to these interested buyers, hoping to have a win-win situation for both parties.',
                 'IMAGE' => '/images/gemhead-thumbnail.jpg',
             ],
             'TWITTER' => [
                 'CARD' => 'summary_large_image',
-                'URL' => 'https://gemhead.app/',
                 'TITLE' => 'Post what you\'re looking for — Gemhead',
                 'DESCRIPTION' => 'Gemhead is a listing platform where people can post what they\'re looking for. We give sellers the opportunity to speak to these interested buyers, hoping to have a win-win situation for both parties.',
                 'IMAGE' => '/images/gemhead-thumbnail.jpg',
@@ -84,14 +82,12 @@ return [
             ],
             'OG' => [
                 'TYPE' => 'website',
-                'URL' => 'https://gemhead.app/about',
                 'TITLE' => 'About Us | Gemhead',
                 'DESCRIPTION' => 'Gemhead is a listing platform where people can post what they\'re looking for. We give sellers the opportunity to speak to these interested buyers, hoping to have a win-win situation for both parties.',
                 'IMAGE' => '/images/gemhead-thumbnail.jpg',
             ],
             'TWITTER' => [
                 'CARD' => 'summary_large_image',
-                'URL' => 'https://gemhead.app/about',
                 'TITLE' => 'About Us | Gemhead',
                 'DESCRIPTION' => 'Gemhead is a listing platform where people can post what they\'re looking for. We give sellers the opportunity to speak to these interested buyers, hoping to have a win-win situation for both parties.',
                 'IMAGE' => '/images/gemhead-thumbnail.jpg',
@@ -104,14 +100,12 @@ return [
             ],
             'OG' => [
                 'TYPE' => 'website',
-                'URL' => 'https://gemhead.app/about',
                 'TITLE' => 'How It Works | Gemhead',
                 'DESCRIPTION' => 'Gemhead gives the buyers the power to post what they\'re looking for. As for the sellers, we provide them a listing platform wherein they can search and filter items the buyers are looking for.',
                 'IMAGE' => '/images/gemhead-thumbnail.jpg',
             ],
             'TWITTER' => [
                 'CARD' => 'summary_large_image',
-                'URL' => 'https://gemhead.app/about',
                 'TITLE' => 'How It Works | Gemhead',
                 'DESCRIPTION' => 'Gemhead gives the buyers the power to post what they\'re looking for. As for the sellers, we provide them a listing platform wherein they can search and filter items the buyers are looking for.',
                 'IMAGE' => '/images/gemhead-thumbnail.jpg',
@@ -124,14 +118,12 @@ return [
             ],
             'OG' => [
                 'TYPE' => 'website',
-                'URL' => 'https://gemhead.app/about',
                 'TITLE' => 'All Gems | Gemhead',
                 'DESCRIPTION' => 'Gemhead is a listing platform where people can post what they\'re looking for. We give sellers the opportunity to speak to these interested buyers, hoping to have a win-win situation for both parties.',
                 'IMAGE' => '/images/gemhead-thumbnail.jpg',
             ],
             'TWITTER' => [
                 'CARD' => 'summary_large_image',
-                'URL' => 'https://gemhead.app/about',
                 'TITLE' => 'All Gems | Gemhead',
                 'DESCRIPTION' => 'Gemhead is a listing platform where people can post what they\'re looking for. We give sellers the opportunity to speak to these interested buyers, hoping to have a win-win situation for both parties.',
                 'IMAGE' => '/images/gemhead-thumbnail.jpg',
