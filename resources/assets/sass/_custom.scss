@@ -214,6 +214,16 @@ button {
 	}
 }
 
+.btn-outline-sm-default {
+	font-size: 12px;
+    height: 40px;
+    line-height: 40px;
+    width: 100%;
+    color: #b7acd0;
+    border-color: #e7e1f6;
+    text-transform: uppercase;
+}
+
 .btn-icon {
 	height: 38px !important;
     min-width: 50px !important;
