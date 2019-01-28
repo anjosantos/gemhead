@@ -48,7 +48,7 @@
                             {{Form::hidden('_method','PUT')}}
                             <div class="col-md-8 text-center mt-4">
                                 {{Form::submit('Update Account', ['class' => 'btn btn-primary mb-3'])}}
-                                <a href="/settings/changepassword" class="btn btn-link">Change Password</a>
+                                <a href="{{ route('settings.changepassword') }}" class="btn btn-link">Change Password</a>
                             </div>
                         </div>
                         
