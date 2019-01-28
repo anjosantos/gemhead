@@ -12,15 +12,15 @@
                 
                 <div class="col-sm-6 buttonTitle">
                     @if($listing->status == "inactive")
-                        {!! Form::open(['url' => '/listing/activate/'.$listing->id, 'method' => 'GET', 'id' => 'formActivateListing'.$listing->id, 'class'=>'btns']) !!}
+                        {!! Form::open(['url' => route('listing.activate', [ $listing->id ]), 'method' => 'GET', 'id' => 'formActivateListing'.$listing->id, 'class'=>'btns']) !!}
                             <button type="button" class="btn btn-outline-md-default" data-toggle="modal" data-target="#modalActivateListing" onclick="document.getElementById('modalActivateListingForm').value = 'formActivateListing{{$listing->id}}'"><i class="material-icons">unarchive</i> <span>Activate</span></button>
                         {!! Form::close() !!}
                     @elseif($listing->status == "active")
-                        {!! Form::open(['url' => '/listing/deactivate/'.$listing->id, 'method' => 'GET', 'id' => 'formDeactivateListing'.$listing->id, 'class'=>'btns']) !!}
+                        {!! Form::open(['url' => route('listing.deactivate', [ $listing->id ]), 'method' => 'GET', 'id' => 'formDeactivateListing'.$listing->id, 'class'=>'btns']) !!}
                             <button type="button" class="btn btn-outline-md-default" data-toggle="modal" data-target="#modalDeactivateListing" onclick="document.getElementById('modalDeactivateListingForm').value = 'formDeactivateListing{{$listing->id}}'"><i class="material-icons">archive</i> <span>Deactivate</span></button>
                         {!! Form::close() !!}
                     @endif
-                    {!! Form::open(['url' => '/listing/delete/'.$listing->id, 'method' => 'GET', 'id' => 'formDeleteListing'.$listing->id, 'class'=>'btns']) !!}
+                    {!! Form::open(['url' => route('listing.delete', [ $listing->id ]), 'method' => 'GET', 'id' => 'formDeleteListing'.$listing->id, 'class'=>'btns']) !!}
                         <button type="button" class="btn btn-outline-md-default" data-toggle="modal" data-target="#modalDeleteListing" onclick="document.getElementById('modalDeleteListingForm').value = 'formDeleteListing{{$listing->id}}'"><i class="material-icons">delete</i> <span>Delete</span></button>
                     {!! Form::close() !!}
                 </div>
@@ -43,7 +43,7 @@
                         @if(substr($listing->image, 0, strlen('noimage')) !== 'noimage')
                             <div class="text-center bottomBtn">
                                 <hr class="m-0">
-                                <a href="/listing/{{$listing->id}}/edit/removeimage" class="btn btn-white"><i class="material-icons">close</i> Remove  Image</a>
+                                <a href="{{ route('listing.removeimage', [ $listing->id ]) }}" class="btn btn-white"><i class="material-icons">close</i> Remove  Image</a>
                                 <hr class="m-0">
                             </div>
                         @endif

@@ -40,13 +40,13 @@ Route::get('/listing/{country}/getprovincescities','ListingsController@getProvin
 Route::post('/listing/{country}/getprovinces','ListingsController@getProvinces');
 Route::post('/listing/{country}/{province}/getcities','ListingsController@getCities');
 Route::post('/listing/getcategories/{category}','ListingsController@getCategories');
-Route::get('/listing/{lid}/edit/removeimage','ListingsController@removeImage');
-Route::get('/listing/activate/{lid}','ListingsController@activate');
-Route::get('/listing/deactivate/{lid}','ListingsController@deactivate');
-Route::get('/listing/delete/{lid}','ListingsController@delete');
-Route::get('/listing/activate/admin/{lid}','ListingsController@activateAdmin');
-Route::get('/listing/deactivate/admin/{lid}','ListingsController@deactivateAdmin');
-Route::get('/listing/delete/admin/{lid}','ListingsController@deleteAdmin');
+Route::get('/listing/{lid}/edit/removeimage','ListingsController@removeImage')->name('listing.removeimage');
+Route::get('/listing/activate/{lid}','ListingsController@activate')->name('listing.activate');
+Route::get('/listing/deactivate/{lid}','ListingsController@deactivate')->name('listing.deactivate');
+Route::get('/listing/delete/{lid}','ListingsController@delete')->name('listing.delete');
+Route::get('/listing/activate/admin/{lid}','ListingsController@activateAdmin')->name('listing.admin.activate');
+Route::get('/listing/deactivate/admin/{lid}','ListingsController@deactivateAdmin')->name('listing.admin.deactivate');
+Route::get('/listing/delete/admin/{lid}','ListingsController@deleteAdmin')->name('listing.admin.delete');
 
 Route::resource('message', 'MessagesController');
 Route::get('/message/sendmessage/{rid}/{lid}','MessagesController@sendMessage');
