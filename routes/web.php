@@ -12,10 +12,10 @@
 */
 
 Route::get('/', 'PagesController@getLanding');
-Route::get('/how-it-works', 'PagesController@getHowitworks');
-Route::get('/about', 'PagesController@getAbout');
-Route::get('/terms', 'PagesController@getTerms');
-Route::get('/privacy-policy', 'PagesController@getDataprivacy');
+Route::get('/how-it-works', 'PagesController@getHowitworks')->name('howitworks.show');
+Route::get('/about', 'PagesController@getAbout')->name('about.show');
+Route::get('/terms', 'PagesController@getTerms')->name('terms.show');
+Route::get('/privacy-policy', 'PagesController@getDataprivacy')->name('privacy.show');
 Route::get('/listing/all', 'ListingsController@getAll')->name('listing.all');
 Route::get('/listing/category/{cid}', 'ListingsController@getAllCategory')->name('listing.category');
 Route::get('/login', 'PagesController@getLogin');
