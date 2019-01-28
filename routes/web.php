@@ -31,8 +31,8 @@ Route::get('/updateemail/{token}', 'Auth\RegisterController@updateemail');
 
 Route::resource('location', 'LocationsController');
 Route::resource('category', 'CategoriesController');
-Route::get('/category/addattribute/{cid}/{aid}','CategoriesController@addAttribute');
-Route::get('/category/removeattribute/{cid}/{aid}','CategoriesController@removeAttribute');
+Route::get('/category/addattribute/{cid}/{aid}','CategoriesController@addAttribute')->name('category.addattribute');
+Route::get('/category/removeattribute/{cid}/{aid}','CategoriesController@removeAttribute')->name('category.removeattribute');
 Route::resource('attribute', 'AttributesController');
 Route::resource('attributevalue', 'AttributeValuesController');
 Route::resource('listing', 'ListingsController');
