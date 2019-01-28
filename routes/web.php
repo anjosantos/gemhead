@@ -25,7 +25,7 @@ Route::get('/testauth', 'PagesController@getTestAuth');
 Route::post('/testauth', 'PagesController@authenticateTestAuth')->name('testauth');
 Route::get('/random', 'PagesController@getRandom');
 
-Route::post('/register/submit', 'UsersController@create');
+Route::post('/register/submit', 'UsersController@create')->name('register.submit');
 Route::get('/verifyemail/{token}', 'Auth\RegisterController@verify');
 Route::get('/updateemail/{token}', 'Auth\RegisterController@updateemail');
 
@@ -66,7 +66,7 @@ Route::post('/settings/changepassword/submit','SettingsController@updatePassword
 Route::resource('settings', 'SettingsController');
 
 Route::post('/login/checklogin', 'LoginController@checkLogin');
-Route::get('/login/successlogin', 'LoginController@successLogin');
+Route::get('/login/successlogin', 'LoginController@successLogin')->name('login.success');
 Route::get('/logout', 'LoginController@logout');
 
 

@@ -5,7 +5,7 @@
 
     @if(isset(Auth::user()->email))
         <script>
-            window.location = "/login/successlogin";
+            window.location = "{{ route('login.success') }}";
         </script>
     @endif
 
