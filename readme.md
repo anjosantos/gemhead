@@ -63,7 +63,7 @@ The following software needs to be installed on any dev machine:
 
 ### Additional Notes:
 
-1.a Configure hosts and httpd-vhosts.conf (Windows)
+1. Configure hosts and httpd-vhosts.conf (Windows)
     - remember to edit by using Administrator mode with notepad/text editor
     - change `C:\Windows\System32\drivers\etc\hosts` (MAC: `sudo nano /etc/hosts`)
     - add line 
@@ -80,7 +80,7 @@ The following software needs to be installed on any dev machine:
         </VirtualHost>
     ```
 
-1.b Configure hosts and httpd-vhosts.conf (Mac)
+2. Configure hosts and httpd-vhosts.conf (Mac)
     - Edit `/Applications/XAMPP/xamppfiles/etc/httpd.conf` Make sure `Include etc/extra/httpd-vhosts.conf` is uncommented.
     - Edit `/etc/hosts` to add `127.0.0.1 gem.test`
     - Edit `/Applications/XAMPP/etc/extra/httpd-vhosts.conf` to put the following lines
@@ -102,20 +102,20 @@ The following software needs to be installed on any dev machine:
         </VirtualHost>
     ```
 
-2. Creation of Laravel Controller/Models
+3. Creation of Laravel Controller/Models
     - execute `php artisan make:controller <Name>sController`
     - execute `php artisan make:model <Name> -m`
 
-3. Building of SASS(CSS) and VUE(JS) files for Laravel Project 
+4. Building of SASS(CSS) and VUE(JS) files for Laravel Project 
     - OPTION 1: After changing any files in `/resources/assets/js` or `/resources/assets/css`, you should build that in order to reflect the changes. To build execute: `npm run dev` in the root project folder(/xampp/htdocs/gem)
     - OPTION 2: If you wish automatic building when changing any SASS and VUE files, you should execute `npm run watch` instead in the rood project folder(/xampp/htdocs/gem)
 
-4. Running Email Jobs
+5. Running Email Jobs
     - run `php artisan queue:work` in project root
     - it will run jobs from the jobs database table
     - it should be ran by cronjob in production
 
-5. Updating a table in the database
+6. Updating a table in the database
     - Update the batch column of the chosen migration(table) in migration table. You should update it to the highest batch number among the rest.
     - Then run `php artisan migrate:rollback`
     - Update the migration file.
