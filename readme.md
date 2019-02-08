@@ -41,8 +41,11 @@ The following software needs to be installed on any dev machine:
 	- Execute the following command: `git clone git@gitlab.com:anjosantos92/gem.git`
     - Change Directory to Root Project Folder `cd xampp/htdocs/gem`
     - Execute to install Node.js modules: `npm install`
+    - Install Laravel through composer
     - Update hosts and httpd-vhosts.conf (Check under additional notes for instructions)
+    - Add your own `.env` file
     - Link storage folder to public folder by executing this command in the project root: `php artisan storage:link`
+    - Create your databse then run `php artisan migrate`
 	- Run Xammp: Apache, MySQL(Optional)
     - Check in browser if Application is working (gem.test)
 
@@ -60,7 +63,7 @@ The following software needs to be installed on any dev machine:
 
 ### Additional Notes:
 
-1. Configure hosts and httpd-vhosts.conf
+1.a Configure hosts and httpd-vhosts.conf (Windows)
     - remember to edit by using Administrator mode with notepad/text editor
     - change `C:\Windows\System32\drivers\etc\hosts` (MAC: `sudo nano /etc/hosts`)
     - add line 
@@ -73,6 +76,28 @@ The following software needs to be installed on any dev machine:
     ```
         <VirtualHost *:80>
             DocumentRoot "C:/xampp/htdocs/gem/public"     (MAC: DocumentRoot "/Applications/XAMPP/xamppfiles/htdocs/gem/public")
+            ServerName gem.test
+        </VirtualHost>
+    ```
+
+1.b Configure hosts and httpd-vhosts.conf (Mac)
+    - Edit `/Applications/XAMPP/xamppfiles/etc/httpd.conf` Make sure `Include etc/extra/httpd-vhosts.conf` is uncommented.
+    - Edit `/etc/hosts` to add `127.0.0.1 gem.test`
+    - Edit `/Applications/XAMPP/etc/extra/httpd-vhosts.conf` to put the following lines
+
+    ```
+        NameVirtualHost *:80
+
+        <VirtualHost *:80>
+            ServerAdmin webmaster@dummy-host.example.com
+            DocumentRoot "/Applications/XAMPP/xamppfiles/htdocs"
+            ServerName localhost
+            ServerAlias www.localhost
+        </VirtualHost>
+
+        <VirtualHost *:80>
+            ServerAdmin webmaster@dummy-host2.example.com
+            DocumentRoot "/Applications/XAMPP/xamppfiles/htdocs/gem/public"
             ServerName gem.test
         </VirtualHost>
     ```
