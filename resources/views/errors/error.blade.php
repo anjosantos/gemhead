@@ -1,4 +1,4 @@
-@extends('layouts.login')
+@extends('layouts.noseo')
 
 @section('content')
 <div class="container">
