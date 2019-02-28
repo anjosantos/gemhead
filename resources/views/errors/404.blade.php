@@ -7,7 +7,7 @@
     		<img src="/images/empty.svg" class="img-fluid" width="400px">
     		<h1 class="mt-4">Error 404!</h1>
     		<p>Looks like you're lost! The you were looking for doesn't exist.</p>
-    		<a href="/" class="btn btn-primary">Back to Home</a>
+    		<a href="{{ route('home') }}" class="btn btn-primary">Back to Home</a>
 
     	</div>
     </div>

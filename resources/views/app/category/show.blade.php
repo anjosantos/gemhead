@@ -10,7 +10,7 @@
                 </div>
                 
                 <div class="col-sm-6 buttonTitle">
-                    <a class="btn btn-outline-md-default" href="{{ url()->previous() }}"><i class="material-icons">arrow_back</i> Back</a>
+                    <a class="btn btn-outline-md-default" href="{{ route('category.index') }}"><i class="material-icons">arrow_back</i> Back</a>
                     {!! Form::open(['action' => ['CategoriesController@destroy', $category->id], 'method' => 'POST', 'class' => 'pull-right']) !!}
                         {{Form::hidden('_method','DELETE')}}
                         <button type="submit" class="btn btn-outline-md-default"><i class="material-icons">delete</i> <span>Delete</span></button>

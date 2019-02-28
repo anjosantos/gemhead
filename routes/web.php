@@ -11,7 +11,7 @@
 |
 */
 
-Route::get('/', 'PagesController@getLanding');
+Route::get('/', 'PagesController@getLanding')->name('home');
 Route::get('/how-it-works', 'PagesController@getHowitworks')->name('howitworks.show');
 Route::get('/about', 'PagesController@getAbout')->name('about.show');
 Route::get('/terms', 'PagesController@getTerms')->name('terms.show');

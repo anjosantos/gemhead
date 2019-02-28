@@ -8,9 +8,9 @@
                 <div class="col-sm-6">
                     <h2>#{{$location->id}}</h2>
                 </div>
-                
+
                 <div class="col-sm-6 buttonTitle">
-                    <a class="btn btn-outline-md-default" href="{{ url()->previous() }}"><i class="material-icons">arrow_back</i> Back</a>
+                    <a class="btn btn-outline-md-default" href="{{ route('location.index') }}"><i class="material-icons">arrow_back</i> Back</a>
                     {!! Form::open(['action' => ['LocationsController@destroy', $location->id], 'method' => 'POST', 'class' => 'pull-right']) !!}
                         {{Form::hidden('_method','DELETE')}}
                         <button type="submit" class="btn btn-outline-md-default"><i class="material-icons">delete</i> <span>Delete</span></button>
@@ -21,7 +21,7 @@
                 </div>
             </div>
 
-            <div class="card card-nohover card-body">              
+            <div class="card card-nohover card-body">
                 {!! Form::open(['action' => ['LocationsController@update', $location->id], 'method' => 'POST']) !!}
                     <div class="form-group">
                         {{Form::label('country', 'Country', ['class' => 'col-form-label'])}}

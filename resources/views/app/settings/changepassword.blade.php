@@ -5,7 +5,7 @@
 <div class="container page-settings">
     <div class="row justify-content-center">
         <div class="col-sm-6">
-            <a class="btn btn-outline-primary mb-3" href="/settings">Back</a>
+            <a class="btn btn-outline-primary mb-3" href="{{ route('settings.index') }}">Back</a>
         </div>
     </div>
 
