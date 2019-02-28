@@ -83,16 +83,18 @@
                                 <tr>
                                 <th scope="col">#</th>
                                 <th scope="col">Name</th>
+                                <th scope="col">Description</th>
                                 <th scope="col">Action</th>
                                 </tr>
                             </thead>
-                            <tbody> 
+                            <tbody>
                             @foreach($notattributes as $notattribute)
                                 <tr>
                                     <td>
                                         <a href="{{ route('attribute.show', [ $notattribute->id ]) }}">{{$notattribute->id}}</a>
                                     </td>
                                     <td>{{$notattribute->name}}</td>
+                                    <td>{{$notattribute->description}}</td>
                                     <td><a href="{{ route('category.addattribute', [ 'cid' => $category->id, 'aid' => $notattribute->id ]) }}" class="btn btn-icon default">Add</a></td>
                                 </tr>
                             @endforeach
