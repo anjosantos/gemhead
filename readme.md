@@ -41,8 +41,11 @@ The following software needs to be installed on any dev machine:
 	- Execute the following command: `git clone git@gitlab.com:anjosantos92/gem.git`
     - Change Directory to Root Project Folder `cd xampp/htdocs/gem`
     - Execute to install Node.js modules: `npm install`
+    - Install Laravel through composer
     - Update hosts and httpd-vhosts.conf (Check under additional notes for instructions)
+    - Add your own `.env` file
     - Link storage folder to public folder by executing this command in the project root: `php artisan storage:link`
+    - Create your databse then run `php artisan migrate`
 	- Run Xammp: Apache, MySQL(Optional)
     - Check in browser if Application is working (gem.test)
 
@@ -60,7 +63,7 @@ The following software needs to be installed on any dev machine:
 
 ### Additional Notes:
 
-1. Configure hosts and httpd-vhosts.conf
+1. Configure hosts and httpd-vhosts.conf (Windows)
     - remember to edit by using Administrator mode with notepad/text editor
     - change `C:\Windows\System32\drivers\etc\hosts` (MAC: `sudo nano /etc/hosts`)
     - add line 
@@ -77,20 +80,42 @@ The following software needs to be installed on any dev machine:
         </VirtualHost>
     ```
 
-2. Creation of Laravel Controller/Models
+2. Configure hosts and httpd-vhosts.conf (Mac)
+    - Edit `/Applications/XAMPP/xamppfiles/etc/httpd.conf` Make sure `Include etc/extra/httpd-vhosts.conf` is uncommented.
+    - Edit `/etc/hosts` to add `127.0.0.1 gem.test`
+    - Edit `/Applications/XAMPP/etc/extra/httpd-vhosts.conf` to put the following lines
+
+    ```
+        NameVirtualHost *:80
+
+        <VirtualHost *:80>
+            ServerAdmin webmaster@dummy-host.example.com
+            DocumentRoot "/Applications/XAMPP/xamppfiles/htdocs"
+            ServerName localhost
+            ServerAlias www.localhost
+        </VirtualHost>
+
+        <VirtualHost *:80>
+            ServerAdmin webmaster@dummy-host2.example.com
+            DocumentRoot "/Applications/XAMPP/xamppfiles/htdocs/gem/public"
+            ServerName gem.test
+        </VirtualHost>
+    ```
+
+3. Creation of Laravel Controller/Models
     - execute `php artisan make:controller <Name>sController`
     - execute `php artisan make:model <Name> -m`
 
-3. Building of SASS(CSS) and VUE(JS) files for Laravel Project 
+4. Building of SASS(CSS) and VUE(JS) files for Laravel Project 
     - OPTION 1: After changing any files in `/resources/assets/js` or `/resources/assets/css`, you should build that in order to reflect the changes. To build execute: `npm run dev` in the root project folder(/xampp/htdocs/gem)
     - OPTION 2: If you wish automatic building when changing any SASS and VUE files, you should execute `npm run watch` instead in the rood project folder(/xampp/htdocs/gem)
 
-4. Running Email Jobs
+5. Running Email Jobs
     - run `php artisan queue:work` in project root
     - it will run jobs from the jobs database table
     - it should be ran by cronjob in production
 
-5. Updating a table in the database
+6. Updating a table in the database
     - Update the batch column of the chosen migration(table) in migration table. You should update it to the highest batch number among the rest.
     - Then run `php artisan migrate:rollback`
     - Update the migration file.

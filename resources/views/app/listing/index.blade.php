@@ -39,16 +39,16 @@
                                             <button onclick="location.href='/listing/{{$listing->id}}/edit';" class="btn-edit" data-toggle="tooltip" data-placement="bottom" title="Edit"><i class="material-icons">edit</i></button>
 
                                             @if($listing->status == Config::get('constants.activity_status.INACTIVE'))
-                                                {!! Form::open(['url' => '/listing/activate/'.$listing->id, 'method' => 'GET', 'id' => 'formActivateListing'.$listing->id]) !!}
+                                                {!! Form::open(['url' => route('listing.activate', [ $listing->id ]), 'method' => 'GET', 'id' => 'formActivateListing'.$listing->id]) !!}
                                                     <button type="button" class="btn-archive" data-toggle="modal" data-target="#modalActivateListing" onclick="document.getElementById('modalActivateListingForm').value = 'formActivateListing{{$listing->id}}'"><i class="material-icons" data-toggle="tooltip" data-placement="bottom" title="Activate">unarchive</i></button>
                                                 {!! Form::close() !!}
                                             @elseif($listing->status == Config::get('constants.activity_status.ACTIVE'))
-                                                {!! Form::open(['url' => '/listing/deactivate/'.$listing->id, 'method' => 'GET', 'id' => 'formDeactivateListing'.$listing->id]) !!}
+                                                {!! Form::open(['url' => route('listing.deactivate', [ $listing->id ]), 'method' => 'GET', 'id' => 'formDeactivateListing'.$listing->id]) !!}
                                                     <button type="button" class="btn-archive" data-toggle="modal" data-target="#modalDeactivateListing" onclick="document.getElementById('modalDeactivateListingForm').value = 'formDeactivateListing{{$listing->id}}'"><i class="material-icons" data-toggle="tooltip" data-placement="bottom" title="Deactivate">archive</i></button>
                                                 {!! Form::close() !!}
 
                                             @endif
-                                            {!! Form::open(['url' => '/listing/delete/'.$listing->id, 'method' => 'GET', 'id' => 'formDeleteListing'.$listing->id]) !!}
+                                            {!! Form::open(['url' => route('listing.delete', [ $listing->id ]), 'method' => 'GET', 'id' => 'formDeleteListing'.$listing->id]) !!}
                                                 <button type="button" class="btn-delete" data-toggle="modal" data-target="#modalDeleteListing" onclick="document.getElementById('modalDeleteListingForm').value = 'formDeleteListing{{$listing->id}}'"><i class="material-icons" data-toggle="tooltip" data-placement="bottom" title="Delete">delete</i></button>
                                             {!! Form::close() !!}
                                         </div>

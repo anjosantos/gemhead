@@ -38,7 +38,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        {!! Form::open(['url' => '/listing/activate/admin/'.$listing->id, 'method' => 'GET', 'id' => 'formActivateListing', 'class'=>'btns']) !!}
+                        {!! Form::open(['url' => route('listing.admin.activate', [ $listing->id ]), 'method' => 'GET', 'id' => 'formActivateListing', 'class'=>'btns']) !!}
                             <button type="submit" class="btn btn-primary no-boxshadow">Activate</button>
                         {!! Form::close() !!}
                     </div>
@@ -59,7 +59,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        {!! Form::open(['url' => '/listing/deactivate/admin/'.$listing->id, 'method' => 'GET', 'id' => 'formDeactivateListing', 'class'=>'btns']) !!}
+                        {!! Form::open(['url' => route('listing.admin.deactivate', [ $listing->id ]), 'method' => 'GET', 'id' => 'formDeactivateListing', 'class'=>'btns']) !!}
                             <button type="submit" class="btn btn-primary no-boxshadow">Deactivate</button>
                         {!! Form::close() !!}
                     </div>
@@ -80,7 +80,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        {!! Form::open(['url' => '/listing/delete/admin/'.$listing->id, 'method' => 'GET', 'id' => 'formDeleteListing', 'class'=>'btns']) !!}
+                        {!! Form::open(['url' => route('listing.admin.delete', [ $listing->id ]), 'method' => 'GET', 'id' => 'formDeleteListing', 'class'=>'btns']) !!}
                             <button type="submit" class="btn btn-primary no-boxshadow">Delete</button>
                         {!! Form::close() !!}
                     </div>
@@ -226,10 +226,10 @@
             <p>Please login to your account to view the contact details or create an account.</p>
         </div>
         <div class="modal-footer">
-            {!! Form::open(['url' => '/register', 'method' => 'GET', 'class'=>'btns']) !!}
+            {!! Form::open(['url' => route('register'), 'method' => 'GET', 'class'=>'btns']) !!}
                 <button type="submit" class="btn btn-outline-primary no-boxshadow">Create Account</button>
             {!! Form::close() !!}
-            {!! Form::open(['url' => '/login', 'method' => 'GET', 'class'=>'btns']) !!}
+            {!! Form::open(['url' => route('login'), 'method' => 'GET', 'class'=>'btns']) !!}
                 <button type="submit" class="btn btn-primary no-boxshadow">Login</button>
             {!! Form::close() !!}
         </div>

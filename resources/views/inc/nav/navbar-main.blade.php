@@ -7,17 +7,17 @@
     <div class="collapse navbar-collapse" id="navbarsExampleDefault">
         <ul class="navbar-nav ml-auto">
             <li class="nav-item">
-                <a href="/listing/create" class="btn btn-primary">Create New Gem</a>
+                <a href="{{ route('listing.create') }}" class="btn btn-primary">Create New Gem</a>
             </li>
             <li class="divider"></li>
             <li class="{{(strpos(Request::path(), 'listing') === 0 && strpos(Request::path(), 'listing/create') !== 0 && strpos(Request::path(), 'listing/all') !== 0) ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">            
-                <a class="nav-link" href="/listing/all" data-toggle="tooltip" data-placement="bottom" title="Search"><i class="material-icons">search</i> <span class="d-md-none" style="vertical-align: super;">Search</span></a>
+                <a class="nav-link" href="{{ route('listing.all') }}" data-toggle="tooltip" data-placement="bottom" title="Search"><i class="material-icons">search</i> <span class="d-md-none" style="vertical-align: super;">Search</span></a>
             </li>
             <li class="{{(strpos(Request::path(), 'listing') === 0 && strpos(Request::path(), 'listing/create') !== 0 && strpos(Request::path(), 'listing/all') !== 0) ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">            
-                <a class="nav-link" href="/listing" data-toggle="tooltip" data-placement="bottom" title="Wishlist"><i class="material-icons">star</i> <span class="d-md-none" style="vertical-align: super;">Wishlist</span></a>
+                <a class="nav-link" href="{{ route('listing.index') }}" data-toggle="tooltip" data-placement="bottom" title="Wishlist"><i class="material-icons">star</i> <span class="d-md-none" style="vertical-align: super;">Wishlist</span></a>
             </li>
             <li class="{{strpos(Request::path(), 'message') === 0 ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
-                <a class="nav-link" href="/message" data-toggle="tooltip" data-placement="bottom" title="Messages">
+                <a class="nav-link" href="{{ route('message.index') }}" data-toggle="tooltip" data-placement="bottom" title="Messages">
                     <i class="material-icons">forum</i> 
                     <span class="d-md-none" style="vertical-align: super;">Messages</span>
                     <div id="nav_msg_count_badge" class="badge badge-danger" style="{{ $messageCount > 0 ? '' : 'display:none' }}">
@@ -28,13 +28,13 @@
             </li>
         @if(Auth::user()->isadmin == 1)
             <li class="{{strpos(Request::path(), 'location') === 0 ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
-                <a class="nav-link" href="/location" data-toggle="tooltip" data-placement="bottom" title="Locations"><i class="material-icons">location_on</i>  <span class="d-md-none" style="vertical-align: super;">Locations</span></a>
+                <a class="nav-link" href="{{ route('location.index') }}" data-toggle="tooltip" data-placement="bottom" title="Locations"><i class="material-icons">location_on</i>  <span class="d-md-none" style="vertical-align: super;">Locations</span></a>
             </li>
             <li class="{{strpos(Request::path(), 'category') === 0 ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
-                <a class="nav-link" href="/category" data-toggle="tooltip" data-placement="bottom" title="Categories"><i class="material-icons">category</i>  <span class="d-md-none" style="vertical-align: super;">Categories</span></a>
+                <a class="nav-link" href="{{ route('category.index') }}" data-toggle="tooltip" data-placement="bottom" title="Categories"><i class="material-icons">category</i>  <span class="d-md-none" style="vertical-align: super;">Categories</span></a>
             </li>
             <li class="{{strpos(Request::path(), 'attribute') === 0 ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">
-                <a class="nav-link" href="/attribute" data-toggle="tooltip" data-placement="bottom" title="Attributes"><i class="material-icons">text_format</i>  <span class="d-md-none" style="vertical-align: super;">Attributes</span></a>
+                <a class="nav-link" href="{{ route('attribute.index') }}" data-toggle="tooltip" data-placement="bottom" title="Attributes"><i class="material-icons">text_format</i>  <span class="d-md-none" style="vertical-align: super;">Attributes</span></a>
             </li>
         @endif
             <li class="nav-item dropdown">
@@ -46,8 +46,8 @@
                     <strong>{{Auth::user()->name}}</strong>
                 </a>
                 <div class="dropdown-divider"></div>
-                <a class="dropdown-item" href="/settings">Settings</a>
-                <a class="dropdown-item" href="#" onclick="window.location = '/logout'">Logout</a>
+                <a class="dropdown-item" href="{{ route('settings.index') }}">Settings</a>
+                <a class="dropdown-item" href="#" onclick="window.location = '{{ route('logout') }}'">Logout</a>
                 </div>
             </li>
     </ul>

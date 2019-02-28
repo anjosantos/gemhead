@@ -64,8 +64,8 @@
                                     <td>{{$attribute->id}}</td>
                                     <td>{{$attribute->name}}</td>
                                     <td scope="col">
-                                        <a href="/attribute/{{$attribute->id}}">Edit</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;
-                                        <a href="/category/removeattribute/{{$category->id}}/{{$attribute->id}}" class="">Remove</a>
+                                        <a href="{{ route('attribute.show', [ $attribute->id ]) }}">Edit</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;
+                                        <a href="{{ route('category.removeattribute', [ 'cid' => $category->id, 'aid' => $attribute->id ]) }}" class="">Remove</a>
                                     </td>
                                 </tr>
                             @endforeach
@@ -90,10 +90,10 @@
                             @foreach($notattributes as $notattribute)
                                 <tr>
                                     <td>
-                                        <a href="/attribute/{{$notattribute->id}}">{{$notattribute->id}}</a>
+                                        <a href="{{ route('attribute.show', [ $notattribute->id ]) }}">{{$notattribute->id}}</a>
                                     </td>
                                     <td>{{$notattribute->name}}</td>
-                                    <td><a href="/category/addattribute/{{$category->id}}/{{$notattribute->id}}" class="btn btn-icon default">Add</a></td>
+                                    <td><a href="{{ route('category.addattribute', [ 'cid' => $category->id, 'aid' => $notattribute->id ]) }}" class="btn btn-icon default">Add</a></td>
                                 </tr>
                             @endforeach
                             </tbody>

@@ -7,10 +7,10 @@
 			</div>
 			<div class="col-sm-8 links">
 				<div class="links">
-					<a href="/how-it-works" class="nav-link">HOW IT WORKS</a>
-					<a href="/about" class="nav-link">ABOUT</a>
-					<a href="/terms" class="nav-link">TERMS</a>
-					<a href="/privacy-policy" class="nav-link">PRIVACY POLICY</a>
+					<a href="{{ route('howitworks.show') }}" class="nav-link">HOW IT WORKS</a>
+					<a href="{{ route('about.show') }}" class="nav-link">ABOUT</a>
+					<a href="{{ route('terms.show') }}" class="nav-link">TERMS</a>
+					<a href="{{ route('privacy.show') }}" class="nav-link">PRIVACY POLICY</a>
 				</div>
 				<div class="social-media">
 					<a href="https://facebook.com/gemheadapp/" target="_blank"><i class="fab fa-facebook-f"></i></a>

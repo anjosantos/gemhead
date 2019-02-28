@@ -12,10 +12,10 @@
 */
 
 Route::get('/', 'PagesController@getLanding');
-Route::get('/how-it-works', 'PagesController@getHowitworks');
-Route::get('/about', 'PagesController@getAbout');
-Route::get('/terms', 'PagesController@getTerms');
-Route::get('/privacy-policy', 'PagesController@getDataprivacy');
+Route::get('/how-it-works', 'PagesController@getHowitworks')->name('howitworks.show');
+Route::get('/about', 'PagesController@getAbout')->name('about.show');
+Route::get('/terms', 'PagesController@getTerms')->name('terms.show');
+Route::get('/privacy-policy', 'PagesController@getDataprivacy')->name('privacy.show');
 Route::get('/listing/all', 'ListingsController@getAll')->name('listing.all');
 Route::get('/listing/category/{cid}', 'ListingsController@getAllCategory')->name('listing.category');
 Route::get('/login', 'PagesController@getLogin');
@@ -25,14 +25,14 @@ Route::get('/testauth', 'PagesController@getTestAuth');
 Route::post('/testauth', 'PagesController@authenticateTestAuth')->name('testauth');
 Route::get('/random', 'PagesController@getRandom');
 
-Route::post('/register/submit', 'UsersController@create');
+Route::post('/register/submit', 'UsersController@create')->name('register.submit');
 Route::get('/verifyemail/{token}', 'Auth\RegisterController@verify');
 Route::get('/updateemail/{token}', 'Auth\RegisterController@updateemail');
 
 Route::resource('location', 'LocationsController');
 Route::resource('category', 'CategoriesController');
-Route::get('/category/addattribute/{cid}/{aid}','CategoriesController@addAttribute');
-Route::get('/category/removeattribute/{cid}/{aid}','CategoriesController@removeAttribute');
+Route::get('/category/addattribute/{cid}/{aid}','CategoriesController@addAttribute')->name('category.addattribute');
+Route::get('/category/removeattribute/{cid}/{aid}','CategoriesController@removeAttribute')->name('category.removeattribute');
 Route::resource('attribute', 'AttributesController');
 Route::resource('attributevalue', 'AttributeValuesController');
 Route::resource('listing', 'ListingsController');
@@ -40,13 +40,13 @@ Route::get('/listing/{country}/getprovincescities','ListingsController@getProvin
 Route::post('/listing/{country}/getprovinces','ListingsController@getProvinces');
 Route::post('/listing/{country}/{province}/getcities','ListingsController@getCities');
 Route::post('/listing/getcategories/{category}','ListingsController@getCategories');
-Route::get('/listing/{lid}/edit/removeimage','ListingsController@removeImage');
-Route::get('/listing/activate/{lid}','ListingsController@activate');
-Route::get('/listing/deactivate/{lid}','ListingsController@deactivate');
-Route::get('/listing/delete/{lid}','ListingsController@delete');
-Route::get('/listing/activate/admin/{lid}','ListingsController@activateAdmin');
-Route::get('/listing/deactivate/admin/{lid}','ListingsController@deactivateAdmin');
-Route::get('/listing/delete/admin/{lid}','ListingsController@deleteAdmin');
+Route::get('/listing/{lid}/edit/removeimage','ListingsController@removeImage')->name('listing.removeimage');
+Route::get('/listing/activate/{lid}','ListingsController@activate')->name('listing.activate');
+Route::get('/listing/deactivate/{lid}','ListingsController@deactivate')->name('listing.deactivate');
+Route::get('/listing/delete/{lid}','ListingsController@delete')->name('listing.delete');
+Route::get('/listing/activate/admin/{lid}','ListingsController@activateAdmin')->name('listing.admin.activate');
+Route::get('/listing/deactivate/admin/{lid}','ListingsController@deactivateAdmin')->name('listing.admin.deactivate');
+Route::get('/listing/delete/admin/{lid}','ListingsController@deleteAdmin')->name('listing.admin.delete');
 
 Route::resource('message', 'MessagesController');
 Route::get('/message/sendmessage/{rid}/{lid}','MessagesController@sendMessage');
@@ -61,12 +61,12 @@ Route::get('/message/getmessagesguest/{uid}','MessagesController@getMessagesGues
 Route::resource('/users', 'UsersController');
 Route::post('/users/updateemail/{user}','UsersController@updateEmail');
 Route::get('/gemhead/{uid}','UsersController@getGemhead')->name('user.show');
-Route::get('/settings/changepassword', 'SettingsController@getChangePassword');
+Route::get('/settings/changepassword', 'SettingsController@getChangePassword')->name('settings.changepassword');
 Route::post('/settings/changepassword/submit','SettingsController@updatePassword');
 Route::resource('settings', 'SettingsController');
 
 Route::post('/login/checklogin', 'LoginController@checkLogin');
-Route::get('/login/successlogin', 'LoginController@successLogin');
+Route::get('/login/successlogin', 'LoginController@successLogin')->name('login.success');
 Route::get('/logout', 'LoginController@logout');
 
 

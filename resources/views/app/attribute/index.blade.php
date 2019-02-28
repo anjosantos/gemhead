@@ -5,7 +5,7 @@
     <div class="row justify-content-center">
         <div class="col-md-6">
             <h2>Attributes</h2>
-            <hr>  
+            <hr>
 
             @if(count($attributes) > 0)
                 <table class="table">
@@ -13,16 +13,18 @@
                         <tr>
                         <th scope="col">#</th>
                         <th scope="col">Name</th>
+                        <th scope="col">Description</th>
                         <th scope="col">Type</th>
                         <th scope="col">Actions</th>
                         </tr>
                     </thead>
-                    <tbody> 
+                    <tbody>
                     @foreach($attributes as $attribute)
                         <tr>
                         <td>{{$attribute->id}}</td>
                         <td>{{$attribute->name}}</td>
-                        
+                        <td>{{$attribute->description}}</td>
+
                             @if($attribute->type == Config::get('constants.attribute_types.NUMERIC'))
                                 <td>Numeric</td>
                             @elseif($attribute->type == Config::get('constants.attribute_types.TEXT'))    
@@ -30,7 +32,7 @@
                             @else
                                 <td>Options</td>
                             @endif
-                        
+
                         <td>
                             <button onclick="location.href='{{ route('attribute.show', [ $attribute->id ]) }}';" class="btn btn-icon default" data-toggle="tooltip" data-placement="bottom" title="Edit"><i class="material-icons">edit</i></button>
                             {!! Form::open(['action' => ['AttributesController@destroy', $attribute->id], 'method' => 'POST']) !!}
@@ -57,6 +59,10 @@
                         <div class="form-group">
                             {{Form::label('name', 'Attribute Name', ['class' => 'col-form-label'])}}
                             {{Form::text('name', '', ['class' => 'form-control', 'placeholder' => 'Enter Attribute Name'])}}
+                        </div>
+                        <div class="form-group">
+                            {{Form::label('description', 'Attribute Description', ['class' => 'col-form-label'])}}
+                            {{Form::text('description', '', ['class' => 'form-control', 'placeholder' => 'Enter Attribute Description'])}}
                         </div>
                         <div class="form-group">
                             {{Form::label('type', 'Type', ['class' => 'col-form-label'])}}

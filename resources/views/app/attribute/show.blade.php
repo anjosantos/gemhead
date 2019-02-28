@@ -8,7 +8,7 @@
                 <div class="col-sm-6">
                     <h2>{{$attribute->name}}</h2>
                 </div>
-                
+
                 <div class="col-sm-6 buttonTitle">
                     <a class="btn btn-outline-md-default" href="{{ url()->previous() }}"><i class="material-icons">arrow_back</i> Back</a>
                     {!! Form::open(['action' => ['AttributesController@destroy', $attribute->id], 'method' => 'POST', 'class' => 'pull-right']) !!}
@@ -28,6 +28,11 @@
                             <div class="form-group">
                                 {{Form::label('name', 'Attribute Name', ['class' => 'col-form-label'])}}
                                 {{Form::text('name', $attribute->name, ['class' => 'form-control'])}}
+                                {{Form::hidden('_method','PUT')}}
+                            </div>
+                            <div class="form-group">
+                                {{Form::label('description', 'Attribute Description', ['class' => 'col-form-label'])}}
+                                {{Form::text('description', $attribute->description, ['class' => 'form-control'])}}
                                 {{Form::hidden('_method','PUT')}}
                             </div>
                             <div class="form-group">
@@ -88,9 +93,9 @@
                                     </div>
                                 {!! Form::close() !!}
                             </div>
-                            
+
                         </div>
-                        
+
                     </div>
                 </div>
             @endif
@@ -100,7 +105,7 @@
 
 
 
-    
+
 
 
 @endsection

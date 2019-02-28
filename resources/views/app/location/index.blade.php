@@ -25,7 +25,7 @@
                                 <p>{{$location->province}}, {{$location->country}}</p>
                             </td>
                             <td>
-                                <button onclick="location.href='/location/{{$location->id}}';" class="btn btn-icon default" data-toggle="tooltip" data-placement="bottom" title="Edit"><i class="material-icons">edit</i></button>
+                                <button onclick="location.href='{{ route('location.show', [ $location->id ]) }}';" class="btn btn-icon default" data-toggle="tooltip" data-placement="bottom" title="Edit"><i class="material-icons">edit</i></button>
                                 {!! Form::open(['action' => ['LocationsController@destroy', $location->id], 'method' => 'POST']) !!}
                                     {{Form::hidden('_method','DELETE')}}
                                     <button type="submit" class="btn btn-icon danger""><i class="material-icons" data-toggle="tooltip" data-placement="bottom" title="Delete">delete_forever</i></button>
