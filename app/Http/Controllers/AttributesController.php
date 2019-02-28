@@ -67,6 +67,7 @@ class AttributesController extends Controller
         //Create new Attribute
         $attribute = new Attribute;
         $attribute->name = $request->input('name');
+        $attribute->description = $request->input('description');
         $attribute->type = $request->input('type');
         $attribute->save();
 
@@ -134,6 +135,7 @@ class AttributesController extends Controller
         $attribute = Attribute::find($id);
         $attribute_old = clone $attribute;
         $attribute->name = $request->input('name');
+        $attribute->description = $request->input('description');
         $attribute->type = $request->input('type');
         $attribute->save();
 
@@ -146,11 +148,11 @@ class AttributesController extends Controller
         $log->save();
 
         return redirect('/attribute/'.$id)
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
-            ->with('success','Attribute Created');
+            ->with('success','Attribute Updated');
     }
 
     /**
@@ -163,7 +165,7 @@ class AttributesController extends Controller
     {
         $this->checkIfAdmin();
         $attribute = Attribute::find($id);
-        
+
         //Logs
         $log = new Log;
         $log->user_id = Auth::user()->id;
@@ -171,7 +173,7 @@ class AttributesController extends Controller
         $log->action = Config::get('constants.action.DELETE');
         $log->description = 'Delete Attribute - '.$attribute;
         $log->save();
-        
+
         $attribute->delete();
 
         return redirect('/attribute')
