@@ -657,11 +657,10 @@ class ListingsController extends Controller
                 <h6>'.$attribute->name.'</h6>';
                 if($attribute->type == 0){
                     $attributeshtml = $attributeshtml . '<p class="card-text">'.$attributelisting->choice.'</p>';
-                    
                     $attributeshtml = $attributeshtml . '</select>';
-                
+
                 }else{
-                    $attributeshtml = $attributeshtml . '<p class="card-text">'.$attributelisting->choice.'</p>';               
+                    $attributeshtml = $attributeshtml . '<p class="card-text">'.$attributelisting->choice.'</p>';
                 }
                 $attributeshtml = $attributeshtml . '</div>';
             }
@@ -684,22 +683,35 @@ class ListingsController extends Controller
         $log->description = 'Viewed Listing - '.$listing;
         $log->save();
 
-        if(($listing->status != Config::get('constants.activity_status.ACTIVE')) 
+        if(($listing->status != Config::get('constants.activity_status.ACTIVE'))
         && ((isset(Auth::user()->email) && Auth::user()->id != $listing->user_id && Auth::user()->isadmin == 0) || (!isset(Auth::user()->email)))  ){
             return redirect('/error');
         }else{
+            $title = "Looking for ".$listing->title." | gemhead.app";
+            if ($listing->description == "None") {
+                $description = "Gemhead is a listing platform where people can post what they\'re looking for. We give sellers the opportunity to speak to these interested buyers, hoping to have a win-win situation for both parties.";
+            } else {
+                $description = "Gemhead is a listing platform where people can post what they\'re looking for. A gemhead is looking for ".$listing->title." - ".$listing->description;
+            }
+            $seoprimary = Config::get('constants.seo.DEFAULT.PRIMARY');
+            $seoprimary['TITLE'] = $title;
+            $seoprimary['DESCRIPTION'] = $description;
+            $seoopengraph = Config::get('constants.seo.DEFAULT.OG');
+            $seoopengraph['TITLE'] = $title;
+            $seoopengraph['DESCRIPTION'] = $description;
+            $seotwitter = Config::get('constants.seo.DEFAULT.TWITTER');
+            $seotwitter['TITLE'] = $title;
+            $seotwitter['DESCRIPTION'] = $description;
             return view('app.listing.show')
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
-            ->with('messageCount', $this->getNumberUnreadMessages())
-            ->with('listing', $listing)
-            ->with('categories', $categories)
-            ->with('attributeshtml', $attributeshtml)
-            ->with('locations', $locations);
+                ->with('seoprimary', $seoprimary)
+                ->with('seoopengraph', $seoopengraph)
+                ->with('seotwitter', $seotwitter)
+                ->with('messageCount', $this->getNumberUnreadMessages())
+                ->with('listing', $listing)
+                ->with('categories', $categories)
+                ->with('attributeshtml', $attributeshtml)
+                ->with('locations', $locations);
         }
-
-        
     }
 
     /**
