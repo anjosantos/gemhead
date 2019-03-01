@@ -86,7 +86,7 @@ class ListingsController extends Controller
                 if(request()->has('category') && request('category') != ''){
                     $templisting = $templisting->where('category_id', request('category'));
                 }
-        
+
                 if(request()->has('location') && request('location') != ''){
                     // $listings = $listings->where('location_id', request('location'));
                     $locationValue = request('location');
@@ -97,7 +97,7 @@ class ListingsController extends Controller
                     })->pluck('id');
                     $listings = $listings->whereIn('user_id', $user_ids);
                 }
-                
+
                 $conditionvalue_rqt = [0];
                 if(request()->has('condition') && request('condition') != ''){
                     $conditionValue = request('condition');
@@ -128,7 +128,7 @@ class ListingsController extends Controller
             if(request()->has('category') && request('category') != ''){
                 $listings = $listings->where('category_id', request('category'));
             }
-    
+
             if(request()->has('location') && request('location') != ''){
                 // $listings = $listings->where('location_id', request('location'));
                 $locationValue = request('location');
@@ -140,7 +140,7 @@ class ListingsController extends Controller
                 $listings = $listings->whereIn('user_id', $user_ids);
 
             }
-            
+
             $conditionvalue_rqt = [0];
             if(request()->has('condition') && request('condition') != ''){
                 $conditionValue = request('condition');
@@ -159,12 +159,12 @@ class ListingsController extends Controller
         if(request()->has('location') && request('location') != ''){
             $parameters['location'] = request('location');
         }
-        
+
         if(request()->has('condition') && request('condition') != ''){
             $parameters['condition'] = request('condition');
         }
-        
-        
+
+
         $sortvalue_rqt = "latest_desc";
         if(request()->has('sort') && request('sort') != ''){
             $parameters['sort'] = request('sort');
@@ -176,7 +176,7 @@ class ListingsController extends Controller
         }else{
             $listings = $listings->orderBy('created_at', 'desc');
         }
-        
+
         $page = 1;
         if(request()->has('page') && request('page') != ''){
             $page = request('page');
@@ -194,7 +194,6 @@ class ListingsController extends Controller
         $log->description = 'Search All - '.json_encode($parameters);
         $log->save();
 
-        
         $paginator = new UnionPaginator();
         $response = $paginator
         ->setQuery($listings)
@@ -207,21 +206,28 @@ class ListingsController extends Controller
         //     $response
         // );
 
+        $title = "Search for what people are looking for | gemhead.app";
+        $seoprimary = Config::get('constants.seo.ALLGEMS.PRIMARY');
+        $seoprimary['TITLE'] = $title;
+        $seoopengraph = Config::get('constants.seo.ALLGEMS.OG');
+        $seoopengraph['TITLE'] = $title;
+        $seotwitter = Config::get('constants.seo.ALLGEMS.TWITTER');
+        $seotwitter['TITLE'] = $title;
+
         return view('app.listing.all')
-        ->with('seoprimary', Config::get('constants.seo.ALLGEMS.PRIMARY'))  
-        ->with('seoopengraph', Config::get('constants.seo.ALLGEMS.OG'))  
-        ->with('seotwitter', Config::get('constants.seo.ALLGEMS.TWITTER'))  
-        ->with('messageCount', $this->getNumberUnreadMessages())
-        ->with('locations', $locations)
-        ->with('alllocationsHtml', $alllocationsHtml)
-        ->with('categories', $categories)
-        ->with('listings', $listings)
-        // ->with('count', $count)
-        ->with('conditions', $conditions)
-        ->with('mobilesort', $mobilesort)
-        ->with('sortvalue_rqt', $sortvalue_rqt)
-        ->with('conditionvalue_rqt', $conditionvalue_rqt)
-        ->with('response', $response);
+            ->with('seoprimary', $seoprimary)
+            ->with('seoopengraph', $seoopengraph)
+            ->with('seotwitter', $seotwitter)
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('locations', $locations)
+            ->with('alllocationsHtml', $alllocationsHtml)
+            ->with('categories', $categories)
+            ->with('listings', $listings)
+            ->with('conditions', $conditions)
+            ->with('mobilesort', $mobilesort)
+            ->with('sortvalue_rqt', $sortvalue_rqt)
+            ->with('conditionvalue_rqt', $conditionvalue_rqt)
+            ->with('response', $response);
     }
 /**
      * Display all listings.
@@ -256,22 +262,22 @@ class ListingsController extends Controller
             ->with('locations', $alllocations)
             ->render();
         $descOrAsc = '';
-        
+
         $page = Input::get('page', 1);
 		$paginate = 9;
-        
+
         $listings = new Listing;
         $mobilesort = true;
         $conditions = Config::get('constants.conditions');
-        
+
         $requests = [
             'location' => request('location'),
             'category' => request('category'),
             'sort' => request('sort'),
             'q' => request('q')
         ];
-        
-        
+
+
         $listings = $listings->where([
             ['status', '=',Config::get('constants.activity_status.ACTIVE')],
             ['category_id', '=',$cid]
@@ -307,7 +313,7 @@ class ListingsController extends Controller
                         }
                     }
                 }
-        
+
                 if(request()->has('location') && request('location') != ''){
                     // $listings = $listings->where('location_id', request('location'));
                     $locationValue = request('location');
@@ -318,9 +324,8 @@ class ListingsController extends Controller
                     })->pluck('id');
                     $listings = $listings->whereIn('user_id', $user_ids);
                 }
-        
-        
-                
+
+
                 $conditionvalue_rqt = [0];
                 if(request()->has('condition') && request('condition') != ''){
                     $conditionValue = request('condition');
@@ -374,7 +379,7 @@ class ListingsController extends Controller
                     }
                 }
             }
-    
+
             if(request()->has('location') && request('location') != ''){
                 // $listings = $listings->where('location_id', request('location'));
                 $locationValue = request('location');
@@ -385,9 +390,7 @@ class ListingsController extends Controller
                 })->pluck('id');
                 $listings = $listings->whereIn('user_id', $user_ids);
             }
-    
-    
-            
+
             $conditionvalue_rqt = [0];
             if(request()->has('condition') && request('condition') != ''){
                 $conditionValue = request('condition');
@@ -406,12 +409,11 @@ class ListingsController extends Controller
         if(request()->has('location') && request('location') != ''){
             $parameters['location'] = request('location');
         }
-        
+
         if(request()->has('condition') && request('condition') != ''){
             $parameters['condition'] = request('condition');
         }
-            
-        
+
         $sortvalue_rqt = "latest_desc";
         if(request()->has('sort') && request('sort') != ''){
             $parameters['sort'] = request('sort');
@@ -423,11 +425,11 @@ class ListingsController extends Controller
         }else{
             $listings = $listings->orderBy('created_at', 'desc');
         }
-        
+
         $page = 1;
         if(request()->has('page') && request('page') != ''){
             $page = request('page');
-        }        
+        }
 
         //Logs
         $log = new Log;
@@ -449,27 +451,34 @@ class ListingsController extends Controller
         ->getPaginate();
         $response["pagination"] = $paginator->links(); // html paginator
         $response["pagination_json"] = $paginator->linksJson(); // Json paginator
-        
+
         // $count = $listings->count();
         // $listings = $listings->paginate(9)->appends($requests);
 
+        $title = "Search for what people are looking for | gemhead.app";
+        $seoprimary = Config::get('constants.seo.ALLGEMS.PRIMARY');
+        $seoprimary['TITLE'] = $title;
+        $seoopengraph = Config::get('constants.seo.ALLGEMS.OG');
+        $seoopengraph['TITLE'] = $title;
+        $seotwitter = Config::get('constants.seo.ALLGEMS.TWITTER');
+        $seotwitter['TITLE'] = $title;
+
         return view('app.listing.all')
-        ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-        ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-        ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
-        ->with('messageCount', $this->getNumberUnreadMessages())
-        ->with('cid', $cid)
-        ->with('categories', $categories)
-        ->with('category', $category)
-        ->with('alllocationsHtml', $alllocationsHtml)
-        ->with('listings', $listings)
-        // ->with('count', $count)
-        ->with('conditions', $conditions)
-        ->with('mobilesort', $mobilesort)
-        ->with('sortvalue_rqt', $sortvalue_rqt)
-        ->with('attributesvalue_rqt', $attributesvalue_rqt)
-        ->with('conditionvalue_rqt', $conditionvalue_rqt)
-        ->with('response', $response);
+            ->with('seoprimary', $seoprimary)
+            ->with('seoopengraph', $seoopengraph)
+            ->with('seotwitter', $seotwitter)
+            ->with('messageCount', $this->getNumberUnreadMessages())
+            ->with('cid', $cid)
+            ->with('categories', $categories)
+            ->with('category', $category)
+            ->with('alllocationsHtml', $alllocationsHtml)
+            ->with('listings', $listings)
+            ->with('conditions', $conditions)
+            ->with('mobilesort', $mobilesort)
+            ->with('sortvalue_rqt', $sortvalue_rqt)
+            ->with('attributesvalue_rqt', $attributesvalue_rqt)
+            ->with('conditionvalue_rqt', $conditionvalue_rqt)
+            ->with('response', $response);
     }
 
     /**
@@ -494,7 +503,7 @@ class ListingsController extends Controller
         $modalActivate["primaryBtn"] = "Activate";
         $modalActivate["closeBtn"] = "Cancel";
         array_push($modals, $modalActivate);
-        
+
         $modalDeactivate["id"] = "modalDeactivateListing";
         $modalDeactivate["form"] = "modalDeactivateListingForm";
         $modalDeactivate["primaryBtnId"] = "modalDeactivateListingBtn";
@@ -514,9 +523,9 @@ class ListingsController extends Controller
         array_push($modals, $modalDelete);
 
         return view('app.listing.index')
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('listings', $listings)
             ->with('modals', $modals);
@@ -550,7 +559,7 @@ class ListingsController extends Controller
         $budgetNumeric["body"] = "Budget should be numeric!";
         $budgetNumeric["primaryBtn"] = "Ok";
         array_push($alerts, $budgetNumeric);
-        
+
         $cityRequired["id"] = "alertCityRequired";
         $cityRequired["title"] = "Alert";
         $cityRequired["body"] = "City (Preferred Meetups) field is required!";
@@ -558,9 +567,9 @@ class ListingsController extends Controller
         array_push($alerts, $cityRequired);
 
         return view('app.listing.create')
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('default', $default)
             ->with('categories', $categories)
@@ -579,7 +588,7 @@ class ListingsController extends Controller
      */
     public function store(Request $request)
     {
-        
+
         $rules = [
             'title' => 'required',
             'category' => 'required',
@@ -615,10 +624,10 @@ class ListingsController extends Controller
         $log->save();
 
         return redirect('/listing/'.$listing->id.'/edit')
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
-            ->with('messageCount', $this->getNumberUnreadMessages())    
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
+            ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Listing Created Successfully! Let sellers find you faster by adding more details below! ;)')
             ->with('rules',$rules);
     }
@@ -633,7 +642,7 @@ class ListingsController extends Controller
     {
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($id);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');   
+            return redirect('/listing')->with('error','No Listing Found.');
         }
 
 
@@ -724,13 +733,13 @@ class ListingsController extends Controller
     {
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($id);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');   
+            return redirect('/listing')->with('error','No Listing Found.');
         }
         $categories = Category::orderBy('subname', 'ASC')->get();
-        $province = ""; 
+        $province = "";
         $isProvEnd = false;
         $selected = '';
-        
+
         $category = Category::find($listing->category_id);
         $attributes = $category->attributes;
         /*$citieshtml = '<option selected="selected" value="">Pick a City...</option>';*/
@@ -750,28 +759,28 @@ class ListingsController extends Controller
                 if($attributelisting == ""){
                     $attributeshtml = $attributeshtml . 'selected="selected" ';
                 }
-                $attributeshtml = $attributeshtml .'>Select Option</option>';     
+                $attributeshtml = $attributeshtml .'>Select Option</option>';
 
                 foreach ($values as $value) {
-                    
+
                     if($attributelisting != ""){
                         if($attributelisting->choice == $value->value){
                             $attributeshtml = $attributeshtml . '<option value="'.$value->value.'" ';
                             $attributeshtml = $attributeshtml . 'selected="selected" ';
-                            $attributeshtml = $attributeshtml .'>'.$value->value.'</option>';       
+                            $attributeshtml = $attributeshtml .'>'.$value->value.'</option>';
                         }else{
                             $attributeshtml = $attributeshtml . '<option value="'.$value->value.'" ';
-                            $attributeshtml = $attributeshtml .'>'.$value->value.'</option>'; 
+                            $attributeshtml = $attributeshtml .'>'.$value->value.'</option>';
                         }
                     }else{
                         $attributeshtml = $attributeshtml . '<option value="'.$value->value.'" ';
-                        $attributeshtml = $attributeshtml .'>'.$value->value.'</option>'; 
+                        $attributeshtml = $attributeshtml .'>'.$value->value.'</option>';
                     }
-                    
-                    
+
+
                 }
                 $attributeshtml = $attributeshtml . '</select>';
-            
+
             }else{
                 $attributelisting = AttributeListing::where([
                     ['attribute_id', '=', $attribute->id],
@@ -787,7 +796,7 @@ class ListingsController extends Controller
         }
 
         $conditions = Config::get('constants.conditions');
-        
+
         $modals = [];
 
         $modalActivate["id"] = "modalActivateListing";
@@ -798,7 +807,7 @@ class ListingsController extends Controller
         $modalActivate["primaryBtn"] = "Activate";
         $modalActivate["closeBtn"] = "Cancel";
         array_push($modals, $modalActivate);
-        
+
         $modalDeactivate["id"] = "modalDeactivateListing";
         $modalDeactivate["form"] = "modalDeactivateListingForm";
         $modalDeactivate["primaryBtnId"] = "modalDeactivateListingBtn";
@@ -816,16 +825,16 @@ class ListingsController extends Controller
         $modalDelete["primaryBtn"] = "Delete";
         $modalDelete["closeBtn"] = "Cancel";
         array_push($modals, $modalDelete);
-        
-        
+
+
         if(auth()->user()->id !==$listing->user_id){
             return redirect('/listing')->with('error','Unauthorized Page');
         }
 
         return view('app.listing.edit')
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('listing', $listing)
             ->with('categories', $categories)
@@ -858,12 +867,12 @@ class ListingsController extends Controller
                 if($request->input($newAttName) != null){
                     if($attribute->type == Config::get('constants.attribute_types.NUMERIC')){
                         $rules[$newAttName] = ['numeric'];
-                        
+
                     }else if($attribute->type == Config::get('constants.attribute_types.TEXT')){
                         $rules[$newAttName] = ['alpha_num'];
                     }
                 }
-            } 
+            }
         }
         $this->validate($request, $rules);
 
@@ -872,7 +881,7 @@ class ListingsController extends Controller
         //     ['city', '=', $request->input('city')]
         //     ])->first();
         $location = Location::find($request->input('city'));
-        
+
         //Handle File Upload
         if($request->hasFile('image')){
             //Get FileName
@@ -881,7 +890,7 @@ class ListingsController extends Controller
             $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
             //Get just ext
             $extension = $request->file('image')->getClientOriginalExtension();
-            
+
             $fileNameToStore = 'gem_'.$filename.'_'.time().'.'.$extension;
             //File Upload
             $path = $request->file('image')->storeAs('public/images',$fileNameToStore);
@@ -891,7 +900,7 @@ class ListingsController extends Controller
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($id);
         $listing_old = clone $listing;
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');   
+            return redirect('/listing')->with('error','No Listing Found.');
         }
         $listing->user_id = Auth::user()->id;
         $listing->category_id = $request->input('category');
@@ -907,7 +916,7 @@ class ListingsController extends Controller
             $listing->image = $fileNameToStore;
         }
         $listing->save();
-        
+
 
         //Update new Attribute Listing
         $attributelistings = AttributeListing::where([
@@ -924,9 +933,9 @@ class ListingsController extends Controller
                 $attributelisting->choice = $request->input(strtolower(str_replace(' ', '_', $attribute->name)));
                 $attributelisting->save();
             }
-            
-            
-        }  
+
+
+        }
 
         //Logs
         $log = new Log;
@@ -941,9 +950,9 @@ class ListingsController extends Controller
         $log->save();
 
         return redirect('/listing/'.$id)
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Listing Updated');
     }
@@ -975,9 +984,9 @@ class ListingsController extends Controller
         }
 
         return redirect('/listing')
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success','Listing Deleted');
     }
@@ -1050,16 +1059,16 @@ class ListingsController extends Controller
         $listing->image = Config::get('constants.placeholder.NOIMAGE.'.$randnumber);
         $listing->save();
 
-        return redirect('/listing/'.$lid.'/edit')->with('success','Image Deleted');   
+        return redirect('/listing/'.$lid.'/edit')->with('success','Image Deleted');
     }
     public function activate(){
         $lid = Route::input('lid');
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');   
+            return redirect('/listing')->with('error','No Listing Found.');
         }
         if(Auth::id() != $listing->user_id){
-            return redirect('/listing')->with('error','Unauthorized Page');   
+            return redirect('/listing')->with('error','Unauthorized Page');
         }
         $listing->status = Config::get('constants.activity_status.ACTIVE');
         $listing->save();
@@ -1073,20 +1082,20 @@ class ListingsController extends Controller
         $log->save();
 
         return redirect('/listing')
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
-            ->with('success','Listing Activated');     
+            ->with('success','Listing Activated');
     }
     public function deactivate(){
         $lid = Route::input('lid');
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');   
+            return redirect('/listing')->with('error','No Listing Found.');
         }
         if(Auth::id() != $listing->user_id){
-            return redirect('/listing')->with('error','Unauthorized Page');   
+            return redirect('/listing')->with('error','Unauthorized Page');
         }
         $listing->status = Config::get('constants.activity_status.INACTIVE');
         $listing->save();
@@ -1100,20 +1109,20 @@ class ListingsController extends Controller
         $log->save();
 
         return redirect('/listing')
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
-            ->with('success','Listing Deactivated');   
+            ->with('success','Listing Deactivated');
     }
     public function delete(){
         $lid = Route::input('lid');
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');   
+            return redirect('/listing')->with('error','No Listing Found.');
         }
         if(Auth::id() != $listing->user_id){
-            return redirect('/listing')->with('error','Unauthorized Page');   
+            return redirect('/listing')->with('error','Unauthorized Page');
         }
         $listing->status = Config::get('constants.activity_status.DELETED');
         $listing->save();
@@ -1127,20 +1136,20 @@ class ListingsController extends Controller
         $log->save();
 
         return redirect('/listing')
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
-            ->with('success','Listing Deleted');   
+            ->with('success','Listing Deleted');
     }
     public function activateAdmin(){
         $lid = Route::input('lid');
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');   
+            return redirect('/listing')->with('error','No Listing Found.');
         }
         if(Auth::user()->isadmin == 0){
-            return redirect('/listing')->with('error','Unauthorized Page');   
+            return redirect('/listing')->with('error','Unauthorized Page');
         }
         $listing->status = Config::get('constants.activity_status.ACTIVE');
         $listing->save();
@@ -1154,20 +1163,20 @@ class ListingsController extends Controller
         $log->save();
 
         return redirect('/listing/'.$lid)
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
-            ->with('success','Listing Activated');     
+            ->with('success','Listing Activated');
     }
     public function deactivateAdmin(){
         $lid = Route::input('lid');
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');   
+            return redirect('/listing')->with('error','No Listing Found.');
         }
         if(Auth::user()->isadmin == 0){
-            return redirect('/listing')->with('error','Unauthorized Page');   
+            return redirect('/listing')->with('error','Unauthorized Page');
         }
         $listing->status = Config::get('constants.activity_status.INACTIVE');
         $listing->save();
@@ -1181,20 +1190,20 @@ class ListingsController extends Controller
         $log->save();
 
         return redirect('/listing/'.$lid)
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
-            ->with('success','Listing Deactivated');   
+            ->with('success','Listing Deactivated');
     }
     public function deleteAdmin(){
         $lid = Route::input('lid');
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');   
+            return redirect('/listing')->with('error','No Listing Found.');
         }
         if(Auth::user()->isadmin == 0){
-            return redirect('/listing')->with('error','Unauthorized Page');   
+            return redirect('/listing')->with('error','Unauthorized Page');
         }
         $listing->status = Config::get('constants.activity_status.DELETED');
         $listing->save();
@@ -1208,10 +1217,10 @@ class ListingsController extends Controller
         $log->save();
 
         return redirect('/listing/'.$lid)
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
-            ->with('success','Listing Deleted');   
+            ->with('success','Listing Deleted');
     }
 }
