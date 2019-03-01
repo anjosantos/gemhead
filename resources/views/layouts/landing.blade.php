@@ -19,6 +19,7 @@
     @include('inc.imports')
 </head>
 <body id="page-top" class="scrollspy">
+    @include('inc.fbmessenger')
     @if(isset(Auth::user()->email))
         @include('inc.nav.navbar-main')
     @else

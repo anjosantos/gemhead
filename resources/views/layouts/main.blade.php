@@ -21,6 +21,7 @@
     @yield('additional-css')
 </head>
 <body class="scrollspy">
+    @include('inc.fbmessenger')
     @include('inc.mobilesort')
     <main id="main">
         @if(isset(Auth::user()->email))
