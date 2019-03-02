@@ -15,8 +15,12 @@
 				</div>
 				<input type="hidden" id="{{$modal["form"]}}"/>
 				<div class="modal-footer">
+				@if($modal["closeBtn"] != "" && $modal["closeBtn"] != "")
 					<button type="button" class="btn btn-secondary" data-dismiss="modal">{{$modal["closeBtn"]}}</button>
 					<button type="button" class="btn btn-primary no-boxshadow" id="{{$modal["primaryBtnId"]}}">{{$modal["primaryBtn"]}}</button>
+				@else
+					<button type="button" class="btn btn-primary no-boxshadow" data-dismiss="modal">{{$modal["primaryBtn"]}}</button>
+				@endif
 				</div>
 				</div>
 			</div>
@@ -25,13 +29,17 @@
 	@section('javascript-modal')
 
 	@foreach($modals as $modal)
-	<script>
-		$(document).ready(function(){
-			$("#{{$modal["primaryBtnId"]}}").click(function(){
-				$("#"+$("#{{$modal["form"]}}").val()).submit();
-			});
-		});
-	</script>
+		@if($modal["closeBtn"] != "" && $modal["closeBtn"] != "")
+			<script>
+				$(document).ready(function(){
+					$("#{{$modal["primaryBtnId"]}}").click(function(){
+						@if($modal["closeBtn"] != "")
+							$("#"+$("#{{$modal["form"]}}").val()).submit();
+						@endif
+					});
+				});
+			</script>
+		@endif
 	@endforeach
 
 	@endsection

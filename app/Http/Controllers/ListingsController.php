@@ -827,6 +827,15 @@ class ListingsController extends Controller
         $modalDelete["closeBtn"] = "Cancel";
         array_push($modals, $modalDelete);
 
+        $modalUpdateImage["id"] = "modalUpdateImageListing";
+        $modalUpdateImage["form"] = "modalUpdateImageForm";
+        $modalUpdateImage["primaryBtnId"] = "modalUpdateImageBtn";
+        $modalUpdateImage["title"] = "Update Image";
+        $modalUpdateImage["body"] = "Make sure to click 'Save Change' button to update your image.";
+        $modalUpdateImage["primaryBtn"] = "OK";
+        $modalUpdateImage["closeBtn"] = "";
+        array_push($modals, $modalUpdateImage);
+
 
         if(auth()->user()->id !==$listing->user_id){
             return redirect('/listing')->with('error','Unauthorized Page');
