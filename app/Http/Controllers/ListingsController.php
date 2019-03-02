@@ -499,8 +499,8 @@ class ListingsController extends Controller
         $modalActivate["id"] = "modalActivateListing";
         $modalActivate["form"] = "modalActivateListingForm";
         $modalActivate["primaryBtnId"] = "modalActivateListingBtn";
-        $modalActivate["title"] = "Activate Listing";
-        $modalActivate["body"] = "Do you wish to Activate this Listing?";
+        $modalActivate["title"] = "Activate Gem";
+        $modalActivate["body"] = "Do you wish to Activate this Gem?";
         $modalActivate["primaryBtn"] = "Activate";
         $modalActivate["closeBtn"] = "Cancel";
         array_push($modals, $modalActivate);
@@ -508,8 +508,8 @@ class ListingsController extends Controller
         $modalDeactivate["id"] = "modalDeactivateListing";
         $modalDeactivate["form"] = "modalDeactivateListingForm";
         $modalDeactivate["primaryBtnId"] = "modalDeactivateListingBtn";
-        $modalDeactivate["title"] = "Deactivate Listing";
-        $modalDeactivate["body"] = "Do you wish to Deactivate this Listing?";
+        $modalDeactivate["title"] = "Deactivate Gem";
+        $modalDeactivate["body"] = "Do you wish to Deactivate this Gem?";
         $modalDeactivate["primaryBtn"] = "Deactivate";
         $modalDeactivate["closeBtn"] = "Cancel";
         array_push($modals, $modalDeactivate);
@@ -517,8 +517,8 @@ class ListingsController extends Controller
         $modalDelete["id"] = "modalDeleteListing";
         $modalDelete["form"] = "modalDeleteListingForm";
         $modalDelete["primaryBtnId"] = "modalDeleteListingBtn";
-        $modalDelete["title"] = "Delete Listing";
-        $modalDelete["body"] = "Do you wish to Delete this Listing?";
+        $modalDelete["title"] = "Delete Gem";
+        $modalDelete["body"] = "Do you wish to Delete this Gem?";
         $modalDelete["primaryBtn"] = "Delete";
         $modalDelete["closeBtn"] = "Cancel";
         array_push($modals, $modalDelete);
@@ -629,7 +629,7 @@ class ListingsController extends Controller
             ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
             ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
-            ->with('success','Listing Created Successfully! Let sellers find you faster by adding more details below! ;)')
+            ->with('success','Gem Created Successfully! Let sellers find you faster by adding more details below! ;)')
             ->with('rules',$rules);
     }
 
@@ -643,7 +643,7 @@ class ListingsController extends Controller
     {
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($id);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');
+            return redirect('/listing')->with('error','No Gem Found.');
         }
 
 
@@ -690,7 +690,7 @@ class ListingsController extends Controller
         }
         $log->table = Config::get('constants.table.LISTING');
         $log->action = Config::get('constants.action.READ');
-        $log->description = 'Viewed Listing - '.$listing;
+        $log->description = 'Viewed Gem - '.$listing;
         $log->save();
 
         if(($listing->status != Config::get('constants.activity_status.ACTIVE'))
@@ -734,7 +734,7 @@ class ListingsController extends Controller
     {
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($id);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');
+            return redirect('/listing')->with('error','No Gem Found.');
         }
         $categories = Category::orderBy('subname', 'ASC')->get();
         $province = "";
@@ -803,8 +803,8 @@ class ListingsController extends Controller
         $modalActivate["id"] = "modalActivateListing";
         $modalActivate["form"] = "modalActivateListingForm";
         $modalActivate["primaryBtnId"] = "modalActivateListingBtn";
-        $modalActivate["title"] = "Activate Listing";
-        $modalActivate["body"] = "Do you wish to Activate this Listing?";
+        $modalActivate["title"] = "Activate Gem";
+        $modalActivate["body"] = "Do you wish to Activate this Gem?";
         $modalActivate["primaryBtn"] = "Activate";
         $modalActivate["closeBtn"] = "Cancel";
         array_push($modals, $modalActivate);
@@ -812,8 +812,8 @@ class ListingsController extends Controller
         $modalDeactivate["id"] = "modalDeactivateListing";
         $modalDeactivate["form"] = "modalDeactivateListingForm";
         $modalDeactivate["primaryBtnId"] = "modalDeactivateListingBtn";
-        $modalDeactivate["title"] = "Deactivate Listing";
-        $modalDeactivate["body"] = "Do you wish to Deactivate this Listing?";
+        $modalDeactivate["title"] = "Deactivate Gem";
+        $modalDeactivate["body"] = "Do you wish to Deactivate this Gem?";
         $modalDeactivate["primaryBtn"] = "Deactivate";
         $modalDeactivate["closeBtn"] = "Cancel";
         array_push($modals, $modalDeactivate);
@@ -821,8 +821,8 @@ class ListingsController extends Controller
         $modalDelete["id"] = "modalDeleteListing";
         $modalDelete["form"] = "modalDeleteListingForm";
         $modalDelete["primaryBtnId"] = "modalDeleteListingBtn";
-        $modalDelete["title"] = "Delete Listing";
-        $modalDelete["body"] = "Do you wish to Delete this Listing?";
+        $modalDelete["title"] = "Delete Gem";
+        $modalDelete["body"] = "Do you wish to Delete this Gem?";
         $modalDelete["primaryBtn"] = "Delete";
         $modalDelete["closeBtn"] = "Cancel";
         array_push($modals, $modalDelete);
@@ -919,7 +919,7 @@ class ListingsController extends Controller
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($id);
         $listing_old = clone $listing;
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');
+            return redirect('/listing')->with('error','No Gem Found.');
         }
         $listing->user_id = Auth::user()->id;
         $listing->category_id = $request->input('category');
@@ -965,7 +965,7 @@ class ListingsController extends Controller
         }
         $log->table = Config::get('constants.table.LISTING');
         $log->action = Config::get('constants.action.UPDATE');
-        $log->description = 'Update Listing - FROM: '.$listing_old.' TO: '.$listing;
+        $log->description = 'Update Gem - FROM: '.$listing_old.' TO: '.$listing;
         $log->save();
 
         return redirect('/listing/'.$id)
@@ -973,7 +973,7 @@ class ListingsController extends Controller
             ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
             ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
-            ->with('success','Listing Updated');
+            ->with('success','Gem Updated');
     }
 
     /**
@@ -1084,7 +1084,7 @@ class ListingsController extends Controller
         $lid = Route::input('lid');
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');
+            return redirect('/listing')->with('error','No Gem Found.');
         }
         if(Auth::id() != $listing->user_id){
             return redirect('/listing')->with('error','Unauthorized Page');
@@ -1097,7 +1097,7 @@ class ListingsController extends Controller
         $log->user_id = Auth::user()->id;
         $log->table = Config::get('constants.table.LISTING');
         $log->action = Config::get('constants.action.ACTIVATE');
-        $log->description = 'Activate Listing - '.$listing;
+        $log->description = 'Activate Gem - '.$listing;
         $log->save();
 
         return redirect('/listing')
@@ -1111,7 +1111,7 @@ class ListingsController extends Controller
         $lid = Route::input('lid');
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');
+            return redirect('/listing')->with('error','No Gem Found.');
         }
         if(Auth::id() != $listing->user_id){
             return redirect('/listing')->with('error','Unauthorized Page');
@@ -1124,7 +1124,7 @@ class ListingsController extends Controller
         $log->user_id = Auth::user()->id;
         $log->table = Config::get('constants.table.LISTING');
         $log->action = Config::get('constants.action.DEACTIVATE');
-        $log->description = 'Deactivate Listing - '.$listing;
+        $log->description = 'Deactivate Gem - '.$listing;
         $log->save();
 
         return redirect('/listing')
@@ -1138,7 +1138,7 @@ class ListingsController extends Controller
         $lid = Route::input('lid');
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');
+            return redirect('/listing')->with('error','No Gem Found.');
         }
         if(Auth::id() != $listing->user_id){
             return redirect('/listing')->with('error','Unauthorized Page');
@@ -1151,7 +1151,7 @@ class ListingsController extends Controller
         $log->user_id = Auth::user()->id;
         $log->table = Config::get('constants.table.LISTING');
         $log->action = Config::get('constants.action.DELETE');
-        $log->description = 'Delete Listing - '.$listing;
+        $log->description = 'Delete Gem - '.$listing;
         $log->save();
 
         return redirect('/listing')
@@ -1165,7 +1165,7 @@ class ListingsController extends Controller
         $lid = Route::input('lid');
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');
+            return redirect('/listing')->with('error','No Gem Found.');
         }
         if(Auth::user()->isadmin == 0){
             return redirect('/listing')->with('error','Unauthorized Page');
@@ -1178,7 +1178,7 @@ class ListingsController extends Controller
         $log->user_id = Auth::user()->id;
         $log->table = Config::get('constants.table.LISTING');
         $log->action = Config::get('constants.action.ACTIVATE');
-        $log->description = 'Activate Listing (Admin) - '.$listing;
+        $log->description = 'Activate Gem (Admin) - '.$listing;
         $log->save();
 
         return redirect('/listing/'.$lid)
@@ -1192,7 +1192,7 @@ class ListingsController extends Controller
         $lid = Route::input('lid');
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');
+            return redirect('/listing')->with('error','No Gem Found.');
         }
         if(Auth::user()->isadmin == 0){
             return redirect('/listing')->with('error','Unauthorized Page');
@@ -1205,7 +1205,7 @@ class ListingsController extends Controller
         $log->user_id = Auth::user()->id;
         $log->table = Config::get('constants.table.LISTING');
         $log->action = Config::get('constants.action.DEACTIVATE');
-        $log->description = 'Deactivate Listing (Admin) - '.$listing;
+        $log->description = 'Deactivate Gem (Admin) - '.$listing;
         $log->save();
 
         return redirect('/listing/'.$lid)
@@ -1219,7 +1219,7 @@ class ListingsController extends Controller
         $lid = Route::input('lid');
         $listing = Listing::where('status', '!=', Config::get('constants.activity_status.DELETED'))->find($lid);
         if(empty($listing) == 1){
-            return redirect('/listing')->with('error','No Listing Found.');
+            return redirect('/listing')->with('error','No Gem Found.');
         }
         if(Auth::user()->isadmin == 0){
             return redirect('/listing')->with('error','Unauthorized Page');
@@ -1232,7 +1232,7 @@ class ListingsController extends Controller
         $log->user_id = Auth::user()->id;
         $log->table = Config::get('constants.table.LISTING');
         $log->action = Config::get('constants.action.DELETE');
-        $log->description = 'Delete Listing (Admin) - '.$listing;
+        $log->description = 'Delete Gem (Admin) - '.$listing;
         $log->save();
 
         return redirect('/listing/'.$lid)

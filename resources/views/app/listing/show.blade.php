@@ -11,7 +11,7 @@
                         <div class="col-sm-6">
                             <h2>ADMIN RIGHTS:</h2>
                         </div>
-                        
+
                         <div class="col-sm-6 buttonTitle">
                             @if($listing->status == "inactive")
                                 <button type="button" class="btn btn-outline-md-default" data-toggle="modal" data-target="#modalActivate"><i class="material-icons">unarchive</i> <span>Activate</span></button>
@@ -28,7 +28,7 @@
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="modalLabel">Activate Listing (Admin)</h5>
+                        <h5 class="modal-title" id="modalLabel">Activate Gem (Admin)</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                         </button>
@@ -49,7 +49,7 @@
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="modalLabel">Deactivate Listing (Admin)</h5>
+                        <h5 class="modal-title" id="modalLabel">Deactivate Gem (Admin)</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                         </button>
@@ -70,7 +70,7 @@
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="modalLabel">Delte Listing (Admin)</h5>
+                        <h5 class="modal-title" id="modalLabel">Delete Gem (Admin)</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                         </button>
