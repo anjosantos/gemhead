@@ -84,7 +84,7 @@
                                     </div>
 
                                     <div class="col-sm-12">
-                                        <label class="col-form-label">Image (Limit 2MB)</label>
+                                        <label class="col-form-label">Image</label>
                                     </div>
                                     <div class="col-sm-12 mb-3 custom-file">
                                         <div class="position-relative" id="imageForm">

@@ -138,5 +138,9 @@ return [
             3 => 'noimage-gemhead-ruby.jpg',
             4 => 'noimage-gemhead-topaz.jpg',
         ]
+    ],
+    'dimension_image' => [
+        'MAX_WIDTH' => 500,
+        'MAX_HEIGHT' => 500,
     ]
 ];

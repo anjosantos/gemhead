@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Pagination\Paginator;
 use App\Utility\UnionPaginator;
 use App\Http\Traits\AppUtil;
+use Intervention\Image\ImageManagerStatic as Image;
 
 class ListingsController extends Controller
 {
@@ -857,7 +858,7 @@ class ListingsController extends Controller
             'condition' => 'required',
             'budget' => 'required',
             'category' => 'required',
-            'image' => 'image|nullable|max:1999',
+            'image' => 'image|nullable',
         ];
         if($request->input('category') != ""){
             $category = Category::find($request->input('category'));
@@ -893,7 +894,16 @@ class ListingsController extends Controller
 
             $fileNameToStore = 'gem_'.$filename.'_'.time().'.'.$extension;
             //File Upload
-            $path = $request->file('image')->storeAs('public/images',$fileNameToStore);
+            $maxwidth = Config::get('constants.dimension_image.MAX_WIDTH');
+            $maxheight = Config::get('constants.dimension_image.MAX_HEIGHT');
+            $image = Image::make($request->file('image')->getRealPath());
+            $image->height() > $image->width() ? $maxwidth=null : $maxheight=null;
+            $image->resize($maxwidth, $maxheight, function ($constraint) {
+                $constraint->aspectRatio();
+                $constraint->upsize();
+            });
+            $image->save(public_path('storage/images/' .$fileNameToStore));
+            // $path = $request->file('image')->storeAs('public/images',$fileNameToStore);
         }
 
         //Update new Listing
