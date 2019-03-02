@@ -199,7 +199,7 @@ class ListingsController extends Controller
         $response = $paginator
         ->setQuery($listings)
         ->setCurrentPage($page)
-        ->setPerPage(6)
+        ->setPerPage(9)
         ->getPaginate();
         $response["pagination"] = $paginator->links(); // html paginator
         $response["pagination_json"] = $paginator->linksJson(); // Json paginator
@@ -448,7 +448,7 @@ class ListingsController extends Controller
         $response = $paginator
         ->setQuery($listings)
         ->setCurrentPage($page)
-        ->setPerPage(6)
+        ->setPerPage(9)
         ->getPaginate();
         $response["pagination"] = $paginator->links(); // html paginator
         $response["pagination_json"] = $paginator->linksJson(); // Json paginator
