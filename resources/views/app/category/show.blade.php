@@ -8,7 +8,6 @@
                 <div class="col-sm-6">
                     <h2>{{$category->name}}</h2>
                 </div>
-                
                 <div class="col-sm-6 buttonTitle">
                     <a class="btn btn-outline-md-default" href="{{ route('category.index') }}"><i class="material-icons">arrow_back</i> Back</a>
                     {!! Form::open(['action' => ['CategoriesController@destroy', $category->id], 'method' => 'POST', 'class' => 'pull-right']) !!}
@@ -37,10 +36,9 @@
                                 {{Form::submit('Update Category', ['class' => 'btn btn-primary'])}}
                             </div>
                         {!! Form::close() !!}
-                    </div>  
+                    </div>
                 </div>
                 <div class="col-sm-3">
-                    
                 </div>
             </div>
 
@@ -48,21 +46,24 @@
                 <div class="col-sm-8">
                     <h2>Attributes</h2>
                     <hr>
-
                     @if(count($category->attributes) > 0)
                         <table class="table">
                             <thead>
                                 <tr>
                                 <th scope="col">#</th>
                                 <th scope="col">Name</th>
+                                <th scope="col">Description</th>
+                                <th scope="col">Order</th>
                                 <th scope="col">Action</th>
                                 </tr>
                             </thead>
-                            <tbody> 
-                            @foreach($category->attributes as $attribute)
+                            <tbody>
+                            @foreach($category->attributes->sortByDesc('order') as $attribute)
                                 <tr>
                                     <td>{{$attribute->id}}</td>
                                     <td>{{$attribute->name}}</td>
+                                    <td>{{$attribute->description}}</td>
+                                    <td>{{$attribute->order}}</td>
                                     <td scope="col">
                                         <a href="{{ route('attribute.show', [ $attribute->id ]) }}">Edit</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;
                                         <a href="{{ route('category.removeattribute', [ 'cid' => $category->id, 'aid' => $attribute->id ]) }}" class="">Remove</a>

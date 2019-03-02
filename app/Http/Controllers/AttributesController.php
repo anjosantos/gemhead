@@ -61,7 +61,8 @@ class AttributesController extends Controller
         $this->checkIfAdmin();
         $this->validate($request, [
             'name' => 'required',
-            'type' => 'required'
+            'type' => 'required',
+            'order' => 'required|integer'
         ]);
 
         //Create new Attribute
@@ -69,6 +70,7 @@ class AttributesController extends Controller
         $attribute->name = $request->input('name');
         $attribute->description = $request->input('description');
         $attribute->type = $request->input('type');
+        $attribute->order = $request->input('order');
         $attribute->save();
 
         //Logs
@@ -128,7 +130,8 @@ class AttributesController extends Controller
         $this->checkIfAdmin();
         $this->validate($request, [
             'name' => 'required',
-            'type' => 'required'
+            'type' => 'required',
+            'order' => 'required|integer'
         ]);
 
         //Update new Attribute
@@ -137,6 +140,7 @@ class AttributesController extends Controller
         $attribute->name = $request->input('name');
         $attribute->description = $request->input('description');
         $attribute->type = $request->input('type');
+        $attribute->order = $request->input('order');
         $attribute->save();
 
         //Logs

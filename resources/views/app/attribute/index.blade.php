@@ -68,6 +68,10 @@
                             {{Form::label('type', 'Type', ['class' => 'col-form-label'])}}
                             {{Form::select('type', [Config::get('constants.attribute_types.OPTIONS') => 'Options', Config::get('constants.attribute_types.NUMERIC') => 'Numeric', Config::get('constants.attribute_types.TEXT') => 'Text'], null, ['class' => 'form-control', 'placeholder' => 'Pick a Type...'])}}
                         </div>
+                        <div class="form-group">
+                            {{Form::label('order', 'Attribute Order', ['class' => 'col-form-label'])}}
+                            {{Form::text('order', 0, ['class' => 'form-control', 'placeholder' => 'Enter Attribute Order'])}}
+                        </div>
 
                         <div class="text-center">
                             {{Form::submit('Create Attribute', ['class' => 'btn btn-primary'])}}

@@ -742,7 +742,7 @@ class ListingsController extends Controller
         $selected = '';
 
         $category = Category::find($listing->category_id);
-        $attributes = $category->attributes;
+        $attributes = $category->attributes->sortByDesc('order');
         /*$citieshtml = '<option selected="selected" value="">Pick a City...</option>';*/
         $attributeshtml = '';
         foreach ($attributes as $attribute) {
@@ -1037,7 +1037,7 @@ class ListingsController extends Controller
     public function getCategories(){
         $categoryID = Route::input('category');
         $category = Category::find($categoryID);
-        $attributes = $category->attributes;
+        $attributes = $category->attributes->sortByDesc('order');
         /*$citieshtml = '<option selected="selected" value="">Pick a City...</option>';*/
         $attributeshtml = '';
         foreach ($attributes as $attribute) {

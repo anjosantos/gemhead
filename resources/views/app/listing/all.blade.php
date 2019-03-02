@@ -34,7 +34,7 @@
             </div>
             @if(empty($category) == 0 && $category->attributes->count() <> 0)
                 <div class="card card-body card-nohover mb-3">
-                    @foreach($category->attributes as $attribute)
+                    @foreach($category->attributes->sortByDesc('order') as $attribute)
                         @if($attribute->type == Config::get('constants.attribute_types.OPTIONS'))
                             <h6 class="mb-3">{{$attribute->name}}</h6>
                             <ul class="list-unstyled ul_advancefilter" id="{{strtolower(str_replace(' ', '_', $attribute->name))}}">
@@ -63,7 +63,7 @@
 
         <div class="col-sm-9 mb-3">
             <div class="row">
-                <div class="col mb-3"> 
+                <div class="col mb-3">
                     {!! Form::open(['action' => empty($category) == 0 ?['ListingsController@getAllCategory', $cid]:['ListingsController@getAll'], 'method' => 'GET']) !!}
                         <div class="input-group">
                             {{Form::text('q', '', ['class' => 'form-control', 'placeholder' => 'Search for items'])}}
@@ -76,7 +76,6 @@
                     {!! Form::close() !!}
                 </div>
             </div>
-            
 
             <div class="row searchSort-desktop d-none d-md-block">
                 <div class="col mb-3">
@@ -105,10 +104,10 @@
                     </button>
                 </div>
             </div>
-            
+
             <div class="row">
                 <div class="col mb-3">
-                    <hr> 
+                    <hr>
                 </div>
             </div>
             @if(count($response['data']) > 0)
@@ -126,7 +125,7 @@
                                 @endif
                                     <div class="card-body">
                                         <h4 class="card-title">{{$listing->title}}</h4>
-                                        
+
                                         <div class="row">
                                             <div class="col item-details">
                                                 <h6 class="mb-1">Budget</h6>
@@ -213,7 +212,7 @@
                 }
             @endif
         });
-        
+
         //LOCATION LOGIC
         $('#city').select2({
             placeholder: "Pick a City...",
@@ -232,13 +231,13 @@
                     location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort'), 'location' => '']); ?>"+selected;
                 @else
                     location.href = "<?php echo route('listing.all', ['q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort'), 'location' => '']); ?>"+selected;
-                @endif    
+                @endif
             }else{
                 @if(empty($category) == 0)
                     location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort')]); ?>";
                 @else
                     location.href = "<?php echo route('listing.all', ['q' => request('q'), 'condition' => request('condition'), 'sort' => request('sort')]); ?>";
-                @endif    
+                @endif
             }
         });
 
@@ -254,7 +253,7 @@
                 location.href = "/listing/category/"+selected
             }
         });
-        
+
         //CONDITION LOGIC
         $('.condition_chkbox').change(function(e){
             var chkArray = [];
@@ -264,27 +263,27 @@
                 $('.condition_chkbox').prop('checked', false);
                 $("#chk_0").prop('checked', true);
             }
-        
+
             /* look for all checkboes that have a class 'chk' attached to it and check if it was checked */
             $(".condition_chkbox:checked").each(function() {
                 chkArray.push($(this).val());
             });
-            
+
             /* we join the array separated by the comma */
             var selected;
-            selected = chkArray.join(',') ; 
+            selected = chkArray.join(',') ;
             if(selected.length > 0){
                 @if(empty($category) == 0)
                     location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'sort' => request('sort'), 'condition' => '']); ?>"+selected;
                 @else
                     location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => request('sort'), 'condition' => '']); ?>"+selected;
-                @endif    
+                @endif
             }else{
                 @if(empty($category) == 0)
                     location.href = "<?php echo route('listing.category', ['cid' => request('cid'), 'q' => request('q'), 'location' => request('location'), 'sort' => request('sort')]); ?>";
                 @else
                     location.href = "<?php echo route('listing.all', ['q' => request('q'), 'location' => request('location'), 'sort' => request('sort')]); ?>";
-                @endif    
+                @endif
             }
 
         });

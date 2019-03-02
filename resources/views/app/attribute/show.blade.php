@@ -33,11 +33,14 @@
                             <div class="form-group">
                                 {{Form::label('description', 'Attribute Description', ['class' => 'col-form-label'])}}
                                 {{Form::text('description', $attribute->description, ['class' => 'form-control'])}}
-                                {{Form::hidden('_method','PUT')}}
                             </div>
                             <div class="form-group">
                                 {{Form::label('type', 'Type', ['class' => 'col-form-label'])}}
                                 {{Form::select('type', [Config::get('constants.attribute_types.OPTIONS') => 'Options', Config::get('constants.attribute_types.NUMERIC') => 'Numeric', Config::get('constants.attribute_types.TEXT') => 'Text'], $attribute->type, ['class' => 'form-control'])}}
+                            </div>
+                            <div class="form-group">
+                                {{Form::label('order', 'Attribute Order', ['class' => 'col-form-label'])}}
+                                {{Form::text('order', $attribute->order, ['class' => 'form-control'])}}
                             </div>
                             <div class="text-center mb-3">
                                 {{Form::submit('Update Attribute', ['class' => 'btn btn-primary'])}}
