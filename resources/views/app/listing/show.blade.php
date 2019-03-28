@@ -124,7 +124,7 @@
                 <div class="card-body">
                     <div class="card-text">
                         <div class="row">
-                            
+
                             <div class="w-100"></div>
                             <div class="col mb-3">
                                 <h6>Condition:</h6>
@@ -135,7 +135,7 @@
                                 <p class="card-text">₱ {{$listing->budget}}</p>
                             </div>
                             <div class="w-100"></div>
-                            <div id="attributes">  
+                            <div id="attributes">
                                 {!!$attributeshtml!!}
                             </div>
                             <div class="w-100"></div>
@@ -149,7 +149,7 @@
                                         </li>
                                     @endforeach
                                     </ul>
-                                    
+
                                 </div>
                             @endif
                             <div class="w-100"></div>
@@ -212,10 +212,9 @@
                     @endif
                 </div>
             </div>
-            
+
         </div>
 
-        
     </div>
 </div>
 <div class="modal fade" id="modalShowContact" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">

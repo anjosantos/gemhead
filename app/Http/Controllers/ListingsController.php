@@ -712,6 +712,11 @@ class ListingsController extends Controller
             $seotwitter = Config::get('constants.seo.DEFAULT.TWITTER');
             $seotwitter['TITLE'] = $title;
             $seotwitter['DESCRIPTION'] = $description;
+            if (substr($listing->image, 0, strlen('noimage')) !== 'noimage') {
+                $image = '/storage/images/'.$listing->image;
+                $seoopengraph['IMAGE'] = $image;
+                $seotwitter['IMAGE'] = $image;
+            }
             return view('app.listing.show')
                 ->with('seoprimary', $seoprimary)
                 ->with('seoopengraph', $seoopengraph)

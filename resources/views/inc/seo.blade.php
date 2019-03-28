@@ -2,7 +2,7 @@
     <title>{{ $seoprimary['TITLE'] }}</title>
     <meta name="title" content="{{ $seoprimary['TITLE'] }}">
     <meta name="description" content="{{ $seoprimary['DESCRIPTION'] }}">
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="{{ $seoopengraph['TYPE'] }}">
     <meta property="og:url" content="{{ url()->current() }}">
