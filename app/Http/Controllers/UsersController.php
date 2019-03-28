@@ -36,10 +36,13 @@ class UsersController extends Controller
     {
         $userId = Route::input('uid');
         $user = User::find($userId);
-        $listings = Listing::where([['user_id', '=', $userId],['status', '!=', Config::get('constants.activity_status.DELETED')]])
-            ->orderBy('status', 'asc')
-            ->orderBy('updated_at', 'desc')
-            ->paginate(6);
+        $listings = Listing::where([
+            ['user_id', '=', $userId],
+            ['status', '=', Config::get('constants.activity_status.ACTIVE')]
+        ])
+        ->orderBy('status', 'asc')
+        ->orderBy('updated_at', 'desc')
+        ->paginate(6);
         $modals = [];
 
         $modalCreateAcct["id"] = "modalCreateAcct";
@@ -50,19 +53,19 @@ class UsersController extends Controller
         $modalCreateAcct["primaryBtn"] = "Create Account";
         $modalCreateAcct["closeBtn"] = "Cancel";
         array_push($modals, $modalCreateAcct);
-        
+
         //Logs
         $log = new Log;
         $log->user_id = $userId;
         $log->table = Config::get('constants.table.USER');
         $log->action = Config::get('constants.action.READ');
         $log->description = 'View User '.$user;
-        $log->save();   
+        $log->save();
 
         return view('app.user.show')
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('listings', $listings)
             ->with('user', $user)
@@ -94,9 +97,9 @@ class UsersController extends Controller
         $user->password = Hash::make($request->input('password'));
         $user->save();
         return redirect('/login')
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages());
     }
 
@@ -165,13 +168,13 @@ class UsersController extends Controller
         $log->user_id = Auth::user()->id;
         $log->table = Config::get('constants.table.USER');
         $log->action = Config::get('constants.action.UPDATE');
-        $log->description = 'Update User - FROM: '.$user_old.' TO: '.$user.' with locations:['.implode(",",$cities).']';;
-        $log->save();   
+        $log->description = 'Update User - FROM: '.$user_old.' TO: '.$user.' with locations:['.implode(",",$cities).']';
+        $log->save();
 
         return redirect()->route('settings.index')
-            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+            ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+            ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+            ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
             ->with('messageCount', $this->getNumberUnreadMessages())
             ->with('success', 'Account Updated');
     }
@@ -188,7 +191,7 @@ class UsersController extends Controller
         $this->validate($request, [
             'email' => 'required|email'
         ]);
-        
+
         $user = User::find($id);
         $ifExisting = User::where('email', '=', $request->input('email'))->first();
         if($user->email != $request->input('email') && $ifExisting == null){
@@ -202,21 +205,21 @@ class UsersController extends Controller
              $log->table = Config::get('constants.table.USER');
              $log->action = Config::get('constants.action.REQUEST');
              $log->description = 'Update Email Request - FROM: '.$user->email.' TO: '.$request->input('email');
-             $log->save();   
+             $log->save();
 
             dispatch(new SendVerificationEmail($user));
 
             // Auth::logout();
             return redirect()->route('settings.index')
-                ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-                ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-                ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+                ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+                ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+                ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
                 ->with('messageCount', $this->getNumberUnreadMessages());
         }else{
             return redirect()->route('settings.index')
-                ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))  
-                ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))  
-                ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))  
+                ->with('seoprimary', Config::get('constants.seo.DEFAULT.PRIMARY'))
+                ->with('seoopengraph', Config::get('constants.seo.DEFAULT.OG'))
+                ->with('seotwitter', Config::get('constants.seo.DEFAULT.TWITTER'))
                 ->with('messageCount', $this->getNumberUnreadMessages())
                 ->with('error', 'Error with entered email.');
         }
