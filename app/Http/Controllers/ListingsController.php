@@ -897,7 +897,7 @@ class ListingsController extends Controller
             //Get FileName
             $filenameWithExt = $request->file('image')->getClientOriginalName();
             //Get just filename
-            $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
+            $filename = str_replace(' ', '_', pathinfo($filenameWithExt, PATHINFO_FILENAME));
             //Get just ext
             $extension = $request->file('image')->getClientOriginalExtension();
 
