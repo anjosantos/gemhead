@@ -6,10 +6,17 @@
 
     <div class="collapse navbar-collapse" id="navbarsExampleDefault">
         <ul class="navbar-nav ml-auto">
-            <li class="nav-item">
-                <a href="{{ route('listing.create') }}" class="btn btn-primary">Create New Gem</a>
-            </li>
-            <li class="divider"></li>
+            @if(\Request::is('/'))
+                <li class="nav-item">
+                    
+                </li>
+            @else
+                <li class="nav-item">
+                    <a href="{{ route('listing.create') }}" class="btn btn-primary">Create New Gem</a>
+                </li>
+                <li class="divider"></li>
+            @endif
+            
             <li class="{{(strpos(Request::path(), 'listing') === 0 && strpos(Request::path(), 'listing/create') !== 0 && strpos(Request::path(), 'listing/all') !== 0) ? Config::get('constants.activity_status.ACTIVE').' ' : ''}}nav-item">            
                 <a class="nav-link" href="{{ route('listing.all') }}" data-toggle="tooltip" data-placement="bottom" title="Search"><i class="material-icons">search</i> <span class="d-md-none" style="vertical-align: super;">Search</span></a>
             </li>

@@ -68,7 +68,7 @@ class ListingsController extends Controller
         $descOrAsc = '';
 
         $page = Input::get('page', 1);
-		$paginate = 9;
+		$paginate = 24;
 
         $listings = new Listing;
 
@@ -199,7 +199,7 @@ class ListingsController extends Controller
         $response = $paginator
         ->setQuery($listings)
         ->setCurrentPage($page)
-        ->setPerPage(9)
+        ->setPerPage(24)
         ->getPaginate();
         $response["pagination"] = $paginator->links(); // html paginator
         $response["pagination_json"] = $paginator->linksJson(); // Json paginator
@@ -265,7 +265,7 @@ class ListingsController extends Controller
         $descOrAsc = '';
 
         $page = Input::get('page', 1);
-		$paginate = 9;
+		$paginate = 24;
 
         $listings = new Listing;
         $mobilesort = true;
@@ -448,7 +448,7 @@ class ListingsController extends Controller
         $response = $paginator
         ->setQuery($listings)
         ->setCurrentPage($page)
-        ->setPerPage(9)
+        ->setPerPage(24)
         ->getPaginate();
         $response["pagination"] = $paginator->links(); // html paginator
         $response["pagination_json"] = $paginator->linksJson(); // Json paginator
