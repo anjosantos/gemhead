@@ -933,7 +933,7 @@ class ListingsController extends Controller
         $listing->budget = $request->input('budget');
         $description = trim($request->input('description')," ");
         $description == "" ? $description = 'None' : $request->input('description');
-        $listing->description = $description;
+        $listing->description = $request->input('description');
         if($request->hasFile('image')){
             if(substr($listing->image, 0, strlen('noimage')) !== 'noimage'){
                 //Delete Image
