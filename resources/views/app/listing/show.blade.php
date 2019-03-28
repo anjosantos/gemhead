@@ -184,7 +184,12 @@
                     @endif
                     <div class="card-body">
                         <h6>Interested Buyer:</h6>
-                        <p>{{$listing->user->initials}} ({{$listing->user->finitials}}...{{$listing->user->linitials}}...@gmail.com)</p>
+                        <p>
+                            <a href="{{ route('user.show', [ $listing->user->id ]) }}">
+                                <strong>{{$listing->user->initials}}</strong>
+                            </a>
+                            ({{$listing->user->finitials}}...{{$listing->user->linitials}}...@gmail.com)
+                        </p>
                         @if(isset(Auth::user()->email))
                         <div id="numbercard" style="display:none;">
                             <hr class="hr-dashed">
