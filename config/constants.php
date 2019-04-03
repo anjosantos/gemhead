@@ -49,6 +49,7 @@ return [
         'REGISTER' => 'Register',
         'VERIFY' => 'Verify',
         'REQUEST' => 'Request',
+        'ERROR' => 'Error',
     ],
     'settings' => [
         'MAX_ATTRIBUTES_SEARCH_FILTER' => '3'

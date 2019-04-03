@@ -3,7 +3,10 @@
 namespace App\Exceptions;
 
 use Exception;
+use Config;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Validation\ValidationException as ValidationException;
+use App\Log;
 
 class Handler extends ExceptionHandler
 {
@@ -48,6 +51,20 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
+        if ($exception instanceof TokenMismatchException) {
+            return redirect()->back()->withInput($request->except('password'))->withErrors(['Validation Token was expired. Please try again']);
+        }
+
+        if ($exception instanceof ValidationException ) {
+            return parent::render($request, $exception);
+        }
+
+        $log = new Log;
+        $log->user_id = 0;
+        $log->table = Config::get('constants.table.NONE');
+        $log->action = Config::get('constants.action.ERROR');
+        $log->description = 'ERROR - '.$exception;
+        $log->save();
         return redirect('/error');
     }
 }
